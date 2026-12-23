@@ -1,0 +1,30 @@
+{
+ "case": "symmetric",
+ "bands": [
+  [
+   -2,
+   -1
+  ],
+  [
+   1,
+   2
+  ]
+ ],
+ "omega": [
+  1,
+  4
+ ],
+ "eps_exponent": 9.0,
+ "delta": "5.260373793094014287804121e-5",
+ "rel_gap_num": 6.985910508695882e-14,
+ "polished": false,
+ "gamma": 0.5304518290527368,
+ "cap": 0.653979955552706,
+ "log_const": 1.1399708897346912,
+ "active_nodes": 17,
+ "nodes_law": 6.776300235476564,
+ "certified_lower": "5.2603737930901556952e-5",
+ "certified_upper": "5.2603737930961288963e-5",
+ "certified_rel_gap": 1.1355088521305945e-12,
+ "seconds": 9.1
+}

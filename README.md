@@ -15,7 +15,7 @@ La especificación que gobierna el proyecto es [`HERGLOTZ_OR_PROMPT.pdf`](HERGLO
 | Fase | Contenido | Estado |
 |---|---|---|
 | 0 | Auditoría de `BO_Big` y prioridad científica | **Cerrada** (2026-12-23) |
-| 1 | Laboratorio de alta precisión y falsación | pendiente |
+| 1 | Laboratorio de alta precisión y falsación | **Cerrada** (2026-12-23), GO para los Pilares A, B y D |
 | 2 | Teoría rigurosa y auditoría adversarial | pendiente |
 | 3 | Lean 4.20 + Mathlib v4.20.0 | pendiente |
 | 4 | Validación computacional congelada | pendiente |
@@ -29,7 +29,13 @@ La especificación que gobierna el proyecto es [`HERGLOTZ_OR_PROMPT.pdf`](HERGLO
   isótropo (demostrado en `docs/THEORY.md` §0). Solo C2.2 sigue siendo genuinamente matricial.
 - **Erratas de la especificación** que afectan a enunciados: la fórmula de capacidad de A2 está invertida (E-003), A1
   necesita precisar el ruido cuando $\infty\in\Omega$ (E-006), y en B1 $h(\omega_k)$ no tiende a 0 (E-007).
-- Las hipótesis que debe falsar la Fase 1 (H-B1, H-B2, H-B3) están en `docs/PRIORITY_AUDIT.md` §5. Ninguna está demostrada.
+
+### Resultado de la Fase 1, en breve
+- **Ley de la rejilla de Matsubara** `[CONJ]`: un problema de equilibrio con restricción predice $\log(1/\Delta_\varepsilon)$ sin parámetros ajustados. Tres regímenes:
+  $L/\log L$ (espectro acotado), $\sqrt{8/\pi}\sqrt{a\beta L}$ (semirrecta con brecha) y $\Delta\asymp L^{-\beta\eta/\pi}$ (densidad suavizada sin brecha), con $L=\log(1/\varepsilon)$.
+- El tercer régimen tiene cotas explícitas por ambos lados y prueba esbozada. Ninguno está demostrado todavía por completo.
+- El Pilar C (matrices) no sostiene un pilar propio: quedan dos proposiciones breves.
+- Detalle, reservas y Go/No-Go: `docs/PHASE1_DISCOVERY.md`. Tablas: `results/phase1/SUMMARY.md`.
 
 ## Documentos
 
@@ -39,6 +45,7 @@ La especificación que gobierna el proyecto es [`HERGLOTZ_OR_PROMPT.pdf`](HERGLO
 | `docs/REUSE_AND_OVERLAP.md` | Qué pertenece a `BO_Big`, diccionario de convenciones, separación exacta |
 | `docs/THEORY.md` | Demostraciones completas de todo lo etiquetado `[DEM]` |
 | `docs/ERRATA_AND_KILLS.md` | Erratas, conjeturas refutadas y delimitaciones |
+| `docs/PHASE1_DISCOVERY.md` | Experimentos 1A–1D, evidencia, reservas y decisión Go/No-Go |
 | `paper/SUBMISSION_CHECKLIST.md` | Tareas reservadas al autor humano |
 | `upstream/BO_BIG_MANIFEST.json` | Commit fijado y SHA-256 de todos los archivos de `BO_Big` |
 
@@ -52,6 +59,15 @@ La especificación que gobierna el proyecto es [`HERGLOTZ_OR_PROMPT.pdf`](HERGLO
   ```
 - Toda afirmación matemática lleva una etiqueta: `[DEM]`, `[LEAN]`, `[ARB]`, `[NUM]`, `[CONJ]` o `[CONOCIDO]`.
 - Nunca se inventa una cita. Lo no leído se marca «pendiente de cotejo en original».
+
+## Reproducir la Fase 1
+```bash
+uv venv .venv && uv pip install -p .venv -e '.[test,plots]'
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python -m pytest -q                              # unos segundos
+.venv/bin/python experiments/phase1/exp1b_matsubara.py 5 5 2,4,6   # un caso; el uso está en la cabecera de cada script
+.venv/bin/python experiments/phase1/summarise.py           # rehace las tablas
+```
 
 ## Estructura prevista
 

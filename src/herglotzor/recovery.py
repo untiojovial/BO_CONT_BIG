@@ -221,11 +221,16 @@ def _scan_nodes(st: _State, tol, geom):
             if v > 1 + tol and kb not in keys:
                 new.append(kb)
         return viol, new
-    ks = sorted(keys, key=float)
+    # the whole of [w1, w2] is scanned, whatever nodes have been pruned
+    base = [(om.w1 * (om.w2 / om.w1) ** (arb(i) / 24)).mid() for i in range(1, 24)]
+    ks = [om.w1.mid()]
+    for x in sorted(list(keys) + base, key=float) + [om.w2.mid()]:
+        if float((x - ks[-1]) / x) > 1e-12:
+            ks.append(x)
+    ks[-1] = om.w2.mid()
     grid = []
     for x, y in zip(ks[:-1], ks[1:]):
-        if float((y - x) / x) > 1e-12:
-            grid += [(x * (y / x) ** (arb(i) / 5)).mid() for i in range(5)]
+        grid += [(x * (y / x) ** (arb(i) / 3)).mid() for i in range(3)]
     grid.append(ks[-1])
     vals = [f(x) for x in grid]
     for i in range(len(grid)):

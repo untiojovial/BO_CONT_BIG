@@ -37,3 +37,9 @@ se usan en el manuscrito:
 ## D. Búsquedas bibliográficas que el agente no puede hacer
 - [ ] MathSciNet / zbMATH: «stability of analytic continuation from a sequence of points», «optimal recovery Matsubara»,
       «Nevanlinna–Pick interpolation noisy data error bound», «harmonic measure exponent positive measures multiply connected».
+
+## Añadido en la Fase 1
+- [ ] Consultar MathSciNet y zbMATH: «constrained equilibrium» + continuación analítica / datos de Matsubara; estabilidad logarítmica de funciones de Green térmicas.
+- [ ] Leer en original la sección de datos ruidosos de Cuniberti–De Micheli–Viano (2001) y comprobar si contiene alguna tasa en $\varepsilon$.
+- [ ] Verificar los datos bibliográficos de Rakhmanov, Dragnev–Saff y Beckermann–Kuijlaars antes de citarlos (pendiente de cotejo en original).
+

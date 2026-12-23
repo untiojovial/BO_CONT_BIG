@@ -97,3 +97,19 @@ def test_gapless_closed_form(eta, beta, L):
 def test_gapless_is_limit_of_wide_band():
     U, _ = predict_even((0.0, 400.0 ** 2), -1.0, 5.0, 18.42)
     assert abs(U - U_gapless_closed(1.0, 5.0, 18.42)) < 1e-3
+
+
+@pytest.mark.parametrize("bands", [[(-2, -1), (1, 2)], [(-3, -1.5), (1, 2)]])
+def test_ray_lower_bound_is_feasible_on_all_of_omega(bands):
+    """Regression (E-010): the dual measure must satisfy |G| <= 2 eps on the whole segment, also beyond the active nodes."""
+    eps = arb("1e-2")
+    P = Problem([arb(0)], [(arb(a), arb(b)) for a, b in bands], Omega("ray", w1=arb(1), w2=arb(4)), ("atom", 0))
+    r = solve_ambiguity(P, eps, tol=1e-10)
+    ctx.dps = 60
+    lift = max(1.0, float(sum((abs(x) for _, _, x in r.measure), arb(0))) / 2)
+    obj = float(sum((x for a, _, x in r.measure if a is not None), arb(0)))
+    for i in range(601):
+        z = acb(0, 1 + arb(3) * i / 600)
+        g = float(abs(sum((x / (z - q) for _, q, x in r.measure), acb(0))) / (2 * eps))
+        lift = max(lift, g)
+    assert obj / lift >= float(r.lower) * (1 - 1e-9)

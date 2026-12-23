@@ -59,7 +59,7 @@ en original», y aparece también en `paper/SUBMISSION_CHECKLIST.md`.
 | Ying | *J. Comput. Phys.* 469 (2022) 111549, arXiv:2202.09719 | V2 | Algoritmo (interpolante + mapa conforme + Prony) para datos de Matsubara ruidosos y limitados. **Sin teoría minimax.** |
 | Huang–Gull–Lin | *Phys. Rev. B* 107 (2023) 075151, arXiv:2210.04187 | V2 | Funciones de Herglotz–Nevanlinna **matriciales**: proyección, estimación de polos, relajación SDP. Algoritmo. |
 | Bergamaschi–Jay–Oare | *Phys. Rev. D* 108 (2023) 074516, arXiv:2305.16190 | V3 (búsqueda en texto) | Cotas rigurosas **sin ruido** para densidades espectrales suavizadas vía el *Wertevorrat* (disco de Weyl) de Nevanlinna–Pick. Sin ley en $\varepsilon$. |
-| Huang–Yue («BarRat») | *Phys. Rev. B* 111 (2025) 125139, arXiv:2412.18813 | V3 | Algoritmo baricéntrico/AAA. |
+| Huang–Yue («BarRat») | *Phys. Rev. B* 111 (2025) 125139, arXiv:2412.18813 | V3 (búsqueda en texto) | Algoritmo baricéntrico/AAA. |
 | Fields–Christ | *Phys. Rev. D* 113 (2026) 054502, arXiv:2510.12136 (E-001) | V3 (búsqueda en texto) | Propagación numérica de errores estadísticos en Nevanlinna–Pick; muestreo de la región Pick-consistente. Sin leyes minimax. |
 | Abbott–Jay–Oare | arXiv:2602.11260 (2026, actas) | V3 (búsqueda en texto) | Revisión de Nevanlinna–Pick y momentos de Hamburger; convexidad del espacio de datos causales. |
 | Kaye–Chen–Parcollet (**añadida**) | *Phys. Rev. B* 105 (2022) 235115, arXiv:2107.13094 | V2 | DLR: rango $O(\log(\beta\Lambda)\log(1/\varepsilon))$ para **representar** $G$ (problema directo). |
@@ -182,3 +182,23 @@ en $\infty$ (Pilar B)*. La jerarquía rayo $\gg$ Matsubara acotado $\gg$ Matsuba
    `paper/SUBMISSION_CHECKLIST.md`).
 
 **Fase 0: CERRADA.** Se puede pasar a la Fase 1.
+
+## 7. Actualización de la Fase 1 (2026-12-23)
+
+**Niveles de verificación.** Se han leído completos los resúmenes de arXiv:2009.12441, 1907.13325, 2306.00884, 2107.13094, 1903.06476 y 2210.04187; sus etiquetas V2 quedan justificadas (antes estaban sobreestimadas:
+solo se habían visto en parte). «V3 (búsqueda en texto)» significa búsqueda por palabras en el PDF, **no** lectura.
+
+**Búsquedas nuevas** (API de arXiv con código HTTP 200 comprobado, y buscador web): combinaciones de *Matsubara*, *analytic continuation*, *harmonic measure*, *optimal recovery*, *constrained equilibrium*, *ill-posed*,
+*imaginary time*, *resolution*, *equispaced*, *smeared*. No aparece ni el principio de equilibrio con restricción para datos de Matsubara ni un exponente en $\varepsilon$ para la rejilla completa. Varias
+consultas dieron cero resultados, y MathSciNet y zbMATH no se han consultado: esto es «no encontrado», no una prueba de novedad.
+
+| Trabajo | Nivel | Relación |
+|---|---|---|
+| P. Zhu, arXiv:2605.10545 (2026) | V3 (búsqueda en texto) | Corte heurístico $E_c\sim\tau^{-1}\log(1/\varepsilon)$ por la condición de Picard. Sin teorema minimax ni exponente. **Citar:** nuestro $\omega_*=2L/\beta$ tiene la misma forma. |
+| G. Cuniberti, E. De Micheli, G. A. Viano, *Comm. Math. Phys.* 216 (2001) 59–83, arXiv:cond-mat/0109175 | V3 (búsqueda en texto) | Reconstrucción con polinomios de Pollaczek; trata datos finitos y ruidosos y prueba convergencia. No se ha visto una tasa en $\varepsilon$: **leer la sección de ruido antes de enviar.** |
+| R. Abbott, W. I. Jay, P. R. Oare, arXiv:2508.01377 (2025) | V3 (búsqueda en texto) | Cotas matriciales (Kovalishina) para densidades suavizadas, sin ruido. Sin ley en $\varepsilon$. |
+| T. Chuna et al., arXiv:2511.06915 (2025) | V2 | Límite sin ruido del método de máxima entropía. Sin cota minimax. |
+| R. B. Platte, L. N. Trefethen, A. B. J. Kuijlaars, *SIAM Rev.* 53(2) (2011) 308–318 | V1 | Imposibilidad de aproximación rápida y estable con muestras equiespaciadas: antecedente conceptual de que la densidad finita de la rejilla cambia la ley. |
+| Rakhmanov; Dragnev–Saff | V0 | Equilibrio con restricción (polinomios ortogonales discretos). Datos bibliográficos por verificar. |
+| Beckermann–Kuijlaars | V0 | Equilibrio con restricción y convergencia superlineal de gradiente conjugado. Datos por verificar. |
+

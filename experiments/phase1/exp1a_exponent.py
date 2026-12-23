@@ -49,7 +49,7 @@ if __name__ == "__main__":
     for name in (sys.argv[1].split(",") if len(sys.argv) > 1 else CASES):
         bands, w1, w2 = CASES[name]
         t = time.time()
-        n1, n2 = (110, 150) if len(bands) == 1 else (70, 95)
+        n1, n2 = tuple(map(int, sys.argv[2].split(","))) if len(sys.argv) > 2 else (110, 150) if len(bands) == 1 else (70, 95)
         g1, _, _ = compute(bands, w1, w2, n1)
         g2, q, masses = compute(bands, w1, w2, n2)
         err = float(abs((g1 - g2).mid()))

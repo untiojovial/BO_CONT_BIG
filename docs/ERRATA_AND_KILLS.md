@@ -133,3 +133,45 @@ Trabajos no mencionados en la especificación que tocan la frontera y deben disc
 * La dualidad fuerte para el problema escalar con $S$ compacto es el Lema 0.1 (Sion), adaptación directa del Teorema 1 de
   `BO_Big`. La versión matricial con $\Sigma(S)=I_d$ se reduce a ella (Proposición 0.5). Solo la versión con $S$ no compacto
   (B2) y la normalización por traza requieren trabajo nuevo, de naturaleza técnica. Clasificación: (a)/(b), no columna vertebral.
+
+---
+
+## Fase 1 — errores propios y afirmaciones corregidas
+
+### E-010 — Cota inferior numérica falsa en $\Omega$ continuo · Fase 1 · corregido
+* **Síntoma:** en el caso simétrico $S_{\rm bg}=[-2,-1]\cup[1,2]$, $\varepsilon=10^{-2}$, el solver declaraba brecha $\sim10^{-13}$, pero el certificado fallaba. La medida dual violaba $|G|\le2\varepsilon$ en un
+  factor $1{,}0000018$ cerca de $\omega=1{,}683$.
+* **Causa:** `_scan_nodes` barría solo el intervalo entre los nodos activos. Si se podaba un extremo de $\Omega$, el tramo exterior no se miraba.
+* **Correcto:** se barre siempre $[\omega_1,\omega_2]$ completo. El valor pasa de 0,268995125 a 0,268994921 (ya certificado). Test: `test_ray_lower_bound_is_feasible_on_all_of_omega`.
+* **Alcance:** los valores con certificado no dependen de ese barrido y no cambian.
+
+### E-011 — Dato euclídeo oculto por la regla de suma · Fase 1 · precisión necesaria
+* Con núcleo fermiónico $e^{-\tau r}/(1+e^{-\beta r})$ y $\mu(S)=1$ se tiene $G(\beta)=1-G(0)$. Medir $\tau\in[0,T]$ con $T<\beta$ incluye de hecho el punto $\tau=\beta$. Toda comparación de ventanas $[0,T]$ debe usar el
+  núcleo de Laplace puro o declarar esta información extra. Una ejecución con $\beta=1000$ parecía refutar la ley euclídea por este motivo.
+
+### K-003 — H-B1 en su forma cruda · Fase 1 · **refinada**
+* **Original:** $\log(1/\Delta)=(g(r_0,\infty)+o(1))L/\log L$, $N_{\rm opt}\sim L/(2\log L)$.
+* **Resultado:** el orden principal es compatible con los datos, pero inútil cuantitativamente: el cociente entre la ley refinada y la cruda vale aún 1,35 en $L=10^6$. **Reemplazo** `[CONJ]`: $U=g\,y+O(\beta)$ con
+  $y=L/W_0(4L/(e\beta\,\mathrm{cap}\,S_{\rm bg}))$ (`docs/PHASE1_DISCOVERY.md` §2.2).
+
+### K-004 — H-B2 · Fase 1 · **precisada**
+* El orden $\sqrt{a\beta L}$ sobrevive, ahora con constante $\sqrt{8/\pi}$, número de nodos saturados $\sim(2/\pi^2)L$ y ruido crítico $\varepsilon_c=e^{-\pi a\beta/2}$, por encima del cual $\Delta\approx\varepsilon$ salvo constante. `[CONJ]`
+
+### K-005 — H-B3 en espectro no acotado · Fase 1 · **refutada**
+* **Original:** «para $S$ no acotado, el análogo de H-B2» (es decir, $\log(1/\Delta)\asymp\sqrt L$).
+* **Resultado:** sin brecha y con $S=\mathbb R$ la estabilidad es solo **logarítmica**: $\Delta_\varepsilon\asymp L^{-\beta\eta/\pi}$. El exponente depende de $\beta$, en contra de la «independencia de $\beta$ a primer orden», que solo vale para
+  $W$ fijo y $L\to\infty$. Prueba esbozada; cotas explícitas comprobadas frente a los valores certificados.
+
+### K-006 — «Con $n=2$ un nodo óptimo queda en el interior» (Exp. 1D) · Fase 1 · **falso, artefacto**
+* La primera búsqueda (Nelder–Mead con 3 arranques, $\varepsilon=10^{-2}$) dio un par con $\mathrm{Im}\,z=1{,}88$ y $-\log\Delta=2{,}629$. El mejor par en la frontera alcanza 2,922: era un mínimo local. No queda evidencia de óptimos interiores.
+
+### K-007 — C2.2 «exponente $\gamma(\vartheta)$ dependiente del ángulo de Friedrichs» · Fase 1 · **trivializada**
+* El exponente toma solo dos valores: $\gamma(S_1\cup S_2)$ si $\vartheta=0$ y $\min(\gamma(S_1),\gamma(S_2))$ si $\vartheta\ne0$. El ángulo entra en la constante a través de $\varepsilon/\sin\vartheta$. Argumento de una línea
+  ($\|\alpha P_1+\beta P_2\|\ge|\alpha|\sin\vartheta$); se escribirá en la Fase 2. No sostiene un pilar.
+
+### K-008 — Caso abierto de K-002 ($G_{12}$ solo en $\mathbb C_+$) · Fase 1 · **resuelto numéricamente**
+* Sí hay ganancia, y es de exponente: $\omega(0;W)$ en vez de $\omega(0;W\cup\bar W)$. `[NUM]` + argumento de dos constantes; prueba en la Fase 2.
+
+### K-009 — «Racionalidad de las medidas armónicas» y constante $C(g)$ (Exp. 1A) · Fase 1 · **sin efecto observado**
+* La constante oscila de forma acotada en el caso racional (simétrico) y en el genérico, con amplitud parecida. No se enunciará ningún teorema al respecto.
+
