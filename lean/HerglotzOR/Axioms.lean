@@ -1,5 +1,6 @@
 import HerglotzOR.Example
-import HerglotzOR.Matsubara
+import HerglotzOR.LogLaw
+import HerglotzOR.Rotated
 
 /-!
 # Axioms used by the headline theorems
@@ -32,6 +33,13 @@ namespace HerglotzOR
 #print axioms sum_residueWeight_le
 #print axioms ambiguity_le_lattice
 #print axioms eventually_ambiguity_le
+-- extremal pairs, lower bounds, logarithmic law
+#print axioms exists_pair
+#print axioms ambiguity_noiseless_eq
+#print axioms minimaxError_noiseless_eq
+#print axioms le_ambiguity_lattice
+#print axioms eventually_le_ambiguity
+#print axioms exists_le_ambiguity_of_card
 -- matrix data
 #print axioms matrixGaps_eq
 #print axioms scalar_collapse

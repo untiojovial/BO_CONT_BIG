@@ -6,6 +6,10 @@ import HerglotzOR.PartialFractions
 import HerglotzOR.Blaschke
 import HerglotzOR.Multiband
 import HerglotzOR.Matsubara
+import HerglotzOR.Extremal
+import HerglotzOR.ExtremalPair
+import HerglotzOR.LowerBound
+import HerglotzOR.LogLaw
 import HerglotzOR.Collapse
 import HerglotzOR.Rotated
 import HerglotzOR.Example
