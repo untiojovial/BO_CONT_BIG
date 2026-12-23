@@ -1,0 +1,901 @@
+{
+ "upstream": "https://github.com/untiojovial/BO_Big",
+ "policy": "READ-ONLY. Never modified. Cloned outside this repository; not tracked by git here.",
+ "commit": "89c74d7aec0e90a352f1a9ef3eb0f8ae6b04e30d",
+ "tree": "9b03873493261bb13957d9e42d872bcc621563fd",
+ "commit_date": "2026-12-22T19:38:23+00:00",
+ "toolchain": {
+  "lean": "leanprover/lean4:v4.20.0",
+  "mathlib": "v4.20.0",
+  "mathlib_rev": "c211948581bde9846a99e32d97a03f0d5307c31e",
+  "lean_package": "RheoOED"
+ },
+ "license_file_present": false,
+ "phase0_note": "No file, text, code or Lean proof of BO_Big has been copied into this repository. 'reused' must be set to true, with the destination path, the first time any content is reused.",
+ "files_total": 123,
+ "files_consulted": 21,
+ "files": [
+  {
+   "path": ".gitignore",
+   "sha256": "605ee253594ab50fbe99c1c3ce3fced264194da462fbdaef2c288c3a579d45ff",
+   "bytes": 109,
+   "consulted": true,
+   "how": "read in full",
+   "reused": false
+  },
+  {
+   "path": "README.md",
+   "sha256": "7c7821908646d5ef06b40db0282fa5f5f4d5ddc6f7a0b73ffb3c6f3e2fcaa09b",
+   "bytes": 9471,
+   "consulted": true,
+   "how": "read in full",
+   "reused": false
+  },
+  {
+   "path": "experiments/e1_certificates.py",
+   "sha256": "8190442b68c4faf61c450da93dd7aa6a0e5e57f2d4b6c4f4c1b0428ee768a130",
+   "bytes": 1600,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "experiments/e2_formula_check.py",
+   "sha256": "2c1069cc07a380c16b0a05d5b7c00bd81827aa2111dbc95bb006599dd3262f70",
+   "bytes": 1901,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "experiments/e3_law.py",
+   "sha256": "89ba68c0f0455c1ea6c97aaab60e1b908c801a15b377f46bc920ce8874d2aee0",
+   "bytes": 2725,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "experiments/e4_finite_noise.py",
+   "sha256": "bc31d81927b69ee0f1985d2ec775e0bbff64ea8028a77735e5904a82bd110815",
+   "bytes": 2744,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "experiments/e5_limits.py",
+   "sha256": "63337bcda790f94857eb58549149033c533ea7b142f0d17716cab13b6c0bd66c",
+   "bytes": 2003,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "experiments/e6_real_polyisoprene.py",
+   "sha256": "01d5555a542a6049bdd142f140c0d35bf986d4f8ab2c0359097879c51f3dad62",
+   "bytes": 4143,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "experiments/e7_finite_horizon.py",
+   "sha256": "ded1979ec0706831784158f8abb8805c5bac3b433db61c7f4ff167d285072e2e",
+   "bytes": 2463,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "experiments/e8_real_pla.py",
+   "sha256": "529417d8d0f9a7515da34ae39c1d3a8c3677c48f717f654315607ec565f6a391",
+   "bytes": 1750,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "experiments/e9_limit_and_universality.py",
+   "sha256": "22d7698d84eedd33294d04efd1587edd55ed5d46845e6b491e02467101b8ee46",
+   "bytes": 3333,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "experiments/figures.py",
+   "sha256": "0cd572a6b53fe87f8bbd294bd8c6d013bf2788c5fcc4702c8327e4e08438cdbe",
+   "bytes": 6867,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED.lean",
+   "sha256": "85e575f790cfcabe97237843d7106dee63cb61781f8b6900b1e13f8f839e77a0",
+   "bytes": 2412,
+   "consulted": true,
+   "how": "read in full (correspondence table)",
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Alternation.lean",
+   "sha256": "f5be1e5f95941280bb7f77071efce0d11f71679fbeb8a5ff5f4fef644c1ecdb0",
+   "bytes": 4347,
+   "consulted": true,
+   "how": "statements only",
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Ambiguity.lean",
+   "sha256": "f3e24f6aef0147ca7f704497524082b2db5d5bde160b2ee365e516386150acc2",
+   "bytes": 24059,
+   "consulted": true,
+   "how": "statements of affine_rule_optimal, closed_form, exact_ambiguity, affine_rule_error",
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/BlaschkeCompare.lean",
+   "sha256": "68d06df986732876c6cd42ab145024728558e31db39c3296e45864faea6b9936",
+   "bytes": 5903,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/ClarkPoly.lean",
+   "sha256": "43d60c095b5da546500236ee1f3c2d87243dbbe2a7c7187084cb005096409ced",
+   "bytes": 11864,
+   "consulted": true,
+   "how": "statements only",
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/ClarkRule.lean",
+   "sha256": "0257cc11de841d230b1738f0ebe6929f0b568099dafd0dd937ca5b6d7e3e3f09",
+   "bytes": 13119,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/ClarkSym.lean",
+   "sha256": "a572e7cd17bc56a65bff2d2bd3600ed23d2e9b8f0efcae682ef5abf395bb7fe5",
+   "bytes": 8345,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Confluent.lean",
+   "sha256": "f55804067258f0a913a7ca2a035ad34e08f480317ab1fdb58a4151cc090f7306",
+   "bytes": 14070,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Count.lean",
+   "sha256": "f7a3e63a732705dae1ef8fc85f8e1429ffe2f916a5c3fd2047f94ef92bd26585",
+   "bytes": 5128,
+   "consulted": true,
+   "how": "definition of Delta",
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/DesignBound.lean",
+   "sha256": "3161c82245ebacc42b41b71d747ab1a1707172fc4b540df7e125741935cb4fca",
+   "bytes": 4703,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Divided.lean",
+   "sha256": "491728e73072a16402e3723a7dd744e1e35a427be6e6665f793e6e209e5efd17",
+   "bytes": 7134,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Duality.lean",
+   "sha256": "a0da4d05bb7eb9ffefc8331f0ddee2aa841365bc24100126c3d6d9651c0ecfaf",
+   "bytes": 12079,
+   "consulted": true,
+   "how": "statements only (grep of theorem/def headers)",
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Elliptic.lean",
+   "sha256": "cc24f68a7ee90054e6630e560369b5277aa4efee464076f9711b2f9ca44fce31",
+   "bytes": 7526,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/EqualFreq.lean",
+   "sha256": "15ce6f7d13679211b18f52b01ecec0db112612c5de233ce06b0f961737ec0758",
+   "bytes": 3298,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/EqualGaps.lean",
+   "sha256": "32a5f78985a37ed4bb53cf14427a71ae15074f75d4c399ed0fbb05fd70d8d09f",
+   "bytes": 10079,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/EqualRatio.lean",
+   "sha256": "0c13c4f5945ff114e4d847d5ba71e85a080515d0e1167cc333ded3671c4b656c",
+   "bytes": 4784,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Examples.lean",
+   "sha256": "10a53a08e85bf173426dacecf42bb4fbd66d33c5d2abca53ffbadaa5dd187fc2",
+   "bytes": 6908,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/ExpPoly.lean",
+   "sha256": "e6bb92d98fa3befa9ab556d6356ebf8443c296e175e1c1fc5138e6848f3e2f0e",
+   "bytes": 18968,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Expand.lean",
+   "sha256": "ec53d5abeeeaeb6adbf0e65e5ed56beb67c84e6f63682cfb1ca6ae65b15e0586",
+   "bytes": 16023,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/FreqAmbiguity.lean",
+   "sha256": "91e7de1d00638499d0c7a621e6be8413f6906237aecdf9cebaa5c6fc786e6715",
+   "bytes": 4716,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/FreqCert.lean",
+   "sha256": "175ae197d806069b1569acf3dcdcaaebdf0268d4380fe410034cfa911e49dba7",
+   "bytes": 8752,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/FreqKernel.lean",
+   "sha256": "cdbb92f019e0a90f35c798aa4516b2899d3aef401d7ce0dd6fbe39163677aa20",
+   "bytes": 13236,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/FreqNondeg.lean",
+   "sha256": "2a089cab111273d400e512e6ff7e1f8b77b0cd388053fa7a20e2c834937ae300",
+   "bytes": 7121,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/FreqSlope.lean",
+   "sha256": "16390695b2f84fb905bd8c69dc078e0bce60d5f15317d69084dedaf06dad8df0",
+   "bytes": 6462,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/GammaLimit.lean",
+   "sha256": "4ac906529c89600811d270c9f3a19ec505fb981716c39b0d064125f559c5c6f4",
+   "bytes": 9625,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/GammaMono.lean",
+   "sha256": "7575e7b93d288cc4c8d5e29a049ad01b1fc8d1f03cf13192046c3db6895f0ab4",
+   "bytes": 10161,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Geometry.lean",
+   "sha256": "6c4d894fcd3f6f3375907e88c1b65c0c3917594ff13415f33ddce6ef332937a8",
+   "bytes": 8173,
+   "consulted": true,
+   "how": "definitions of limGamma, limM",
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/HDeriv.lean",
+   "sha256": "11de30492ffe79779c898eec5b14d35570eac6df3f3f58849a53a3eae11a1007",
+   "bytes": 6072,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Haar.lean",
+   "sha256": "cc6b7808a6d94d7c7a19b434839014ca296b6bbfc44606ed8b28ab2468bb466c",
+   "bytes": 10051,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Improve.lean",
+   "sha256": "d8b91128bffec93f5b4307bbab2fa9db64554171c7adbf138ce2c510697812db",
+   "bytes": 19410,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Landen.lean",
+   "sha256": "f4febb120bdd1a63f9e461f9105aac39b5929e3bde9fce4d237c0d22e7be92be",
+   "bytes": 9059,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Law.lean",
+   "sha256": "ea9db20451f9ef38189fa8ac5ff0bdb03551b15d9d9eca9f88d1c03505fa62ca",
+   "bytes": 26107,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Limit.lean",
+   "sha256": "81c09f1f43c91f7a8e98378e633c1ed23c7ca0b55b9decfdcc80006ae06b02bb",
+   "bytes": 3435,
+   "consulted": true,
+   "how": "statement of fundamental_limit",
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/LimitLower.lean",
+   "sha256": "d804a9f4e7ab035c281b6fea40fc704403111c4427781eb9ca4c56bd4af1909c",
+   "bytes": 4870,
+   "consulted": true,
+   "how": "statements only",
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/LimitUpper.lean",
+   "sha256": "2eae0c35251eac14efc38387372c044584e4737e070726e0fcef37291214c02e",
+   "bytes": 4662,
+   "consulted": true,
+   "how": "statements only",
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/LowerCauchy.lean",
+   "sha256": "e737dcbd6100399a4ae7298a1d95ed369587d12e284bb7810701e159629e6a5f",
+   "bytes": 7086,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/LowerCirc.lean",
+   "sha256": "bbd8cca8102caf6ac5ea2afc403ec5842ee356359d4f9fa713fc00c8b64380db",
+   "bytes": 7178,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/LowerKernel.lean",
+   "sha256": "ebdc3d95b8b2eeb03342ae991fcfd504b306b81508c2b2752290cbe514a613fb",
+   "bytes": 4819,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/LowerLaw.lean",
+   "sha256": "8840dd23983bc8747b8e4370c9ef58e8fcd1219118ee664e9726d609d5795583",
+   "bytes": 13066,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/LowerPair.lean",
+   "sha256": "a7c76fd582ccc55470b68224f9f4f64eda77ff800d085a1257f78d90a5b8d2b3",
+   "bytes": 5038,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/LowerPoint.lean",
+   "sha256": "748760d768f95774ee879b74ddcf6bbe5de55dbe3331f2279ccbc02b53936233",
+   "bytes": 7214,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/LowerPole.lean",
+   "sha256": "8d17e7dd9879bc850aef5d61b5d95c13115bea3d5538dc25005d816242fd7f7a",
+   "bytes": 7652,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/LowerValues.lean",
+   "sha256": "7698119d616558aaf0a9cbde0fbf383c2f0b8a79e0a162514e3cfc32066d731b",
+   "bytes": 6119,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Material.lean",
+   "sha256": "e509dd2ea5bcd414f9b417b8f5dfc19ee5094506dc86b06e76d8dd2bd391a165",
+   "bytes": 8769,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/MergedExtremal.lean",
+   "sha256": "beb01248a266e736d6a53dedf91ade467b6620d32b355b0406f21a2be6e1efd0",
+   "bytes": 8021,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Modulus.lean",
+   "sha256": "9986f6dc9f0c653533a43cec32a5b520b5e1c9b7bf29ea4e7600273624bb1a58",
+   "bytes": 8876,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/ModulusErr.lean",
+   "sha256": "9a964328d14325eb075d819b1413ebc74a1262110d7df2ceae1a3b8415883838",
+   "bytes": 6450,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/PairMeasure.lean",
+   "sha256": "4d124faa9826fd20585731e9a1c9e0737e96e1c375e7baf434ba6ed7ef39d2df",
+   "bytes": 5140,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/PartialFractions.lean",
+   "sha256": "bc8c494fb6863693fdda268e5ca6923ad7207d0cf1dfd6443c7f049f5c7ef762",
+   "bytes": 5293,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/PatternWeights.lean",
+   "sha256": "0dd6654cc6e616995535b2f88b78272b74f10d36b8b0c1b789a113bc89ac16b8",
+   "bytes": 4704,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Perturb.lean",
+   "sha256": "97195823624ec3a2efe0fb19e944e30685646d85dcc215dee759789b2ccf65a4",
+   "bytes": 12684,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Phase.lean",
+   "sha256": "11133c03ce26e2d30774b36dbf0df461c4a611da9094a47f236631550a780f31",
+   "bytes": 12275,
+   "consulted": true,
+   "how": "definition of h",
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/PullBack.lean",
+   "sha256": "dfadddccb6acbf16c302cd439603073dd92a288ded80d5cf04299cef21d44f0d",
+   "bytes": 7587,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/RandomCounts.lean",
+   "sha256": "048eedc6d7b3228b9fcb7475e2fc8d5b70d7da89fd7e4d8b919ed36ca76867a9",
+   "bytes": 11721,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/RandomDesign.lean",
+   "sha256": "3fd422124fba88a1b653575d934d7243869b9114ac248f40d27f9245522ce0ec",
+   "bytes": 11257,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/RandomErrors.lean",
+   "sha256": "4be617bde7bac0f14585464d3d9d2132aa1e1e832df18e2e7c6f4105d76fe3c7",
+   "bytes": 14486,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/RandomFreq.lean",
+   "sha256": "88cbdeef1e59c23c669b8ca1d1d3ff025e7c6a38ac74bd8b6a0d293bbc87971e",
+   "bytes": 12064,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/RandomLaw.lean",
+   "sha256": "a4192424d7624af3c93127246219f5b0b6e3f3f3ac86e720ce032bbc63734282",
+   "bytes": 9520,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Readings.lean",
+   "sha256": "8135568dc44f88addc19f4b7c1c068ff3502aad33344bb68f9f6d9c02998b400",
+   "bytes": 8359,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Relaxation.lean",
+   "sha256": "3cb956fcb7cb06811722ea6f7c65793019c1d929595c9ddedc443f51fc3a7e60",
+   "bytes": 12036,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/RelaxationLaw.lean",
+   "sha256": "dec9ed4f061c85d3bcb3e9d59346df743c987e3b97dacfe5008e9f77303b24f9",
+   "bytes": 8066,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Repetitions.lean",
+   "sha256": "89b567863033030f920da7d26da737e7f5a6315e6434044294e9534954754a2f",
+   "bytes": 3020,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Richardson.lean",
+   "sha256": "ddf04ce27859391a44e58d5ae88f0baeb83205012171be74de65f3fe1bfb1d99",
+   "bytes": 16334,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/SlitAlg.lean",
+   "sha256": "c0840ab8e118c88d22880d568ceaa1c877a9a704254683423b9e8be10b1a41e1",
+   "bytes": 13189,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/SlitBlaschke.lean",
+   "sha256": "4dfc1cec99816f14cabd6c153a144a9f525eab0a3997290b7d20cc67b86e9332",
+   "bytes": 10301,
+   "consulted": true,
+   "how": "statements only",
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/SlitNorm.lean",
+   "sha256": "2fa23bfc13a69c79202a280b4ee48e120dd3b63f08a6d022c566ccf47d4a92bd",
+   "bytes": 10146,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/SlitValues.lean",
+   "sha256": "d2b030195322edb322abd08f670c0d339ce382ec6533b14a2a1f34ce4715c36d",
+   "bytes": 2745,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/SmallNoise.lean",
+   "sha256": "3af234c080680201bbc763c46183d4a4aab36b2c73b4e9899f2870798c755d31",
+   "bytes": 8191,
+   "consulted": true,
+   "how": "definitions of freqDesign, lawValue",
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Target.lean",
+   "sha256": "f6a737aee11b564853e5e822934dbe3077af259b760775338bd5404e2636ebbc",
+   "bytes": 16566,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Universality.lean",
+   "sha256": "dad481b42351a1422e16ac043b5d8ee1581d12fe149cebe5b689dafeaaaccaff",
+   "bytes": 23634,
+   "consulted": true,
+   "how": "statements only",
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/UpperLaw.lean",
+   "sha256": "51404516337e5431451670a7ddf1a991bfb259d68175b35e840be7c87e2ead65",
+   "bytes": 17238,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/UpperTools.lean",
+   "sha256": "a4e4468c652bc2dfd1af7b887fa08c0796bdfbe62d5795aeaae707ab187b1fa7",
+   "bytes": 6465,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/RheoOED/Weights.lean",
+   "sha256": "7477f5c404c5815821ce2fea16858481ee03fe67b9ef914c17b91f4197d8b127",
+   "bytes": 5427,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "lean/lake-manifest.json",
+   "sha256": "fdc195b1064585515ef9d47eca66bd6a38b7aeaf582ad4e5424529421f22fe79",
+   "bytes": 3095,
+   "consulted": true,
+   "how": "read in full",
+   "reused": false
+  },
+  {
+   "path": "lean/lakefile.toml",
+   "sha256": "99e8b257c566c2691bd011ddeda2777116cf06f01617b6c09382009ffb973e8c",
+   "bytes": 180,
+   "consulted": true,
+   "how": "read in full",
+   "reused": false
+  },
+  {
+   "path": "lean/lean-toolchain",
+   "sha256": "b1a88ff98b9eb4f96aaf762f9d1ef0e692c9e52a80c51bbb58f3686a6f01571f",
+   "bytes": 25,
+   "consulted": true,
+   "how": "read in full",
+   "reused": false
+  },
+  {
+   "path": "paper/ENVIO.md",
+   "sha256": "cc33ae0c6b5ea65492f38dba0312509d88778fb70500b7db53a8b75d3cb294ab",
+   "bytes": 2813,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "paper/cover_letter.pdf",
+   "sha256": "b93e7be902cb800828536328654d14c1191d9ccdbad8b0e9a0b99d00467a385c",
+   "bytes": 79087,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "paper/cover_letter.tex",
+   "sha256": "25f8269beb5edb89b81a20e9ac9c1cee690056010a0a42e1b249398f678480a4",
+   "bytes": 2845,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "paper/fig1_law.pdf",
+   "sha256": "f0b52cf8d1094e7eb688c746d9ea6635acc71c457f2a89de91720599c9624f2f",
+   "bytes": 38504,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "paper/fig2_limits.pdf",
+   "sha256": "a10633c26a64d19317ddec652ed32c27edc23ef3c5e43743802176c99199c65e",
+   "bytes": 33215,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "paper/fig3_designs.pdf",
+   "sha256": "e45c6c9022d8203807c7736f39375c57f9caa711dcaee9cc56caf6857f402826",
+   "bytes": 18902,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "paper/fig4_real.pdf",
+   "sha256": "81fe0660c9bb98b94baf14ef07d81bc197b6033b684bdb236fe8a33ccd59eef3",
+   "bytes": 39740,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "paper/fig5_limit.pdf",
+   "sha256": "167a6ea2c94d7b09530df9e678338c2cb4fc652824c9f0f7ab7bebd9d5862300",
+   "bytes": 41165,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "paper/iopart.cls",
+   "sha256": "edb9f218ca28a242c794d2c798dccc9dd1e5db12b7b872cdb1fad4e835d7636f",
+   "bytes": 40451,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "paper/iopart12.clo",
+   "sha256": "3294e68650785bc3c87b882d9e407638eaee016fb608f5c68dc79ff00c97e0cb",
+   "bytes": 4698,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "paper/main.pdf",
+   "sha256": "55423906896b644ebe3b6275f1f4f639fcf746a71e0fec6bcd7b0472346446ca",
+   "bytes": 798341,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "paper/main.tex",
+   "sha256": "446eb4eda6e68de50ecabeaf2564e1abaeef8cc59f618e23d5a752e9ed500b81",
+   "bytes": 71797,
+   "consulted": true,
+   "how": "read in full (all sections, appendices, bibliography)",
+   "reused": false
+  },
+  {
+   "path": "pyproject.toml",
+   "sha256": "b18c89f9246682ff49c8ae54e756647caee92f56372cec1bac78fe869782adbe",
+   "bytes": 490,
+   "consulted": true,
+   "how": "read in full",
+   "reused": false
+  },
+  {
+   "path": "results/e1_certificates.json",
+   "sha256": "c91c355b07a7a5514cf8ad928a6b0273b305a931c0d04f401d8c8898972e5869",
+   "bytes": 1148,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "results/e2_formula_check.json",
+   "sha256": "b6977c863fc8887bc6f4eb4bff2c3f9af36aa08e3bec0f7c8179335a29cc8088",
+   "bytes": 82033,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "results/e3_law.json",
+   "sha256": "e6c340320fb3ddc2063c6757f0610e3c5c92cb4b6ff317990a7da96c67ba6c07",
+   "bytes": 8595,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "results/e4_finite_noise.json",
+   "sha256": "d4e211fdf12a96f0aa1a41fc93f74aaf410d4e81394b2b9f84468a87bc965d63",
+   "bytes": 18527,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "results/e5_limits.json",
+   "sha256": "e39138728069fb029c3a234f8ba1fd74d29ddc781fc52b11ada4830674a984cb",
+   "bytes": 12662,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "results/e6_real_polyisoprene.json",
+   "sha256": "6f0722316cd16ca4871776bb332dff0e3430ddb804060d869d28613dd970e12a",
+   "bytes": 11010,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "results/e7_finite_horizon.json",
+   "sha256": "adc51e835c9a6a42e4eaef35d6bbecde4523d54e127cc2e4d1143aa97baa9a74",
+   "bytes": 10009,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "results/e8_real_pla.json",
+   "sha256": "d640aec28383ff7bfe9ad37632e3e442b97279aa7fd5f25a9583c037b4ac3a97",
+   "bytes": 2956,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "results/e9_limit_and_universality.json",
+   "sha256": "748d6057dd768dc32dee6c15be6a1e10b113addd483e0d6c8454a5b3a259d7d8",
+   "bytes": 79055,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "results/fig1_law.png",
+   "sha256": "3511d453096d3d9528871deecc065288f72228352ce6c0099c419404b7c2622f",
+   "bytes": 107490,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "results/fig2_limits.png",
+   "sha256": "1d2a7de47c28e0539e86aa93318d6419f551c03a7d4fc11be2d4581e3cadc05c",
+   "bytes": 101641,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "results/fig3_designs.png",
+   "sha256": "5121af4082cf3c50d5296dd23c1e840d86bba7ddc0c0a18b51cfecdf6a48f0cf",
+   "bytes": 109328,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "results/fig4_real.png",
+   "sha256": "422009ed842de403ae18e738f1ae83a74cec719b69419c98c03a8aa93ea63359",
+   "bytes": 123533,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "results/fig5_limit.png",
+   "sha256": "7af80b23cece4e5a516e9687f31f1df869c969dfa3f8fa83b8b573b5a6635528",
+   "bytes": 174359,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "src/rheo_oed/__init__.py",
+   "sha256": "9a116d5dd55af5426b9694a335f3d930987be41899ec921b76cd9d39e399fd9f",
+   "bytes": 75,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "src/rheo_oed/bounds.py",
+   "sha256": "44067fd785fb7beac66b1ac1f74bbddf8049d9c689c15347ad7c78017da13828",
+   "bytes": 2415,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "src/rheo_oed/certificate.py",
+   "sha256": "031c44859ec6a47ce7485bdaa73d30d81e136eb294a66bbee668c2b963681773",
+   "bytes": 3465,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "src/rheo_oed/extremal.py",
+   "sha256": "69f5475d21173b71c967011d47d70b4aba7c25e85af360874de04313415006d0",
+   "bytes": 7082,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "src/rheo_oed/law.py",
+   "sha256": "3d5e5f1abbec0544541afcbe5114c7210a2d6d16e9a2cadd2a2d649e644e2d3c",
+   "bytes": 2563,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "src/rheo_oed/limits.py",
+   "sha256": "103da6f422429b8cdb685d281686964fc229b8e705348d88a5fa286ee3b897d6",
+   "bytes": 2848,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "src/rheo_oed/relaxation.py",
+   "sha256": "c037d84f15a0a0ce72dd1c12deadcdfe1aea57317a8f556f505252125ab40cb8",
+   "bytes": 3662,
+   "consulted": false,
+   "reused": false
+  },
+  {
+   "path": "tests/test_rheo.py",
+   "sha256": "8139609695fa5c8a56f656ac0d3aaa2d8d4252613d2e26cd9c45ed0c4ec59c5c",
+   "bytes": 12716,
+   "consulted": false,
+   "reused": false
+  }
+ ]
+}

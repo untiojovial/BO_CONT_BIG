@@ -1,0 +1,30 @@
+# Upstream BO_Big must never be tracked here (read-only reference clone lives outside the repo)
+bo_big_ref/
+BO_Big/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# LaTeX
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.toc
+*.synctex.gz
+
+# Lean
+lean/.lake/
+
+# OS / editors
+.DS_Store
+*.swp
