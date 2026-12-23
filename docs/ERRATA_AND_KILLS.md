@@ -220,3 +220,15 @@ Trabajos no mencionados en la especificación que tocan la frontera y deben disc
 * **Alcance.** Los certificados `[ARB]` son independientes del barrido y **rechazaban** los valores malos. El punto (3) no afecta a ninguno publicado: todos usaban holgura $\ge10^{-14}$. El punto (2) no se daba en ningún cálculo anterior.
 * **Revisión.** Repetidos todos los cálculos de la Fase 1 que no llevaban certificado o se derivan de valores sin certificar: 96 registros, 95 iguales. Cambia uno: `1a/symmetric_e12`, de $1{,}472688\cdot10^{-6}$ a $1{,}472660\cdot10^{-6}$ ($2\cdot10^{-5}$ relativo). Ya estaba marcado como no certificado; ahora lo está. Ninguna conclusión depende de él.
 * **Regresión.** `tests/test_phase4.py`. **Regla desde ahora:** todo valor de la Fase 4 que se cite va certificado.
+
+### E-018 — El solver caía cuando los datos no informan nada · Fase 4 · corregido con enmienda
+* Con ruido tan grande que $\Delta=1$, ningún nodo queda activo y el solver terminaba con un error. Apareció en la primera corrida final. No era un valor falso. Historia completa en `docs/PHASE4_RESULTS.md`, enmienda 1.
+
+### E-019 — «Con $\lceil L/2V\rceil+1$ frecuencias se está a factor 2» · Fase 4 · refutada como afirmación general
+* Se cumple hasta $10^{-12}$ en los dos casos del protocolo, pero en `half_filled` falla en $10^{-14}$ (2,022, certificado). La pérdida depende del margen $n-L/2V\in[1,2)$. Lo correcto es lo que dice el Teorema 2: pérdida **acotada**, con constante que depende de la geometría. La observación de la Fase 1 ($\lceil\frac12\operatorname{cap}L\rceil$ nodos para factor $\le2$ en 33 de 36 casos) también es solo empírica.
+
+### K-011 — «La regla minimax reconstruye mejor» · Fase 4 · descartada
+* Con ruido aleatorio y espectros suaves nunca fue la mejor de siete métodos. Lo que aporta es la mejor garantía posible en el peor caso, y la prueba de que nadie puede garantizar más.
+
+### D-003 — De dónde sale la ganancia matricial · Fase 4 · delimitación
+* El exponente mejora por **conocer** las proyecciones. Las dos diagonales bastan para el mismo exponente salvo en la rotación simétrica $\sin(2\varphi+\vartheta)=0$; los elementos no diagonales mejoran la constante.

@@ -18,7 +18,7 @@ La especificación que gobierna el proyecto es [`HERGLOTZ_OR_PROMPT.pdf`](HERGLO
 | 1 | Laboratorio de alta precisión y falsación | **Cerrada** (2026-12-23), GO para los Pilares A, B y D |
 | 2 | Teoría rigurosa y auditoría adversarial | **cerrada**, pendiente de lectura humana: Teoremas 1–3 y dos proposiciones matriciales (`docs/THEORY.md`) |
 | 3 | Lean 4.20 + Mathlib v4.20.0 | **cerrada**: dualidad, reglas explícitas, cotas superiores y testigo $2\times2$, sin `sorry`; las cotas inferiores siguen en papel (`docs/LEAN_STATUS.md`) |
-| 4 | Validación computacional congelada | pendiente |
+| 4 | Validación computacional congelada | **cerrada**, con una enmienda: todos los criterios cumplidos salvo B1.4 en un caso; la regla minimax da la mejor garantía, no el menor error medio (`docs/PHASE4_RESULTS.md`) |
 | 5 | Manuscrito y revisión adversarial #2 | pendiente |
 
 ### Resultado de la Fase 0, en breve
@@ -37,6 +37,11 @@ La especificación que gobierna el proyecto es [`HERGLOTZ_OR_PROMPT.pdf`](HERGLO
 - El Pilar C (matrices) no sostiene un pilar propio: quedan dos proposiciones breves.
 - Detalle, reservas y Go/No-Go: `docs/PHASE1_DISCOVERY.md`. Tablas: `results/phase1/SUMMARY.md`.
 
+### Resultado de la Fase 4, en breve
+- La ley $\varepsilon^\gamma$ se confirma en once niveles de ruido, con valores certificados. Entre 4 y 14 frecuencias bien elegidas pierden menos de un factor 2 frente a 200, hasta $\varepsilon=10^{-12}$.
+- En la rejilla de Matsubara, los intervalos certificados contienen el valor verdadero en las 30 600 pruebas. Con ruido aleatorio, la regla minimax **nunca** fue la de menor error medio.
+- Con dos orbitales y proyecciones conocidas, el exponente pasa de 0,560 a 0,738: 254 veces mejor cota en $\varepsilon=10^{-12}$ con bandas ortogonales.
+
 ## Documentos
 
 | Archivo | Contenido |
@@ -48,6 +53,8 @@ La especificación que gobierna el proyecto es [`HERGLOTZ_OR_PROMPT.pdf`](HERGLO
 | `docs/ADVERSARIAL_MATH_AUDIT.md` | Auditoría hostil de cada demostración |
 | `docs/LEAN_STATUS.md` | Salida de `#print axioms` e inventario: qué está en Lean y qué en papel |
 | `docs/PHASE1_DISCOVERY.md` | Experimentos 1A–1D, evidencia, reservas y decisión Go/No-Go |
+| `docs/PROTOCOL_EXPERIMENTS.md` | Protocolo de la Fase 4, congelado antes de las corridas finales |
+| `docs/PHASE4_RESULTS.md` | Enmienda, veredictos, lectura de los resultados y limitaciones |
 | `paper/SUBMISSION_CHECKLIST.md` | Tareas reservadas al autor humano |
 | `upstream/BO_BIG_MANIFEST.json` | Commit fijado y SHA-256 de todos los archivos de `BO_Big` |
 
@@ -76,6 +83,14 @@ Hace falta [elan](https://github.com/leanprover/elan). La caché de Mathlib ocup
 ```bash
 cd lean && lake exe cache get
 CLEAN=1 ./verify.sh          # menos de dos minutos con 4 núcleos
+```
+
+## Reproducir la Fase 4
+```bash
+export OPENBLAS_NUM_THREADS=1
+experiments/phase4/run.sh final 4                          # 18 minutos con 4 núcleos; rehace results/phase4
+.venv/bin/python experiments/phase4/common.py check        # protocolo y código sin cambios desde la congelación
+.venv/bin/python experiments/phase4_extra/equilibrium_margin.py 14   # exploratorio, fuera del protocolo
 ```
 
 ## Estructura prevista

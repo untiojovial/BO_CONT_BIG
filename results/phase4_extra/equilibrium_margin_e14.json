@@ -1,0 +1,44 @@
+{
+ "status": "exploratory, outside the frozen protocol",
+ "bands": [
+  [
+   -3,
+   -1
+  ],
+  [
+   1,
+   3
+  ]
+ ],
+ "window": [
+  0.5,
+  6
+ ],
+ "e": 14,
+ "protocol_n": 16,
+ "relgap_full": 3.1110106000038315e-11,
+ "certified_full": true,
+ "rows": [
+  {
+   "n": 15,
+   "margin": 0.33452513627297936,
+   "ratio": 4.023294043552897,
+   "relgap": 2.1798573775719545e-157,
+   "certified": true
+  },
+  {
+   "n": 16,
+   "margin": 1.3345251362729793,
+   "ratio": 2.0219185167666978,
+   "relgap": 3.083555798165811e-164,
+   "certified": true
+  },
+  {
+   "n": 17,
+   "margin": 2.3345251362729793,
+   "ratio": 1.4689073623318878,
+   "relgap": 1.7121166402058386e-14,
+   "certified": true
+  }
+ ]
+}

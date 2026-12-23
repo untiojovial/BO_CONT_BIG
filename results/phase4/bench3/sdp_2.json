@@ -2,7 +2,7 @@
  "mode": "final",
  "protocol_sha256": "9fd330ce57f0ecf1e49d914263b8dfc29e7df94220886c0aacfd05efffe2b0e0",
  "seed": 20261223,
- "seconds": 0.6,
+ "seconds": 0.4,
  "theta": 0.05,
  "rows": [
   {

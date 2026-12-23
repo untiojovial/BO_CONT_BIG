@@ -50,3 +50,7 @@ se usan en el manuscrito:
 - [ ] Lectura humana independiente de `docs/THEORY.md` §2–§4.
 - [ ] Búsqueda bibliográfica específica de los enunciados de `docs/PRIORITY_AUDIT.md` §8.
 
+## Añadido en la Fase 4
+- [ ] Decidir si se compara con programas publicados (MaxEnt, Nevanlinna, HLT). Aquí solo hay implementaciones propias mínimas; sin esa comparación el manuscrito no puede decir que supera a ningún programa.
+- [ ] Valorar un caso con ruido gaussiano correlacionado y datos reales de Monte Carlo.
+- [ ] Buscar y leer las fuentes originales de los métodos comparados (Backus–Gilbert, Tikhonov/Morozov, «Pick selection», proyección causal) antes de citarlas (pendiente de cotejo en original).
