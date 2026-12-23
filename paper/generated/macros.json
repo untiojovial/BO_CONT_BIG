@@ -1,0 +1,402 @@
+{
+ "LatCount": {
+  "value": "33",
+  "source": "phase2/t1_check.json",
+  "what": "certified values compared with the bounds of the explicit two-sided theorem"
+ },
+ "LatUpMax": {
+  "value": "1.30",
+  "source": "phase2/t1_check.json",
+  "what": "largest upper bound / value"
+ },
+ "LatLowMax": {
+  "value": "9.77",
+  "source": "phase2/t1_check.json",
+  "what": "largest value / lower bound"
+ },
+ "LimitRatio": {
+  "value": "1.31",
+  "source": "phase1/1b_smeared/beta5_eta1_E0_W100_e014.json",
+  "what": "certified value / sharp limit, beta=5, eta=1, W=100, eps=1e-14"
+ },
+ "BandLo": {
+  "value": "1.16",
+  "source": "phase5/finite_band_beta*.json",
+  "what": "smallest value / law at eps=1e-12, W = c0 L"
+ },
+ "BandHi": {
+  "value": "1.30",
+  "source": "phase5/finite_band_beta*.json",
+  "what": "largest value / law at eps=1e-12, W = c0 L"
+ },
+ "BandCount": {
+  "value": "18",
+  "source": "phase5/finite_band_beta*.json",
+  "what": "certified values with W = c0 L"
+ },
+ "BandC": {
+  "value": "0.25",
+  "source": "phase5/finite_band_beta*.json",
+  "what": "smallest c0 tried"
+ },
+ "RuleLo": {
+  "value": "1.67",
+  "source": "phase2/t2_check_*.json",
+  "what": "explicit rule / ambiguity, smallest"
+ },
+ "RuleHi": {
+  "value": "4.31",
+  "source": "phase2/t2_check_*.json",
+  "what": "explicit rule / ambiguity, largest"
+ },
+ "PairLo": {
+  "value": "1.67",
+  "source": "phase2/t2_check_*.json",
+  "what": "ambiguity / dual pair, smallest"
+ },
+ "PairHi": {
+  "value": "5.31",
+  "source": "phase2/t2_check_*.json",
+  "what": "ambiguity / dual pair, largest"
+ },
+ "RayLo": {
+  "value": "-3.14",
+  "source": "phase2/t3_bounds_ray.json",
+  "what": "-log Delta - sqrt(8 a beta L/pi), beta=1, eps<=1e-4, smallest"
+ },
+ "RayHi": {
+  "value": "-2.93",
+  "source": "phase2/t3_bounds_ray.json",
+  "what": "same, largest"
+ },
+ "BandsHalf": {
+  "value": "[-3,-1]\\cup[1,3]",
+  "source": "phase4/bench1/half_filled_e*.json",
+  "what": "bands"
+ },
+ "GammaHalf": {
+  "value": "0.7118",
+  "source": "phase4/bench1/half_filled_e*.json",
+  "what": "harmonic-measure exponent"
+ },
+ "MHalf": {
+  "value": "0.455",
+  "source": "phase4/bench1/half_filled_e*.json",
+  "what": "1/(2V)"
+ },
+ "SlopeHalf": {
+  "value": "0.7121",
+  "source": "phase4/bench1/half_filled_e*.json",
+  "what": "fitted slope"
+ },
+ "ConstHalf": {
+  "value": "0.036",
+  "source": "phase4/bench1/half_filled_e*.json",
+  "what": "oscillation of log(Delta/eps^gamma)"
+ },
+ "EqHalf": {
+  "value": "1.96",
+  "source": "phase4/bench1/half_filled_e*.json",
+  "what": "worst ratio of the equilibrium design"
+ },
+ "UniHalf": {
+  "value": "1185",
+  "source": "phase4/bench1/half_filled_e*.json",
+  "what": "worst ratio of equally spaced frequencies"
+ },
+ "RuleHalf": {
+  "value": "5.45",
+  "source": "phase4/bench1/half_filled_e*.json",
+  "what": "worst ratio of the explicit rule"
+ },
+ "LogLastHalf": {
+  "value": "2.79",
+  "source": "phase4/bench1/half_filled_e*.json",
+  "what": "geometric grid at eps=1e-12"
+ },
+ "LogBetterHalf": {
+  "value": "7",
+  "source": "phase4/bench1/half_filled_e*.json",
+  "what": "last -log10 eps with the geometric grid better"
+ },
+ "BandsDoped": {
+  "value": "[-3.5,-1.5]\\cup[0.8,2.8]",
+  "source": "phase4/bench1/doped_e*.json",
+  "what": "bands"
+ },
+ "GammaDoped": {
+  "value": "0.7245",
+  "source": "phase4/bench1/doped_e*.json",
+  "what": "harmonic-measure exponent"
+ },
+ "MDoped": {
+  "value": "0.444",
+  "source": "phase4/bench1/doped_e*.json",
+  "what": "1/(2V)"
+ },
+ "SlopeDoped": {
+  "value": "0.7248",
+  "source": "phase4/bench1/doped_e*.json",
+  "what": "fitted slope"
+ },
+ "ConstDoped": {
+  "value": "0.016",
+  "source": "phase4/bench1/doped_e*.json",
+  "what": "oscillation of log(Delta/eps^gamma)"
+ },
+ "EqDoped": {
+  "value": "1.76",
+  "source": "phase4/bench1/doped_e*.json",
+  "what": "worst ratio of the equilibrium design"
+ },
+ "UniDoped": {
+  "value": "755",
+  "source": "phase4/bench1/doped_e*.json",
+  "what": "worst ratio of equally spaced frequencies"
+ },
+ "RuleDoped": {
+  "value": "6.46",
+  "source": "phase4/bench1/doped_e*.json",
+  "what": "worst ratio of the explicit rule"
+ },
+ "LogLastDoped": {
+  "value": "2.17",
+  "source": "phase4/bench1/doped_e*.json",
+  "what": "geometric grid at eps=1e-12"
+ },
+ "LogBetterDoped": {
+  "value": "8",
+  "source": "phase4/bench1/doped_e*.json",
+  "what": "last -log10 eps with the geometric grid better"
+ },
+ "Window": {
+  "value": "[0.5,6]",
+  "source": "phase4/bench1",
+  "what": "frequency window"
+ },
+ "NodesLo": {
+  "value": "4",
+  "source": "phase4/bench1",
+  "what": "fewest nodes"
+ },
+ "NodesHi": {
+  "value": "14",
+  "source": "phase4/bench1",
+  "what": "most nodes"
+ },
+ "BoneTrials": {
+  "value": "44\\,000",
+  "source": "phase4/bench1",
+  "what": "covered Monte Carlo trials"
+ },
+ "MarginA": {
+  "value": "1.994",
+  "source": "phase4_extra/equilibrium_margin_e13.json",
+  "what": "equilibrium design, eps=1e-13 (exploratory)"
+ },
+ "MarginB": {
+  "value": "2.022",
+  "source": "phase4_extra/equilibrium_margin_e14.json",
+  "what": "equilibrium design, eps=1e-14 (exploratory)"
+ },
+ "MarginLess": {
+  "value": "4.02",
+  "source": "phase4_extra/equilibrium_margin_e14.json",
+  "what": "one node less"
+ },
+ "MarginMore": {
+  "value": "1.47",
+  "source": "phase4_extra/equilibrium_margin_e14.json",
+  "what": "one node more"
+ },
+ "MarginC": {
+  "value": "2.043",
+  "source": "phase4_extra/equilibrium_margin_e15.json",
+  "what": "equilibrium design, eps=1e-15 (exploratory)"
+ },
+ "BtwoTrials": {
+  "value": "30\\,600",
+  "source": "phase4/bench2/*.json",
+  "what": "noisy data sets, all covered"
+ },
+ "BtwoFreq": {
+  "value": "32",
+  "source": "phase4/bench2/*.json",
+  "what": "Matsubara frequencies used"
+ },
+ "BtwoEnergies": {
+  "value": "17",
+  "source": "phase4/bench2/*.json",
+  "what": "energies"
+ },
+ "RmsLo": {
+  "value": "1.01",
+  "source": "phase4/bench2/*.json",
+  "what": "minimax RMS / best RMS, smallest"
+ },
+ "RmsHi": {
+  "value": "7.0",
+  "source": "phase4/bench2/*.json",
+  "what": "minimax RMS / best RMS, largest"
+ },
+ "BgWins": {
+  "value": "7",
+  "source": "phase4/bench2/*.json",
+  "what": "cases won by Backus-Gilbert with its own worst-case bound"
+ },
+ "PickWins": {
+  "value": "2",
+  "source": "phase4/bench2/*.json",
+  "what": "cases won by the Nevanlinna-Pick centre"
+ },
+ "BgBoundLo": {
+  "value": "1.31",
+  "source": "phase4/bench2/*.json",
+  "what": "best Backus-Gilbert guarantee / minimax guarantee, smallest"
+ },
+ "BgBoundHi": {
+  "value": "2.00",
+  "source": "phase4/bench2/*.json",
+  "what": "same, largest"
+ },
+ "PickMissLo": {
+  "value": "4",
+  "source": "phase4/bench2/*.json",
+  "what": "per cent of trials with the truth outside the noiseless disc, smallest"
+ },
+ "PickMissHi": {
+  "value": "20",
+  "source": "phase4/bench2/*.json",
+  "what": "same, largest"
+ },
+ "GainLo": {
+  "value": "1.8",
+  "source": "phase4/bench2/*.json",
+  "what": "half width at 1e-2 / at 1e-6, smallest"
+ },
+ "GainHi": {
+  "value": "2.6",
+  "source": "phase4/bench2/*.json",
+  "what": "same, largest"
+ },
+ "BwWidth": {
+  "value": "0.098",
+  "source": "phase4/bench2/*.json",
+  "what": "mean certified half width at 1e-6"
+ },
+ "BwMean": {
+  "value": "0.137",
+  "source": "phase4/bench2/*.json",
+  "what": "mean true smeared density"
+ },
+ "BwParam": {
+  "value": "S=[-12,12],\\ \\beta=10,\\ \\eta=0.4",
+  "source": "phase4/bench2/*.json",
+  "what": "parameters"
+ },
+ "HubWidth": {
+  "value": "0.143",
+  "source": "phase4/bench2/*.json",
+  "what": "mean certified half width at 1e-6"
+ },
+ "HubMean": {
+  "value": "0.124",
+  "source": "phase4/bench2/*.json",
+  "what": "mean true smeared density"
+ },
+ "HubParam": {
+  "value": "S=[-4,4],\\ \\beta=20,\\ \\eta=0.3",
+  "source": "phase4/bench2/*.json",
+  "what": "parameters"
+ },
+ "QcdWidth": {
+  "value": "0.902",
+  "source": "phase4/bench2/*.json",
+  "what": "mean certified half width at 1e-6"
+ },
+ "QcdMean": {
+  "value": "0.638",
+  "source": "phase4/bench2/*.json",
+  "what": "mean true smeared density"
+ },
+ "QcdParam": {
+  "value": "S=[0.3,3],\\ \\beta=48,\\ \\eta=0.08",
+  "source": "phase4/bench2/*.json",
+  "what": "parameters"
+ },
+ "GammaOne": {
+  "value": "0.7383",
+  "source": "phase4/bench3/angles_*.json",
+  "what": "exponent of the first band"
+ },
+ "GammaTwo": {
+  "value": "0.7751",
+  "source": "phase4/bench3/angles_*.json",
+  "what": "exponent of the second band"
+ },
+ "GammaUnion": {
+  "value": "0.5602",
+  "source": "phase4/bench3/angles_*.json",
+  "what": "exponent of the union"
+ },
+ "BandOne": {
+  "value": "[1,2]",
+  "source": "phase4/bench3/angles_*.json",
+  "what": "first band"
+ },
+ "BandTwo": {
+  "value": "[-2.5,-1.25]",
+  "source": "phase4/bench3/angles_*.json",
+  "what": "second band"
+ },
+ "BthreeWindow": {
+  "value": "[1,4]",
+  "source": "phase4/bench3/angles_*.json",
+  "what": "window"
+ },
+ "DiagLo": {
+  "value": "1.04",
+  "source": "phase4/bench3/angles_*.json",
+  "what": "diagonal bound / full bound, smallest"
+ },
+ "DiagHi": {
+  "value": "2.03",
+  "source": "phase4/bench3/angles_*.json",
+  "what": "same, largest"
+ },
+ "ThetaSmall": {
+  "value": "0.05",
+  "source": "phase4/bench3/angles_*.json",
+  "what": "smallest angle"
+ },
+ "GammaUpper": {
+  "value": "0.3488",
+  "source": "phase4/bench3/offdiag.json",
+  "what": "exponent of G_12 on the upper window only"
+ },
+ "OffFull": {
+  "value": "0.0187",
+  "source": "phase4/bench3/offdiag.json",
+  "what": "ambiguity of the off-diagonal weight at 1e-4, full matrix"
+ },
+ "OffHalf": {
+  "value": "0.136",
+  "source": "phase4/bench3/offdiag.json",
+  "what": "same, G_12 on the upper window only"
+ },
+ "Checks": {
+  "value": "55",
+  "source": "phase4/bench4/*.json",
+  "what": "independent comparisons"
+ },
+ "ChecksDigits": {
+  "value": "43",
+  "source": "phase4/bench4/*.json",
+  "what": "fewest agreeing digits"
+ },
+ "ChecksArb": {
+  "value": "12",
+  "source": "phase4/bench4/*.json",
+  "what": "certified primal-dual gaps"
+ }
+}
