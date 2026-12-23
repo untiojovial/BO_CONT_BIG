@@ -97,3 +97,21 @@ def test_theorem_2c_short_designs(case):
                 seen += 1
                 assert math.log(v) >= k0 * d
     assert seen >= 5
+
+
+def test_proposition_4_2_rule_without_conjugate_nodes():
+    H = Multiband([(-3, -2), (1, "1.5")], [2j, 5j, mp.mpc(0, 3)], (1, 2), 36)
+    for k in range(2):
+        for p in (mp.mpf("0.3"), mp.mpf("1.1"), mp.mpf("2.9")):
+            assert abs(H.R(None, (k, p)) - H.R(None, (k, -p))) < mp.mpf(10) ** -28
+    rinf = H.R(mp.mpf(10) ** 60)
+    for z in (mp.mpc("0.3", "0.2"), mp.mpf("0.2"), mp.mpc(7, -3)):
+        assert abs(H.R(z) - rinf - sum(1 / H.dh(j) / (z - x) for j, x in enumerate(H.zeros))) < mp.mpf(10) ** -40
+
+
+@pytest.mark.parametrize("th", ["0.01", "0.7", "1.5"])
+def test_proposition_4_1_norm_inequality(th):
+    th = mp.mpf(th)
+    P1, P2 = mp.matrix([[1, 0], [0, 0]]), mp.matrix([[mp.cos(th) ** 2, mp.cos(th) * mp.sin(th)], [mp.cos(th) * mp.sin(th), mp.sin(th) ** 2]])
+    best = min(mp.svd_c(P1 + mp.mpc(x, y) * P2, compute_uv=False)[0] for x in mp.linspace(-2, 1, 25) for y in (-1, 0, mp.mpf("0.3")))
+    assert best >= mp.sin(th) - mp.mpf(10) ** -40

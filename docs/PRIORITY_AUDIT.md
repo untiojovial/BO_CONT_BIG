@@ -202,3 +202,18 @@ consultas dieron cero resultados, y MathSciNet y zbMATH no se han consultado: es
 | Rakhmanov; Dragnev–Saff | V0 | Equilibrio con restricción (polinomios ortogonales discretos). Datos bibliográficos por verificar. |
 | Beckermann–Kuijlaars | V0 | Equilibrio con restricción y convergencia superlineal de gradiente conjugado. Datos por verificar. |
 
+---
+
+## 8. Actualización de la Fase 2
+
+No se han hecho búsquedas nuevas en la Fase 2. Lo que sigue es lo que habría que contrastar antes de afirmar novedad; nada está cotejado todavía.
+
+| Enunciado de `docs/THEORY.md` | Antecedente que hay que cotejar | Estado |
+|---|---|---|
+| 1A (valor sin ruido $=$ producto de Blaschke) | Disco de Weyl / Nevanlinna–Pick; Schwarz–Pick | probablemente conocido; no se reivindica |
+| Lemas 1.5 y 3.1 (equilibrio con restricción) | Rakhmanov; Dragnev–Saff; Beckermann–Kuijlaars | la teoría es conocida; pendiente de saber si estas densidades aparecen |
+| 1F, 3B, 3C (leyes para la rejilla de Matsubara completa) | Cuniberti–De Micheli–Viano 2001 (sección de ruido) | no encontrada en las búsquedas de la Fase 1; pendiente de lectura íntegra |
+| 2(a) (exponente $\varepsilon^\gamma$) | dos constantes; Trefethen; Demanet–Townsend; `BO_Big` Teorema 13 | exponente conocido; se propone el orden exacto multibanda |
+| 2(c) (recuento $\frac L{2V}+O(1)$, necesario para todo diseño) | `BO_Big` 13(iii) da una cota inferior menor | pendiente de búsqueda específica |
+| Lema 2.4 (regla racional sin ceros parásitos) | Widom 1969; Gonchar–Rakhmanov–Stahl; Bogatyrev | pendiente de búsqueda específica |
+

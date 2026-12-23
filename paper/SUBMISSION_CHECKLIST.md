@@ -46,4 +46,6 @@ se usan en el manuscrito:
 ## Añadido en la Fase 2
 - [ ] Lectura humana independiente de la demostración del Teorema 1 (`docs/THEORY.md` §1).
 - [ ] Buscar en la literatura de Nevanlinna–Pick la fórmula del Teorema 1A (radio del disco de Weyl en el peor caso) y citar la fuente (pendiente de cotejo en original).
+- [ ] Lectura humana independiente de `docs/THEORY.md` §2–§4.
+- [ ] Búsqueda bibliográfica específica de los enunciados de `docs/PRIORITY_AUDIT.md` §8.
 

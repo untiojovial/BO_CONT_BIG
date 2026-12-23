@@ -184,3 +184,15 @@ Trabajos no mencionados en la especificación que tocan la frontera y deben disc
   $\operatorname{Re}\,[1/(B_Nb)]$ como residuo; la inferior usa medidas de Clark y el factor interior $e^{i\tau z}$.
 * Sin esa mejora, el límite de $\eta_{\min}$ de T1 no estaba justificado: un factor constante en $D$ cambia $\log(1/\delta)$ por $\log(2/\delta)$. Con 1B sí se demuestra (Teorema 1D).
 
+### E-013 — T1: de dos constantes a un límite · Fase 2 · mejorado
+* El plan de la Fase 1 daba el caso sin brecha con constantes distintas arriba y abajo. La densidad de equilibrio con restricción es elemental, y el límite existe: $C_*(\pi/2)^p$ (Teorema 1F). La conjetura `[CONJ]` B3 de la Fase 1 predecía el mismo valor; ahora es `[DEM]` para $L\to\infty$.
+
+### E-014 — Desigualdad submedia con polos en la frontera · Fase 2 · corregido antes de publicar
+* La primera redacción del paso 2 de 2.7 no justificaba (2.2). Sustituida por una comparación de tipo Phragmén–Lindelöf.
+
+### K-010 — Construcción con $\le g$ ceros parásitos (Widom / Gonchar–Rakhmanov–Stahl) · Fase 2 · innecesaria
+* La especificación la proponía para $g\ge2$. La regla $R=\frac1h+\sum_ke^{-2c_k}h^{(k)}$ (Lema 2.4) es racional y no introduce ceros parásitos.
+
+### Estado de las leyes `[CONJ]` de la Fase 1
+* **B3** (sin brecha): `[DEM]` cuando $L\to\infty$ (1F). **B2** (semirrecta): `[DEM]` salvo constantes cuando $L\to\infty$ (3B). **B1** (acotado): `[DEM]` en término principal, con el segundo acotado (3A); la constante con $\operatorname{cap}$ sigue `[CONJ]`. La uniformidad en $\beta$ sigue `[CONJ]` en los tres casos.
+

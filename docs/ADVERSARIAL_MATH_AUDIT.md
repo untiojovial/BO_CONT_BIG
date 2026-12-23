@@ -44,3 +44,36 @@ usar la fórmula que se quiere comprobar. `experiments/phase2/t1_check.py`: los 
 **No llegan a los 40 dígitos** que pide la especificación los saltos de $R$ (los limita el truncamiento de la serie de Laurent) ni el Lema 2.2 (enunciado asintótico).
 `experiments/phase2/t2_check.py`: en cinco configuraciones (una, dos y tres bandas) y $\varepsilon=10^{-2},\dots,10^{-12}$, regla explícita$/\Delta$ entre $1{,}67$ y $3{,}72$, y $\Delta/$par dual entre $1{,}67$ y $5{,}31$.
 
+## C. Teorema 1F (límite exacto) y Teorema 3 (§3)
+
+| # | Objeción | Respuesta | Veredicto |
+|---|---|---|---|
+| C1 | La densidad de equilibrio «sale» de un ansatz. | No se usa cómo se encontró: los Lemas 1.5 y 3.1 la verifican con una función explícita de $H^2(\mathbb C_+)$. Cotejado a $10^{-40}$ por cuadratura. | resiste |
+| C2 | Un límite exacto exige errores $o(1)$ en $\log D$, y el muestreo pierde $O(1)$ nodos. | Todos los nodos bajos están en $I$ y se tratan con $\Gamma$, sin error. Los perdidos tienen $\omega\ge\omega_*-h$ y pesan $O(1/\omega_*)$ cada uno. | resiste |
+| C3 | El error $O(\log L)$ en el potencial cambia $\varepsilon$ por $\varepsilon L^{C}$. | Se compensa con $\Lambda=L\mp C\log L$; $\log D$ depende de $\Lambda$ como $p\log\Lambda$ (1F, C) o $\sqrt\Lambda$ (B), y el cambio es $o(1)$. Las $C$ de (1.7) no dependen de $\Lambda$: no hay circularidad. | resiste |
+| C4 | En la cota inferior hay que controlar **infinitos** nodos, y $I$ es finito. | Factor $e^{i\tau z}$ con $\tau=L^{-1/2}$ (1F; coste $\tau\eta\to0$) o $e^{-\psi}$ (3B, 3C; coste constante) más allá de $L^{3/2}$, $L^2$, $L$. La cola cortada en $X=L^4$ es despreciable hasta ahí. | resiste |
+| C5 | 1F usa ceros en $W_I$, pero para la cota inferior los nodos $k\notin I$ no son ceros. | Ahí el potencial vale $\Lambda-O(\log L)$ porque $\omega_k>\omega_*-h$. | resiste |
+| C6 | 3B sustituye $a>0$ por $a=0$ en el núcleo. | Diferencia armónica $P$, con (3.3). Para $\omega_k$ pequeño $P\sim\sqrt\Lambda$ es grande, pero ahí $v\le(1-c)\Lambda$. | resiste |
+| C7 | 3B y 3C: $K$ no es compacto; masa en $\infty$. | Solo se usan las mitades sin compacidad (Lema 1.1). $\sigma(S)=0$ se comprueba con $G=O(\lvert z\rvert^{-3/2})$. | resiste |
+| C8 | 3A: ¿$O(1)/\log L$ es ínfimo o esconde un factor en el exponente principal? | Las dos condiciones difieren en $CN$ frente a $2N\log N$. El término principal $g_\infty L/\log L$ es exacto; el siguiente está solo acotado. | resiste con precisión |
+| C9 | La cota superior de 1F «para todo $S$ cerrado» y la inferior solo para $\mathbb R$. | Así está enunciado. | resiste con precisión |
+| C10 | Los datos con $\beta=20,50$ contradicen 3B ($-\log\Delta-\sqrt{8a\beta L/\pi}$ llega a $-26$). | No: $L\le23$ y $L_c=\pi a\beta/2=31$ y $79$; no es el régimen asintótico. Con $\beta=1$ la diferencia está entre $-2{,}93$ y $-3{,}14$. Declarado en 3.6. | resiste con precisión |
+
+**Cotejo.** `experiments/phase2/t3_check.py`: potenciales de equilibrio; cota superior de 1F dividida por el límite, $1{,}194$, $1{,}031$, $1{,}010$ para $L=10^2,10^3,10^4$. `t3_bounds.py`: la regla $h+1/h$ y el par dual encierran todos los valores contrastados; regla$/\Delta$ entre $1{,}00$ y $1{,}83$. El par dual usa solo los primeros nodos, no el
+diseño de la prueba, y su cociente llega a $88$: **no** ilustra la constante $c$ de la cota inferior.
+
+## D. Proposiciones 4.1 y 4.2
+
+| # | Objeción | Respuesta | Veredicto |
+|---|---|---|---|
+| D1 | 4.1 supone $P_i$ conocidas. | Sí, está en el enunciado. Con $P_i$ desconocidas el problema es otro y no se trata. | resiste con precisión |
+| D2 | El «salto» puede ser invisible en la práctica. | Cierto; se dice en el alcance. | resiste con precisión |
+| D3 | 4.2: ¿la reducción a medidas complejas pierde algo por la positividad de $\Sigma$? | No: $\Sigma_\pm=\nu I\pm(\cdot)$ alcanza cualquier $\kappa$ con $\lVert\kappa\rVert\le2$. | resiste |
+| D4 | 4.2 con $\omega_2=\infty$. | No se afirma: el extremo del arco sería $\infty$ y habría que quitar más nodos. | resiste con precisión |
+
+## E. Pendiente
+
+1. Lectura humana independiente de §1–§4 (la auditoría es del mismo agente que escribió las pruebas).
+2. Cotejo bibliográfico: Weyl/Nevanlinna–Pick (1A), equilibrio con restricción (Rakhmanov; Dragnev–Saff; Beckermann–Kuijlaars), leyes $\varepsilon^\gamma$ (Demanet–Townsend; Trefethen), sección de ruido de Cuniberti–De Micheli–Viano 2001.
+3. A10 y B10: banda finita y grande en T1; $\Omega$ general en T2.
+

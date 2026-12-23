@@ -312,10 +312,44 @@ y la cota inferior vale para todo $M\ge1$. La superior la realizan las primeras 
 $t_k=1-\frac pk+O(k^{-2})$ y $t_k^2=1-\frac{4\xi s_k}{(s_k+\xi)^2+y^2}$, $t_k$ es creciente para $k\ge k_0$. Entonces $q_W\ge\prod_{k<k_0}t_k\cdot\prod_{k_0\le k<k_0+n}t_k=q_{k_0+n}\ge c_1n^{-p}$ para $n\ge1$. Si además
 $D_\varepsilon(W)\le M\,D_\varepsilon(\Omega_\beta)\le C_2ML^{-p}$, queda $n\ge(c_1/(C_2M))^{1/p}L$. $\square$
 
-### 1.5 Qué no dice el Teorema 1
+### Lema 1.5 (equilibrio con la restricción de la rejilla) `[DEM]`
+
+Sean $\lambda=\frac\beta{2\pi}$ (densidad de $\Omega_\beta$), $\Lambda>0$, $\omega_*=\frac{2\Lambda}\beta$ y
+$$\rho(\omega)=\begin{cases}\lambda,&0<\omega\le\omega_*,\\[2pt]\frac{2\lambda}\pi\arcsin\frac{\omega_*}{\omega},&\omega>\omega_*,\end{cases}\qquad k(y,\omega)=\log\left|\frac{y+\omega}{y-\omega}\right|.$$
+Entonces $v(y):=\int_0^\infty k(y,\omega)\rho(\omega)\,d\omega$ cumple $v=\Lambda$ en $[\omega_*,\infty)$ y $v(y)=2\lambda\int_0^y\operatorname{arccosh}\frac{\omega_*}u\,du<\Lambda$ en $(0,\omega_*)$. Además $\int_{\omega_*}^\infty\frac{\rho(\omega)}{\lambda\omega}\,d\omega=\log2$.
+
+*Demostración.* Sea $\rho$ extendida como función impar. $v'(y)=-\mathrm{p.v.}\!\int_{\mathbb R}\frac{\rho(\omega)}{y-\omega}d\omega$. La función $A(\zeta)=\frac{2\lambda}\pi\arcsin\frac{\omega_*}\zeta$ es analítica en $\mathbb C_+$ (el arcoseno lo es en $\mathbb C_-$), es $O(1/|\zeta|)$ en $\infty$ y logarítmica en $0$; está en
+$H^2(\mathbb C_+)$. Como $\arcsin(s-i0)=\frac\pi2-i\operatorname{arccosh}s$ para $s>1$, en $\mathbb R$ se tiene $\operatorname{Re}A=\rho$, $\operatorname{Im}A=-\frac{2\lambda}\pi\operatorname{arccosh}\frac{\omega_*}{|\omega|}$ si $|\omega|<\omega_*$ e $\operatorname{Im}A=0$ si no. En $H^2(\mathbb C_+)$, $\mathrm{p.v.}\!\int\frac{\operatorname{Re}A(\omega)}{y-\omega}d\omega=\pi\operatorname{Im}A(y)$. Luego
+$v'=2\lambda\operatorname{arccosh}(\omega_*/y)$ en $(0,\omega_*)$ y $v'=0$ después; $v(0)=0$, y $\int_0^1\operatorname{arccosh}\frac1u\,du=\int_0^1\frac{du}{\sqrt{1-u^2}}=\frac\pi2$ da $v(\omega_*)=\pi\lambda\omega_*=\Lambda$. La última integral es $\frac2\pi\int_0^1\frac{\arcsin u}udu=\log2$. $\square$
+
+### Lema 1.6 (muestreo de una densidad dentro de la rejilla) `[DEM]`
+
+Sea $\rho:(0,\infty)\to[0,\lambda]$ medible, $M(\omega)=\int_0^\omega\rho$, $X>0$ e $I=\{k\ge0:\ \omega_k\le X,\ \lfloor M(\omega_{k+1})\rfloor>\lfloor M(\omega_k)\rfloor\}$. Entonces $n_I(\omega)=\#\{k\in I:\omega_k\le\omega\}$ cumple $|n_I-M|\le2$ en $[0,X]$; $I$ contiene todo $k$ con $\rho=\lambda$ en $(\omega_k,\omega_{k+1})$, $\omega_k\le X$; si $f\ge0$ es monótona en $J=[c,d]\subset[0,X]$,
+$\bigl|\sum_{k\in I,\,\omega_k\in J}f(\omega_k)-\int_Jf\rho\bigr|\le8\max(f(c),f(d))$. Sea ahora $\kappa_0(y,\omega)$ igual a $k(y,\omega)$ o a $\log\bigl|\frac{\sqrt y+\sqrt\omega}{\sqrt y-\sqrt\omega}\bigr|$ (creciente en $\omega<y$ y decreciente en $\omega>y$). Uniformemente en $k$, $X$ y $\rho$,
+$$\sum_{j\in I,\ j\ne k}\kappa_0(\omega_k,\omega_j)=\int_0^X\kappa_0(\omega_k,\omega)\rho(\omega)\,d\omega+O(\log(2+\omega_k)).\tag{1.7}$$
+
+*Demostración.* Cada celda tiene $M$-masa $\le1$, así que las partes enteras crecen a lo sumo $1$ y, para $\omega\in[\omega_k,\omega_{k+1})$, $n_I(\omega)=\lfloor M(\omega_{k+1})\rfloor-\lfloor M(\omega_0)\rfloor$, con $M(\omega_0)\le1$; de ahí la primera cota. La segunda es sumación por partes. Para (1.7) se aplica esta a los dos lados de $\omega_k$, a distancia $\ge h=\frac{2\pi}\beta$, donde
+$\kappa_0\le\log(C(1+\omega_k))$, y se añade $\int_{|\omega-\omega_k|<h}\kappa_0\rho=O(\log(2+\omega_k))$. $\square$
+
+### Teorema 1F (límite exacto) `[DEM]`
+
+Para todo $z_*=E_0+i\eta\in\mathbb C_+\setminus\Omega_\beta$, con $p=\frac{\beta\eta}\pi$, $x=\frac\beta{2\pi}(\eta-iE_0)$,
+$$\boxed{\ \lim_{\varepsilon\to0}\Bigl(\log\frac1\varepsilon\Bigr)^{p}\,\pi\eta\,\Delta_\varepsilon(\Omega_\beta;\mathbb R)=\Bigl(\frac\pi2\Bigr)^{p}\left|\frac{\Gamma(\kappa+x)}{\Gamma(\kappa-x)}\right|\ }$$
+Además $\limsup_\varepsilon L^p\pi\eta\Delta_\varepsilon(\Omega_\beta;S)$ no supera ese valor para ningún $S\subset\mathbb R$ cerrado, y lo alcanza asintóticamente una regla afín explícita.
+
+*Demostración.* Dado $\Lambda$, sean $\rho$ la del Lema 1.5, $I$ la del Lema 1.6 y $W_I=\{i\omega_k\}_{k\in I}$.
+1. *Valor de $q_I=|B_{W_I}(z_*)|$ cuando $\Lambda\to\infty$ y $X/\Lambda\to\infty$.* $I$ contiene los $k<N_*$ con $N_*=\lambda\omega_*+O(1)=\frac\Lambda\pi+O(1)$, que aportan $q_{N_*}\sim C_*N_*^{-p}$ (Lema 1.4). Para el resto, $\log\bigl|\frac{s-x}{s+x}\bigr|=-\frac ps+O(s^{-3})$ con $s=k+\kappa=\lambda\omega_k$, y por el Lema 1.6 la suma es
+   $-p\int_{\omega_*}^X\frac{\rho}{\lambda\omega}d\omega+O(1/\omega_*)\to-p\log2$. Así $q_I\sim C_*\bigl(\frac{\pi}{2\Lambda}\bigr)^p$.
+2. *Superior.* $\Lambda=L-C_1\log L$, $X=L^2$. Por (1.7) y $v\le\Lambda$, $\frac1{|B_I'(i\omega_k)|}=2\omega_k\exp\sum_{j\in I,j\ne k}k(\omega_k,\omega_j)\le e^{\Lambda+C\log L}$, con $C$ independiente de $C_1$; sumando, $R_I\le e^{\Lambda+C'\log L}$. Con $C_1=C'+1$, $\varepsilon R_I\to0$. Los Lemas 1.1 y 1.2 dan $D_\varepsilon\le q_I(1+\varepsilon R_I)$, y $\Lambda\sim L$.
+3. *Inferior.* $\Lambda=L+C_2\log L$, $X=L^4$, $\tau=L^{-1/2}$, $B=B_{W_I}e^{i\tau z}$ en el Lema 1.3. En los nodos de $I$ la diferencia de transformadas es $0$. Sea $k\notin I$; entonces $\omega_k>\omega_*-h$. Si $\omega_k\le2L^{3/2}$, (1.7), $v(\omega_k)\ge\Lambda-O(1)$ y $\int_X^\infty k\rho\le C\omega_k\omega_*/X\to0$ dan $|B(i\omega_k)|\le e^{-\Lambda+C\log L}$. Si
+   $\omega_k>2L^{3/2}$, $|B(i\omega_k)|\le e^{-\tau\omega_k}\le\varepsilon^2$. En ambos casos, para $C_2$ grande, $\frac{4\eta|B|}{(1-|B|^2)\eta^2}\le2\varepsilon$: el par es admisible, y $D_\varepsilon\ge q_Ie^{-\tau\eta}\sim q_I$. $\square$
+
+*Consecuencias.* (i) El Teorema 1C queda contenido en 1F con mejores constantes ($\frac2e<\frac\pi2<\log(3+2\sqrt2)$), pero 1B conserva interés por ser no asintótico. (ii) En 1E la conclusión vale para **todo $M>1$**, con $cL\le N_M(\varepsilon)\le C_ML$: en el paso 2 se toma $X=T\Lambda$, y el paso 1 da $q_I\le(1+O(1/T))^pC_*\bigl(\frac\pi{2\Lambda}\bigr)^p(1+o(1))$.
+
+### 1.7 Qué no dice el Teorema 1
 
 * **La cota inferior exige $S=\mathbb R$.** Para $S=[-W,W]$ solo se afirma la superior; con $W$ fijo y $\varepsilon\to0$ la ley cambia (régimen B1). El ajuste con $W=100$ es `[NUM]`.
-* **Las constantes de 1C no coinciden:** su cociente es $\bigl(\frac e2\log(3+2\sqrt2)\bigr)^p\approx2{,}40^{\,p}$. El límite exacto, si existe, queda `[CONJ]`; el problema de equilibrio con restricción sugiere cuál es.
+* **1F es asintótico.** La convergencia es lenta, con error relativo $O(\log L/L)$: con $\beta=5$, $\eta=1$ y $\varepsilon=10^{-14}$, el valor certificado es todavía $1{,}31$ veces el límite `[NUM]`. Para $\varepsilon$ concreto se usa 1B.
 * **Modelo de ruido:** $\varepsilon$ acota $|y_k-G(i\omega_k)|$ de forma absoluta y uniforme en $k$. Con otro peso cambian las constantes; un ruido relativo $\propto1/\omega_k$ exige repetir 1B.
 * **Frecuencia bosónica cero:** $z=0\in S$ no es un dato admisible del modelo y se excluye.
 
@@ -460,3 +494,116 @@ con $\sin^2\theta=\frac{(t_a-t)(1+t_b)}{(t_b-t)(1+t_a)}$, que es la expresión d
 * Las constantes $c,C,\kappa$ no son explícitas y degeneran si $\omega_1\to0$, si $r_0$ se acerca a $K$, si se cierra una brecha o si $K$ deja de ser acotado.
 * La especificación pedía $\Omega$ compacto regular simétrico y $S_{\rm bg}$ compacto regular cualesquiera. Aquí se demuestra para $\Omega$ un segmento o semirrecta del eje imaginario y $S_{\rm bg}$ una unión finita de intervalos. El caso general **no se demuestra**.
 * No se afirma que $\varepsilon^{-\gamma}\Delta_\varepsilon$ converja; los datos de la Fase 1 oscilan.
+
+---
+
+## §3. Teorema 3: masa aislada y rejilla de Matsubara con brecha (Pilar B)
+
+### 3.0 Planteamiento y enunciado
+
+$S=\{0\}\cup K$, $F=\mathbf 1_{\{0\}}$; $\Omega_\beta$, $\omega_k$, $\lambda=\frac\beta{2\pi}$, $h_0=\frac{2\pi}\beta$ como en §1. $L=\log\frac1\varepsilon$, $D=\hat{\mathbb C}\setminus\bar K$ con función de Green $g_K$. Las constantes dependen de $K,\beta,\kappa$.
+
+> **Teorema 3** `[DEM]`. Para $0<\varepsilon\le\frac12$:
+> **(A) Espectro acotado.** Si $K\subset\mathbb R\setminus\{0\}$ es unión finita de intervalos compactos y $g_\infty=g_K(0,\infty)$,
+> $$\log\frac1{\Delta_\varepsilon(\Omega_\beta;S)}=g_\infty\,\frac{L}{\log L}\Bigl(1+\frac{\log\log L+O(1)}{\log L}\Bigr)\qquad(\varepsilon\to0).$$
+> Lo realizan las primeras $N(\varepsilon)\sim\frac{L}{2\log L}$ frecuencias, y todo $W\subset\Omega_\beta$ con $n$ elementos cumple $\Delta_\varepsilon(W;S)\ge c\,e^{-2g_\infty n}$.
+> **(B) Semirrecta.** Si $K=[a,\infty)$, $a>0$,
+> $$c\,\exp\Bigl(-\sqrt{\tfrac{8a\beta}{\pi}L}\Bigr)\le\Delta_\varepsilon(\Omega_\beta;S)\le C\,\exp\Bigl(-\sqrt{\tfrac{8a\beta}{\pi}L}\Bigr).$$
+> **(C) Brecha a ambos lados.** Si $K=(-\infty,-a]\cup[a,\infty)$, $a>0$,
+> $$c\,L^{-\beta a/\pi}\le\Delta_\varepsilon(\Omega_\beta;S)\le C\,L^{-\beta a/\pi}.$$
+
+En los tres casos la rejilla de Matsubara destruye la ley de potencias $\varepsilon^\gamma$ del Teorema 2. (C) tiene el mismo exponente que el Teorema 1 con la semianchura de la brecha $a$ en el papel de $\eta$.
+
+### Lema 3.1 (equilibrio con restricción en la semirrecta) `[DEM]`
+
+Sean $\Lambda>0$, $\omega_*=\frac{4\Lambda}{\pi\beta}$, $\rho(\omega)=\lambda$ en $(0,\omega_*]$ y $\rho(\omega)=\lambda\bigl(1-\sqrt{1-\omega_*/\omega}\bigr)$ en $(\omega_*,\infty)$, y $\kappa_0(y,\omega)=\log\bigl|\frac{\sqrt y+\sqrt\omega}{\sqrt y-\sqrt\omega}\bigr|$. Entonces $v(y)=\int_0^\infty\kappa_0(y,\omega)\rho(\omega)d\omega$ vale $\Lambda$ en $[\omega_*,\infty)$ y
+$2\pi\lambda\int_0^{\sqrt y}\sqrt{\omega_*-\eta^2}\,d\eta<\Lambda$ en $(0,\omega_*)$. Además $\int_0^\infty\omega^{-1/2}\rho\,d\omega=\pi\lambda\sqrt{\omega_*}$.
+
+*Demostración.* Con $y=\eta^2$, $\omega=w^2$, $v=\int_0^\infty\log\bigl|\frac{\eta+w}{\eta-w}\bigr|\varphi(w)dw$, $\varphi(w)=2w\rho(w^2)=2\lambda\bigl(w-\sqrt{(w^2-w_*^2)_+}\bigr)$, $w_*=\sqrt{\omega_*}$. $A(\zeta)=2\lambda\bigl(\zeta-\sqrt{\zeta^2-w_*^2}\bigr)$ está en $H^2(\mathbb C_+)$, con $\operatorname{Re}A$ igual a la extensión impar de $\varphi$ e
+$\operatorname{Im}A=-2\lambda\sqrt{(w_*^2-w^2)_+}$ en $\mathbb R$. Como en el Lema 1.5, $\frac{dv}{d\eta}=-\pi\operatorname{Im}A=2\pi\lambda\sqrt{(w_*^2-\eta^2)_+}$, y $v(\omega_*)=2\pi\lambda\cdot\frac{\pi\omega_*}4=\Lambda$. La última integral es $\int_0^\infty\frac{\varphi(w)}wdw=2\lambda w_*\bigl[1+\int_1^\infty(1-\sqrt{1-t^{-2}})dt\bigr]=2\lambda w_*\cdot\frac\pi2$. $\square$
+
+### 3.2 Regla y par dual comunes a (B) y (C)
+
+*Aplicación conforme.* $D$ es simplemente conexo. En (B), $s(z)=\sqrt{a-z}$; en (C), $s(z)=\sqrt{\frac{a-z}{a+z}}$: ambas llevan $D$ sobre $\{\operatorname{Re}s>0\}$ y cumplen $s(\bar z)=\overline{s(z)}$. $g_K(z,\zeta)=\log\bigl|\frac{s(z)+\overline{s(\zeta)}}{s(z)-s(\zeta)}\bigr|$.
+Para $I$ finito, $h_I(z)=\prod_{k\in I}b_{i\omega_k}b_{-i\omega_k}$, $b_\zeta(z)=\frac{s(z)-s(\zeta)}{s(z)+\overline{s(\zeta)}}$: real en $\mathbb R\setminus K$, $h_I(0)=\exp\bigl(-2\sum_Ig_K(0,i\omega_k)\bigr)>0$, y en los dos bordes de $K$, $|h_I|=1$, $h_{I,-}=\overline{h_{I,+}}$.
+
+*Regla.* $R=h_I+\frac1{h_I}$. En $K$, $R_\pm=2\operatorname{Re}h_{I,+}$: no salta, y $|R|\le2$. Como en el Lema 2.4, $R$ es racional, con polos simples en $\pm i\omega_k$ de residuo $1/h_I'$, y finita en $\infty$. $R/R(0)$ vale $1$ en $0$ y es $\le2h_I(0)$ en $K$; por el Lema 1.1(ii),
+$$\Delta_\varepsilon(\Omega_\beta;S)\le2h_I(0)\Bigl(2+\varepsilon\sum_{\zeta}\frac1{|h_I'(\zeta)|}\Bigr).\tag{3.1}$$
+$\frac1{|h_I'(i\omega_k)|}=\frac{2\operatorname{Re}s_k}{|s'(i\omega_k)|}\exp\Bigl(\sum_{\zeta\ne i\omega_k}g_K(i\omega_k,\zeta)\Bigr)$, $s_k=s(i\omega_k)$. El prefactor es $O((1+\omega_k)^2)$ y $g_K(i\omega_k,-i\omega_k)=O(1)$.
+
+*Par dual.* Sean $\psi$ analítica en $D$, real en $\mathbb R\setminus K$, con $\operatorname{Re}\psi>0$, y $\varphi$ con polo simple en $0$: en (B), $\psi=\sqrt{a-z}$, $\varphi=\frac1{z\sqrt{a-z}}$; en (C), $\psi=\sqrt{a^2-z^2}$, $\varphi=\frac1{z\sqrt{a^2-z^2}}$. Sea $G=c_0h_Ie^{-\psi}\varphi$. $G=O(|z|^{-3/2})$ en $\infty$ y sus valores frontera son integrables en $K$
+con norma $\le Cc_0$ (pues $|h_Ie^{-\psi}|\le1$); la fórmula de Cauchy da $G=G_\sigma$ con $\sigma=m\delta_0-\frac1\pi\operatorname{Im}G_+dt|_K$ real, $m=c_0h_I(0)e^{-\psi(0)}|\operatorname{Res}_0\varphi|$, $\sigma(S)=0$ (la integral en $|z|=r$ es $O(r^{-1/2})$). Con $c_0$ fijo y pequeño, $\|\sigma\|\le2$, y $\varphi$ es acotada en $\Omega_\beta$. Luego
+$$\bigl|h_Ie^{-\psi}\bigr|\le\varepsilon\ \text{en }\{i\omega_k\}_{k\notin I}\ \Longrightarrow\ \Delta_\varepsilon(\Omega_\beta;S)\ge c\,h_I(0).\tag{3.2}$$
+
+### 3.3 Demostración de (B)
+
+$I$ es la del Lema 1.6 para la $\rho$ del Lema 3.1.
+1. *Núcleo.* Sea $k_a(y,\omega)=g_K(iy,i\omega)+g_K(iy,-i\omega)$. Para $a=0$, $s=\sqrt{-z}$ y un cálculo directo da $k_0(y,\omega)=\kappa_0(y,\omega)$. Por monotonía del dominio, $k_a\ge\kappa_0$. Recíprocamente, $P(z)=\sum_{j\in I,\pm}[g_a-g_0](z,\pm i\omega_j)$ es armónica y acotada en $\mathbb C\setminus[0,\infty)$, nula en $[a,\infty)$, y en $[0,a]$ vale
+   $\sum g_a(x,\pm i\omega_j)\le C\sum_{j\in I}\omega_j^{-1/2}\le C\sqrt\Lambda$. La medida armónica de $[0,a]$ desde $iy$ es $\le Cy^{-1/2}$ para $y\ge\omega_0$ (núcleo de Poisson del semiplano en $\sqrt{-z}$). Por tanto
+   $$0\le P(i\omega_k)\le C\sqrt{\Lambda/\omega_k}.\tag{3.3}$$
+2. *Valor en $0$.* $2g_a(0,i\omega)=q(\omega):=\log\frac{u+\sqrt a}{u-\sqrt a}$, $u=\sqrt{\tfrac12(\sqrt{a^2+\omega^2}+a)}$: decreciente en $\omega$, con singularidad logarítmica en $0$, y $q(\omega)=2\sqrt2\sqrt{a/\omega}+O(\omega^{-3/2})$. Por el Lema 1.6, y porque $\int_X^\infty\omega^{-1/2}\rho\le C\Lambda X^{-1/2}$,
+   $$\log\frac1{h_I(0)}=\sum_{k\in I}q(\omega_k)=2\sqrt{2a}\int_0^\infty\omega^{-1/2}\rho\,d\omega+O(1)=\sqrt{\tfrac{8a\beta}\pi\Lambda}+O(1)\qquad\text{si }X\ge\Lambda^2 .\tag{3.4}$$
+3. *Superior.* $\Lambda=L-C_1\log L$, $X=L^2$. Por (1.7) y (3.3), $\sum_{\zeta\ne i\omega_k}g_a(i\omega_k,\zeta)\le v(\omega_k)+C\sqrt{\Lambda/\omega_k}+C\log L$. Si $\omega_k\ge\omega_*/2$, es $\le\Lambda+C\log L$; si $\omega_k<\omega_*/2$, $v(\omega_k)\le(1-c)\Lambda$ y también. Con $C_1$ grande, $\varepsilon\sum\frac1{|h_I'|}\le1$, y (3.1), (3.4) dan la cota, pues $\sqrt{\Lambda}=\sqrt L+o(1)$.
+4. *Inferior.* $\Lambda=L+C_2\log L$, $X=L^4$. Sea $k\notin I$, luego $\omega_k>\omega_*-h_0$. Si $\omega_k\le2L^2$: $\log\frac1{|h_I|}\ge\sum_{j\in I}\kappa_0(\omega_k,\omega_j)\ge v(\omega_k)-\int_X^\infty\kappa_0\rho-C\log L\ge\Lambda-C\log L\ge L$, porque la cola es $\le C\sqrt{\omega_k}\,\omega_*X^{-1/2}\le C$. Si $\omega_k>2L^2$: $\operatorname{Re}\psi(i\omega_k)\ge\sqrt{\omega_k/2}\ge L$. Se aplica
+   (3.2), y (3.4). Los $\varepsilon$ no pequeños se cubren cambiando $c,C$. $\square$
+
+La regla usa $|I|=O(L\log L)$ frecuencias.
+
+### 3.4 Demostración de (C)
+
+$I$ es la del Lema 1.6 para la $\rho$ del Lema 1.5 ($\omega_*=2\Lambda/\beta$).
+1. *Núcleo.* Sea $k_a(y,\omega)=g_K(iy,i\omega)+g_K(iy,-i\omega)$. En $\mathbb C_+$, $g_K(z,\zeta)\ge g_{\mathbb R}(z,\zeta)$, luego $k_a\ge k$. $P(z)=\sum_{j\in I}\bigl[g_K(z,i\omega_j)+g_K(z,-i\omega_j)-g_{\mathbb R}(z,i\omega_j)\bigr]$ es armónica y acotada en $\mathbb C_+$, nula en $K$, y en $[-a,a]$ es $\le C\sum_{j\in I}\frac1{\omega_j}\le C\log\Lambda$. Luego $0\le P\le C\log\Lambda$.
+2. *Valor en $0$.* La aplicación $z\mapsto\frac z{a+\sqrt{a^2-z^2}}$ lleva $D$ al disco y $0$ a $0$; así $g_K(0,i\omega)=\operatorname{arcsinh}\frac a\omega$. Con $2\operatorname{arcsinh}\frac a\omega=\frac{2a}\omega+O(\omega^{-3})$ y el Lema 1.6,
+   $$\log\frac1{h_I(0)}=\sum_{k\in I}2\operatorname{arcsinh}\frac a{\omega_k}=2a\lambda\log\omega_*+2a\int_{\omega_*}^X\frac{\rho}{\omega}d\omega+O(1)=\frac{\beta a}\pi\log\Lambda+O(1).$$
+3. *Superior.* $\Lambda=L-C_1\log L$, $X=L^2$: por (1.7) y 1, el exponente de $\frac1{|h_I'|}$ es $\le\Lambda+C\log L$; se concluye con (3.1).
+4. *Inferior.* $\Lambda=L+C_2\log L$, $X=L^4$. Para $k\notin I$ y $\omega_k\le2L$, $\log\frac1{|h_I|}\ge v(\omega_k)-o(1)-C\log L\ge L$; para $\omega_k>2L$, $\operatorname{Re}\psi=\sqrt{a^2+\omega_k^2}\ge L$. Se aplica (3.2). $\square$
+
+### 3.5 Demostración de (A)
+
+Sea $E_\beta=\{i\omega:|\omega|\ge\omega_0\}\cup\{\infty\}$, compacto en $D$. En $E_\beta^2$, $g_K(z,\zeta)=-\log\bigl|\frac1z-\frac1\zeta\bigr|+O(1)$.
+1. *Valor en $0$.* $g_K(0,i\omega)=g_K(0,-i\omega)$, y $g_K(0,\cdot)$ es armónica en $\infty$; la parte par en $1/\omega$ da $g_K(0,i\omega)=g_\infty+O(\omega^{-2})$. Para **todo** $J\subset\mathbb N_0$ finito, $\sum_{k\in J}2g_K(0,i\omega_k)=2g_\infty|J|+O(1)$, uniformemente en $J$.
+2. *Par.* Sea $h$ la función del Lema 2.3 para $\mathcal Z=\{\pm i\omega_k\}_{k\in J}$, $|J|=n$, y $G=c_0h\varphi$ como en 2.6 (con $r_0=0$). Se anula en los nodos de $J$, y su masa en $0$ es $\ge c\,e^{-2g_\infty n}$. Eso prueba la cota para todo $W$, incluso con $\varepsilon=0$. Para $\Omega_\beta$, sea $J=\{0,\dots,N-1\}$: si $k\ge N$,
+   $$|h(i\omega_k)|\le e^{CN}\prod_{j<N}\Bigl|\frac1{\omega_j^2}-\frac1{\omega_k^2}\Bigr|\le e^{CN}\prod_{j<N}\omega_j^{-2}\le e^{-2N\log N+C'N}.$$
+   Si $2N\log N-C''N\ge L$, $\Delta_\varepsilon(\Omega_\beta;S)\ge c\,e^{-2g_\infty N}$.
+3. *Regla.* Con $J=\{0,\dots,N-1\}$ y el Lema 2.4, falta acotar los residuos:
+   $$\frac1{|h'(i\omega_k)|}\le e^{CN}\omega_k^2\cdot\omega_k\prod_{j<N,j\ne k}\frac{\omega_j^2\omega_k^2}{|\omega_k^2-\omega_j^2|}\le e^{2N\log N+C'N},$$
+   porque $\prod_j\omega_j^2\le e^{2N\log N+CN}$, $\omega_k^{2N}\le e^{2N\log N+CN}$ y $\prod_{j\ne k}|\omega_k^2-\omega_j^2|=h_0^{2(N-1)}\,k!\,(N-1-k)!\prod_{j\ne k}(k+j+2\kappa)\ge e^{2N\log N-CN}$ ($k!(N-1-k)!\ge2^{-N}(N-1)!$). Si $2N\log N+C''N\le L$, $\Delta_\varepsilon\le Ce^{-2g_\infty N}$, como en 2.5.
+4. *Conclusión.* Las dos condiciones dan $N=\frac L{2(\log N+O(1))}$ con $\log N=\log L-\log\log L+O(1)$, es decir, $2N=\frac L{\log L}\bigl(1+\frac{\log\log L+O(1)}{\log L}\bigr)$. $\square$
+
+### 3.6 Qué no dice el Teorema 3
+
+* En (B) y (C) las constantes $c,C$ no son óptimas ni explícitas, y no se afirma que haya límite. En (A) el error $O(1)/\log L$ en el exponente no se reduce; la fórmula con $\operatorname{cap}$ de la Fase 1 lo hace, y sigue siendo `[CONJ]`.
+* La ley completa $U(L)$ de la Fase 1, que incluye el cruce en $L_c=\pi a\beta/2$, sigue siendo `[CONJ]` como descripción uniforme en $\beta$. (B) solo prueba su comportamiento cuando $L\to\infty$ con $a\beta$ fijo: en $\beta=20$ y $50$ los datos de la Fase 1 ($\varepsilon\ge10^{-10}$) aún no están en ese régimen.
+* Semirrecta con varias bandas, $K=[a,b]\cup[c,\infty)$, u otras masas aisladas: no se demuestra.
+
+---
+
+## §4. Dos proposiciones para datos matriciales
+
+Quedan del Pilar C tras el recorte acordado al cerrar la Fase 1. Son consecuencias breves del Teorema 2 y no se presentan como teoremas principales. $\Omega=\{i\omega:\omega_1\le\omega\le\omega_2\}$, $0<\omega_1<\omega_2<\infty$. Para $K$ unión finita de intervalos compactos con
+$0\notin K$, $\Delta^K_\varepsilon=\Delta_\varepsilon(\Omega;\{0\}\cup K)$ con objetivo $\mathbf 1_{\{0\}}$, y $\gamma(K)$ es su exponente (Teorema 2).
+
+### Proposición 4.1 (el exponente salta con el ángulo entre proyecciones) `[DEM]`
+
+Sean $K_1,K_2$ uniones finitas disjuntas de intervalos compactos, $0\notin K_1\cup K_2$, y $P_i=v_iv_i^*$ proyecciones de rango uno en $\mathbb C^2$ con ángulo $\vartheta\in[0,\frac\pi2]$, $|v_1^*v_2|=\cos\vartheta$. Modelo: $\Sigma=\mu_1P_1+\mu_2P_2$, $\mu_i\in\mathcal P(\{0\}\cup K_i)$, con $P_i$ conocidas; datos
+$G_\Sigma$ en $\Omega$ con ruido $\varepsilon$ en norma de operador; objetivo $\operatorname{tr}\Sigma(\{0\})=\mu_1(\{0\})+\mu_2(\{0\})$. Sea $\Delta_\vartheta(\varepsilon)$ la ambigüedad. Entonces, si $\vartheta>0$,
+$$\max_i\Delta^{K_i}_\varepsilon\le\Delta_\vartheta(\varepsilon)\le\Delta^{K_1}_{\varepsilon/\sin\vartheta}+\Delta^{K_2}_{\varepsilon/\sin\vartheta},\qquad\text{y}\qquad\tfrac12\Delta^{K_1\cup K_2}_{\varepsilon}\le\Delta_0(\varepsilon)\le2\Delta^{K_1\cup K_2}_{\varepsilon}.$$
+Por tanto $\Delta_\vartheta(\varepsilon)\asymp_\vartheta\varepsilon^{\min(\gamma(K_1),\gamma(K_2))}$ para todo $\vartheta\in(0,\frac\pi2]$, mientras que $\Delta_0(\varepsilon)\asymp\varepsilon^{\gamma(K_1\cup K_2)}$, con $\gamma(K_1\cup K_2)<\min_i\gamma(K_i)$.
+
+*Demostración.* Sean $\tau_i=\mu_i-\mu_i'$; el dato es $\|G_{\tau_1}(z)P_1+G_{\tau_2}(z)P_2\|\le2\varepsilon$. Si $w\perp v_2$ es unitario, $\|(\alpha P_1+\beta P_2)w\|=|\alpha||v_1^*w|=|\alpha|\sin\vartheta$ para $\alpha,\beta\in\mathbb C$; igual con los papeles cambiados. Así
+$|G_{\tau_i}|\le2\varepsilon/\sin\vartheta$, y sale la cota superior. La inferior: $\tau_j=0$ para $j\ne i$. Si $\vartheta=0$ solo se observa $\tau=\tau_1+\tau_2$, con $\tau(S)=0$ y $\|\tau\|\le4$: $\tau/2$ es admisible para $K_1\cup K_2$ con ruido $\varepsilon/2$, de donde $\Delta_0(\varepsilon)\le2\Delta^{K_1\cup K_2}_{\varepsilon/2}$.
+Recíprocamente, dada $\sigma$ admisible para $K_1\cup K_2$, sean $\tau_i=\frac12(\sigma|_{K_i}-\sigma(K_i)\delta_0)$: masa nula, $\|\tau_i\|\le\|\sigma\|\le2$, $\tau_1+\tau_2=\frac12\sigma$. Los órdenes salen del Teorema 2; la desigualdad estricta, del principio del máximo: al añadir $K_2$ baja la medida armónica de $\Omega\cup\bar\Omega$ en $0$. $\square$
+
+*Alcance.* El salto es en $\varepsilon\to0$ con $\vartheta$ fijo. Para $\varepsilon$ dado, la cota superior degenera cuando $\sin\vartheta\sim\varepsilon$. Los datos de la Fase 1 cumplen las cotas, pero **no resuelven** el salto ($0{,}738$ frente a $0{,}713$).
+
+### Proposición 4.2 (coste de medir solo $G_{12}$ en $\mathbb C_+$) `[DEM]`
+
+Sean $S=\{0\}\cup K$, $\Sigma\in M^d_I(S)$, $d\ge2$, objetivo $\operatorname{Re}\Sigma_{12}(\{0\})$, y datos $G_{\Sigma,12}$ **solo** en $\Omega\subset\mathbb C_+$, con error $\varepsilon$. La ambigüedad es
+$$\Delta^{12}_\varepsilon=\sup\{\operatorname{Re}\kappa(\{0\}):\ \kappa\ \text{medida compleja en }S,\ \kappa(S)=0,\ \|\kappa\|_{TV}\le2,\ |G_\kappa|\le2\varepsilon\text{ en }\Omega\}\asymp\varepsilon^{\gamma_+},$$
+con $\gamma_+$ la medida armónica de $\Omega$ (sin $\bar\Omega$) en $0$ respecto de $\hat{\mathbb C}\setminus(K\cup\Omega)$, y $\gamma_+<\gamma(K)$. Con la matriz completa en $\Omega$ el orden es $\varepsilon^{\gamma(K)}$ (Proposición 0.6(i)): medir $G_{21}$ mejora el exponente.
+
+*Demostración.* *Reducción.* $|\Sigma_{12}|\le\frac12(\Sigma_{11}+\Sigma_{22})$ como medidas, luego $\|\Sigma_{12}\|_{TV}\le1$, y las diferencias cumplen las tres condiciones. Recíprocamente, dada $\kappa$, sean $\kappa_0=\kappa/2$ y $\nu=|\kappa_0|+(1-\|\kappa_0\|)\delta_x$, $x\in K$; $\Sigma_\pm=\nu I\pm(\kappa_0e_1e_2^*+\bar\kappa_0e_2e_1^*)\succeq0$,
+$\Sigma_\pm(S)=I$ y $(\Sigma_+-\Sigma_-)_{12}=\kappa$.
+*Orden.* Se repite §2 con $E=\Omega$ y $N=n$ ceros $z_j=Z(x_j)$, sin conjugados: los Lemas 2.1 y 2.2 (un arco) valen igual, y el Lema 2.3 también, salvo $h(\bar z)=\overline{h(z)}$. Sea $h^*(z)=\overline{h(\bar z)}$. En $[a_k,b_k]$, $h^*_\mp=\overline{h_\pm}$ y $\frac1{h_\pm}=e^{-2c_k}h^*_\mp$, luego
+$R=\frac1h+\sum_ke^{-2c_k}(h^*)^{(k)}$ es racional, con polos solo en los $z_j$, y $R(r)/R(0)$ da una regla lineal compleja $\kappa(\{0\})\approx\sum_j\gamma_jG_\kappa(z_j)$: si $\kappa$ es admisible, $|\kappa(\{0\})|\le\frac{2\sup_K|R|+2\varepsilon\sum|h'(z_j)|^{-1}}{|R(0)|}\le C\varepsilon^{\gamma_+}$, como en 2.5
+(la constante $R(\infty)$ no contribuye porque $\kappa(S)=0$). El par de 2.6 funciona con densidad compleja $-\frac1{2\pi i}(G_+-G_-)$, multiplicando por una constante unimodular para que $\kappa(\{0\})>0$. Estricta: principio del máximo. $\square$
