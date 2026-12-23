@@ -64,6 +64,7 @@ def build():
     r = load(src)
     lim = lambda b, h: math.gamma(0.5 + b * h / (2 * math.pi)) / abs(math.gamma(0.5 - b * h / (2 * math.pi))) * (math.pi / 2) ** (b * h / math.pi)
     put("LimitRatio", fix(r["delta_normalised"] * (14 * LN10) ** (5 / math.pi) / lim(5, 1), 2), src, "certified value / sharp limit, beta=5, eta=1, W=100, eps=1e-14")
+    put("LatBand", f"{r['W']:.0f}", src, "half bandwidth R of the certified values")
     fb = [load(f"phase5/finite_band_{k}.json") for k in ("beta5_eta1_E0_c0.5", "beta5_eta1_E1_c1", "beta20_eta0.25_E0_c0.25")]
     assert all(q["certified"] for f in fb for q in f["rows"])
     v = [q["over_law"] for f in fb for q in f["rows"] if q["e"] == 12]

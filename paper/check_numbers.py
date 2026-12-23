@@ -17,6 +17,9 @@ ALLOWED = {                      # regular expression -> why it is not a result
     r"[01]?\.\d+\\(textwidth|linewidth|baselineskip)": "length",
     r"\d+(\.\d+)?(pt|em|ex|mm|cm|in)\b": "length",
     r"10\^\{-(2|4|6|7|8|12|13|14|15)\}": "noise level of the protocol, not a result",
+    r"10\^\{-(?=\\res)": "power of ten whose exponent is a macro",
+    r"_\{(12|21)\}": "matrix entry",
+    r"``200 geom.''|\b200(?= geometrically)": "size of the dense sweep fixed in the protocol",
     r"\{\d+\}\{(l|c)\}": "table column",
     r"65E05|47A57|41A25|30E05|82C10|68V20|\b\d\d[A-Z]\d\d\b": "MSC code",
 }

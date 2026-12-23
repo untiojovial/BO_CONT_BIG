@@ -1,0 +1,802 @@
+% Manuscript of HERGLOTZ-OR.  Build: cd paper && latexmk -pdf main.tex   (numbers: python make_macros.py; figures: python make_figures.py)
+\pdfminorversion=5
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,array,booktabs,microtype,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlist[enumerate]{label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\allowdisplaybreaks
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Cp}{\mathbb{C}_+}
+\newcommand{\Chat}{\widehat{\mathbb{C}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\om}{\omega}
+\newcommand{\Om}{\Omega}
+\newcommand{\Lat}{\Omega_\beta}
+\newcommand{\Pro}{\mathcal{P}}
+\newcommand{\Mz}{\mathcal{M}_0}
+\newcommand{\dom}{\mathcal{D}}
+\newcommand{\ND}{\mathsf{D}}
+\newcommand{\err}{\mathcal{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\,d}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\lean}{\textup{[Lean]}}
+\newcommand{\paper}{\textup{[paper]}}
+\newcommand{\humantodo}[1]{\textbf{[#1]}}      % only for data that the human authors must supply; see SUBMISSION_CHECKLIST.md
+\input{generated/macros}
+
+\title[Optimal recovery for Herglotz--Nevanlinna measures]{Condenser capacity, discrete Matsubara grids, and non-commutative optimal recovery for Herglotz--Nevanlinna spectral measures}
+\author{\humantodo{Author names}}
+\address{\humantodo{Affiliations, e-mail addresses, ORCID}}
+\subjclass[2020]{Primary 30E05, 41A25; Secondary 47A57, 65E05, 82C10, 68V20}
+\keywords{Analytic continuation, optimal recovery, Nevanlinna--Pick interpolation, harmonic measure, constrained equilibrium, Matsubara frequencies, spectral functions, formal verification}
+
+\begin{document}
+\begin{abstract}
+We ask how much of a probability measure on the real line can be recovered from noisy values of its Cauchy transform on the imaginary axis. In physics this is analytic continuation from Matsubara frequencies. The ambiguity $\Delta_\eps$ is the largest difference of a linear functional between two measures whose data agree within the noise $\eps$; half of it is the minimax error of all estimators. For the spectral density smeared at scale $\eta$, at inverse temperature $\beta$, we show that the whole infinite lattice of data determines it only up to a power of a logarithm, with a sharp constant: $(\log\frac1\eps)^{\beta\eta/\pi}\,\pi\eta\,\Delta_\eps$ converges to an explicit quotient of Gamma functions. The attainable resolution therefore improves only like $1/\log\log\frac1\eps$, a number of frequencies of order $\log\frac1\eps$ carries all the information, and the law persists for bandwidths of order $\log\frac1\eps$. For the weight of an isolated point outside finitely many bands, observed on a continuous window, $\Delta_\eps$ has exact order $\eps^\gamma$ with $\gamma$ a harmonic measure, and $\frac1{2V}\log\frac1\eps+O(1)$ frequencies are necessary and sufficient, $V$ being the modulus of a condenser. On the Matsubara lattice three other laws replace this power. Two results for matrix-valued measures describe when off-diagonal data change the exponent. The duality, the explicit rules and the non-asymptotic upper bounds are verified in Lean~4; which lower bounds are proved only on paper is stated precisely. Certified computations test the laws and show where the minimax rule loses, on average, to standard methods.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+Let $\mu$ be a probability measure on a closed set $S\subset\R$ and let
+\begin{equation}\label{eq:G}
+G_\mu(z)=\int_S\frac{\dd\mu(r)}{z-r},\qquad z\in\C\setminus S,
+\end{equation}
+be its Cauchy transform. Up to sign, these are the Herglotz--Nevanlinna functions with integral representation of this type. We are given noisy values $y_j$ of $G_\mu$ at points $z_j$ of the upper half-plane, with $\abs{y_j-G_\mu(z_j)}\le\eps$, and we want a linear functional $\int F\dd\mu$.
+
+The main example comes from quantum many-body physics. There $\mu$ is a spectral function at inverse temperature $\beta$, and computations deliver $G_\mu$ at the Matsubara frequencies
+\begin{equation}\label{eq:lattice}
+\Lat=\{i\om_k:k\ge0\},\qquad \om_k=\frac{2\pi}\beta(k+\kappa),\qquad 0<\kappa\le1,
+\end{equation}
+where $\kappa=\frac12$ for fermions and $\kappa=1$ for bosons without the zero frequency. Two functionals matter most. The first is the \emph{smeared density}
+\begin{equation}\label{eq:target}
+A_\eta(E_0)=\int\frac1\pi\,\frac{\eta}{(r-E_0)^2+\eta^2}\dd\mu(r)=-\tfrac1\pi\Im G_\mu(E_0+i\eta),
+\end{equation}
+that is, the spectral function seen at resolution $\eta$. The second is the weight $\mu(\{r_0\})$ of an isolated point, for instance a quasiparticle peak inside a gap. Recovering either from imaginary frequencies is an ill-posed problem with a large literature; see \cref{sec:related}.
+
+We measure the difficulty by the \emph{ambiguity}
+\begin{equation}\label{eq:Delta}
+\Delta_\eps(W;S)=\sup\Bigl\{\int F\dd\mu_1-\int F\dd\mu_2:\ \mu_i\in\Pro(S),\ \abs{G_{\mu_1}(z)-G_{\mu_2}(z)}\le2\eps\ \text{ for all }z\in W\Bigr\},
+\end{equation}
+where $W$ is the set of points where data are taken and $\Pro(S)$ is the set of probability measures on $S$. Two measures that realise the supremum are compatible with a common data vector, so no estimator can have a worst-case error below $\frac12\Delta_\eps$. The converse is also true, and affine estimators suffice (\cref{lem:duality}). Any statement about $\Delta_\eps$ is therefore a statement about the best possible method, whatever its nature.
+
+\subsection{Main results}\label{sec:results}
+Throughout, $L=\log\frac1\eps$.
+
+\begin{theorem}[Smeared density, lattice data]\label{thm:sharp}
+Let $z_*=E_0+i\eta$ with $\eta>0$ and $z_*\notin\Lat$. Put
+\[
+p=\frac{\beta\eta}\pi,\qquad x=\frac\beta{2\pi}(\eta-iE_0),\qquad C_*=\left|\frac{\Gamma(\kappa+x)}{\Gamma(\kappa-x)}\right|,\qquad \ND_\eps(\cdot\,;S)=\pi\eta\,\Delta_\eps(\cdot\,;S)\in[0,1].
+\]
+\begin{enumerate}
+\item \textup{(Sharp limit.)} $\displaystyle\lim_{\eps\to0}\Bigl(\log\frac1\eps\Bigr)^{p}\,\ND_\eps(\Lat;\R)=C_*\Bigl(\frac\pi2\Bigr)^{p}.$
+For every closed $S\subset\R$ the upper limit is at most this value, and an explicit affine rule attains it.
+\item \textup{(Noise profile.)} The same holds if the noise at $i\om_k$ is bounded by $\eps\theta_k$ instead of $\eps$, for any weights with $(1+\om_k)^{-m}\le\theta_k\le(1+\om_k)^m$, $m\ge0$ fixed.
+\item \textup{(Finite bandwidth.)} For every $c_0>0$ there are $c,\eps_0>0$ such that $\ND_\eps(\Lat;[-R,R])\ge cL^{-p}$ whenever $\eps\le\eps_0$ and $R\ge c_0L$.
+\item \textup{(Useful frequencies.)} For every $M>1$ there are $c_M,C_M>0$ such that, for small $\eps$, the least number of frequencies of $\Lat$ whose ambiguity is at most $M\Delta_\eps(\Lat;\R)$ lies between $c_ML$ and $C_ML$.
+\item \textup{(Resolution.)} For fixed $\delta\in(0,1)$, the smallest $\eta$ with $\ND_\eps(\Lat;\R)\le\delta$ satisfies $\displaystyle\eta_{\min}(\eps)\sim\frac{\pi\log(1/\delta)}{\beta\log\log(1/\eps)}$ as $\eps\to0$.
+\end{enumerate}
+\end{theorem}
+
+The physical content is blunt. Without a gap, reducing the noise by a factor of a million changes $L$ by a constant, and the guaranteed accuracy of any method improves by the corresponding power of that change. \Cref{thm:sharp}(b) says that this does not depend on whether the error is absolute or relative, and (c) that it is not an artefact of an unbounded spectrum: the law governs as long as the bandwidth is at least a small multiple of $\log\frac1\eps$ (with $\beta$ fixed). \Cref{thm:explicit} gives explicit two-sided bounds for every $\eps$, not only in the limit.
+
+For the second functional let $K=\bigcup_{k=1}^g[a_k,b_k]$ be a finite union of disjoint compact intervals, $r_0\in\R\setminus K$, $S=\{r_0\}\cup K$ and $F=\one_{\{r_0\}}$. Data are first taken on a continuous window $\Om=\{i\om:\om_1\le\om\le\om_2\}$, $0<\om_1<\om_2\le\infty$. Let $E$ be the closure of $\Om\cup\overline\Om$ in the sphere, $w$ the harmonic measure of $E$ in $\Chat\setminus(K\cup E)$, and
+\begin{equation}\label{eq:gammaV}
+\gamma=w(r_0)\in(0,1),\qquad V=\text{ the modulus of the condenser }(K,E),
+\end{equation}
+normalised so that $2\pi/V$ is the flux of $w$ through $E$.
+
+\begin{theorem}[Isolated mass, continuous window]\label{thm:window}
+There are constants $c,C>0$ and $\theta\in(0,1)$ depending only on $K$, $r_0$ and $\Om$ such that, for $0<\eps\le\frac12$:
+\begin{enumerate}
+\item $c\,\eps^\gamma\le\Delta_\eps(\Om;S)\le C\,\eps^\gamma$;
+\item an explicit set $W_\eps\subset\Om$ of at most $\lceil L/2V\rceil$ frequencies, with an explicit affine rule, already has $\Delta_\eps(W_\eps;S)\le C\eps^\gamma$;
+\item every finite $W\subset\Om$ satisfies $\Delta_\eps(W;S)\ge c\,\eps^\gamma\exp\bigl(\theta\,(L-2V\abs W)_+\bigr)$.
+\end{enumerate}
+Consequently, for each sufficiently large $M$, the least number of frequencies with $\Delta_\eps(W;S)\le M\eps^\gamma$ is $\frac1{2V}\log\frac1\eps+O_M(1)$.
+\end{theorem}
+
+\begin{theorem}[Isolated mass, lattice data]\label{thm:gap}
+Let $S=\{0\}\cup K$ and $F=\one_{\{0\}}$. For $0<\eps\le\frac12$, with constants depending on $K,\beta,\kappa$:
+\begin{enumerate}
+\item if $K\subset\R\setminus\{0\}$ is a finite union of compact intervals and $g_\infty$ is the Green function of $\Chat\setminus K$ between $0$ and $\infty$, then
+\[
+\log\frac1{\Delta_\eps(\Lat;S)}=g_\infty\,\frac{L}{\log L}\Bigl(1+\frac{\log\log L+O(1)}{\log L}\Bigr)\qquad(\eps\to0);
+\]
+\item if $K=[a,\infty)$, $a>0$, then $\Delta_\eps(\Lat;S)\asymp\exp\bigl(-\sqrt{8a\beta L/\pi}\,\bigr)$;
+\item if $K=(-\infty,-a]\cup[a,\infty)$, $a>0$, then $\Delta_\eps(\Lat;S)\asymp L^{-\beta a/\pi}$.
+\end{enumerate}
+\end{theorem}
+
+The three laws replace the power $\eps^\gamma$ of \cref{thm:window}: a lattice that starts at $\om_0>0$ and has bounded density is a much poorer data set than an interval. In (c) half the gap, $a$, plays the role that the resolution $\eta$ plays in \cref{thm:sharp}, with the same exponent.
+
+\begin{table}[t]
+\centering\small
+\caption{Main results, what they need, and how they are verified. ``Paper'' means a complete proof in this article that no proof assistant has checked.}\label{tab:theorems}
+\begin{tabular}{@{}p{3.2cm}p{4.9cm}p{6.9cm}@{}}
+\toprule
+result & law & verification\\
+\midrule
+\Cref{thm:noiseless} & $\ND_0(W;\R)=\prod\bigl|\frac{z_*-w}{z_*-\bar w}\bigr|$ & upper bound in Lean; lower bound on paper\\
+\Cref{thm:explicit} & two-sided bounds for every $\eps$ & upper bound in Lean; lower bound on paper\\
+\Cref{thm:sharp}(a) & $L^p\,\ND_\eps\to C_*(\pi/2)^p$ & paper; Lean has the upper bound with $\log(3+2\sqrt2)$ in place of $\pi/2$\\
+\Cref{thm:sharp}(b)--(e) & weights, bandwidth, counting, resolution & paper\\
+\Cref{thm:window} & $\Delta_\eps\asymp\eps^\gamma$, $\frac{L}{2V}+O(1)$ frequencies & paper\\
+\Cref{thm:gap} & three laws on the lattice & paper; Lean has the non-asymptotic rule (\cref{prop:gaprule}) that gives the upper half of (c)\\
+\Cref{prop:angle} & exponent jumps with the angle of two projections & bounds in Lean for angle $\vartheta>0$; exponents on paper\\
+\Cref{prop:half} & cost of measuring $G_{12}$ in $\Cp$ only & paper\\
+\Cref{lem:duality} & minimax error $=\frac12\Delta_\eps$ & Lean\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Relation to earlier work, and what is not new}\label{sec:related}
+
+\paragraph{The companion manuscript.}
+The present paper continues \cite{BOBig}, a public but unpublished manuscript on oscillatory rheometry. That work treats one band ($g=1$), a scalar measure, and either finitely many frequencies or a half-line of frequencies. The following belong to it and are not claimed here: the duality of \cref{lem:duality} in its own normalisation, the closed form of the noiseless ambiguity for one band, the exact affine law for small noise (\cref{lem:smallnoise}), and the bounds $c\eps^\gamma\le\Delta_\eps\le C\eps^\gamma$ for one band and the full half-line with $\lceil M\log\frac1\eps\rceil$ frequencies. \Cref{sec:onecase} checks that \cref{thm:window} reproduces them. What \cref{thm:window} adds for $g=1$ is that this number of frequencies is optimal up to a bounded term; the lower bound on the number of frequencies in \cite{BOBig} has a smaller constant. For $g\ge2$, for bounded windows and for the Matsubara lattice nothing is taken from \cite{BOBig}. Its Lean library was not reused.
+
+\paragraph{Power laws in analytic continuation.}
+That stable analytic continuation loses a power of the noise given by a harmonic measure is classical in spirit: it is the two-constants theorem. Quantitative versions with sharp exponents were proved by Grabovsky and Hovsepyan \cite{GrabovskyHovsepyanCPAM,GrabovskyHovsepyanIP} in Hilbert spaces of analytic functions, for the electromagnetic permittivity in \cite{GrabovskyHovsepyanSIMA}, and for data at finitely many points in \cite{Hovsepyan}; for completely monotone functions, which are Laplace transforms of positive measures, by Brown and Grabovsky \cite{BrownGrabovsky}; and in approximation theory in \cite{DemanetTownsend,TrefethenBIT,TrefethenJJIAM}. Extremal problems for Stieltjes functions with applications to composites are studied in \cite{GrabovskySIAP,MatteiMiltonPutinar}. We therefore do \emph{not} claim the exponent $\gamma$ of \cref{thm:window}(a) as a discovery. We claim the exact order for a point mass outside several bands, the explicit rational rule, and the count $\frac L{2V}+O(1)$ that is necessary for \emph{every} design.
+
+\paragraph{Discrete sets.}
+When zeros may only be placed on a lattice, the extremal zero distribution solves an equilibrium problem with an upper constraint. This mechanism goes back to Rakhmanov \cite{Rakhmanov} and Dragnev and Saff \cite{DragnevSaff} for polynomials of a discrete variable, to Beckermann and Kuijlaars \cite{BeckermannKuijlaars} for conjugate gradients, and to Beckermann and Gryson \cite{BeckermannGryson} for rational functions on symmetric discrete sets. Our two constrained equilibria (\cref{lem:eq1,lem:eq2}) are explicit instances for an unbounded lattice. We use no general theorem of that theory, because we need errors of size $O(\log L)$ in the potential, not only the leading order. Background is in \cite{SaffTotik,GoncharRakhmanov}.
+
+\paragraph{Several bands.}
+Extremal functions with constant modulus on several intervals are in general multivalued, and the solvability of the single-valued problem is governed by period conditions of Pell--Abel type; see Widom \cite{Widom} and, for a recent account, \cite{BogatyrevGendron}. We avoid these conditions: \cref{lem:h} allows a different, bounded constant on each band, which costs nothing in the order. Widom's asymptotics are much finer, and we do not improve on them.
+
+\paragraph{Nevanlinna--Pick methods in physics.}
+Interpolation by Nevanlinna functions entered the field with \cite{FeiYehGull,FeiYehZgidGull}, and robust variants with projections or barycentric interpolation in \cite{HuangGullLin,HuangYue,Ying}. The radius of the Weyl disc as an error bar for noiseless data is used in \cite{BergamaschiJayOare}, and the propagation of statistical errors in \cite{FieldsChrist,AbbottJayOare}. Closest to our duality are two independent recent works: the ``causal bootstrap'' \cite{CausalBootstrap,AbbottJayOareMatrix}, which bounds smeared spectral functions by convex optimisation over positive densities compatible with finitely many noisy data and certifies the bounds by Lagrange duality, and \cite{Lehner}, which turns such intervals into errors with a statistical meaning. They contain the computational framework, including general smearing kernels and correlated noise, which we do not treat. We found in them no statement about how the bounds depend on the noise, on $\beta$ and $\eta$, or on the number of frequencies; that is the subject of the present paper. A logarithmic loss for real-time Green functions reconstructed from finitely many noisy Fourier coefficients is discussed in \cite{CunibertiDeMicheliViano}, in a different setting and without a sharp constant. Compact representations of imaginary-time data \cite{ShinaokaIR,KayeChenParcollet} also use a number of points logarithmic in the accuracy, but they represent $G$ and do not bound what can be inferred about $\mu$. Bayesian and linear methods \cite{JarrellGubernatis,AsakawaNakaharaHatsuda,BackusGilbert,HansenLupoTantalo} appear only as points of comparison.
+
+\paragraph{Optimal recovery.}
+That affine rules are minimax for a linear functional on a convex class is a general principle \cite{MicchelliRivlin,Donoho}, and its computational side is developed in \cite{EttehadFoucart}. For vector-valued targets nonlinear rules can win \cite{CreutzigWojtaszczyk}; \cref{prop:isotropic} shows that they do not in the isotropic matrix problem.
+
+\paragraph{Extent of our search.}
+\Cref{thm:noiseless} is a worst-case form of the Weyl disc and may well be folklore. For the other results, our statement of novelty means that we did not find them in searches of arXiv and OpenAlex up to December 2026. MathSciNet and zbMATH were not consulted.
+
+\subsection{Verification}
+The proofs below are complete. In addition, part of the paper has been formalised in Lean~4 with Mathlib \cite{Lean,Mathlib}: \cref{sec:lean} lists precisely which statements. \Cref{tab:theorems} shows that the formalised part consists of the duality, the explicit rules and the upper bounds that follow from them without a limit. The lower bounds of \cref{thm:sharp,thm:window,thm:gap} rest on the written proofs. Numerical values are of two kinds: \emph{certified} ones, enclosed in ball arithmetic \cite{Johansson} between a primal and a dual bound, and ordinary high-precision ones. No numerical value is used in a proof. All numbers in \cref{sec:experiments} are generated from recorded data by a script.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_geometry}
+\caption{The three settings. Orange: support $S$ of the unknown measure. Blue: where $G_\mu$ is measured. (a) \Cref{thm:sharp}; (b) \cref{thm:window}; (c) \cref{thm:gap}(b).}\label{fig:geometry}
+\end{figure}
+
+\section{Duality and first bounds}\label{sec:duality}
+
+Let $S\subset\R$ be a nonempty Borel set, $F:S\to\R$ bounded and measurable, and $W\subset\Cp$. We write $\Mz(S)$ for the real Borel measures $\sigma$ on $S$ with $\sigma(S)=0$ and total variation $\norm\sigma\le2$, and $G_\sigma$ for the Cauchy transform of $\sigma$.
+
+\begin{lemma}\label{lem:differences}
+$\Mz(S)=\{\mu_1-\mu_2:\mu_i\in\Pro(S)\}$. Hence $\Delta_\eps(W;S)=\sup\{\int F\dd\sigma:\sigma\in\Mz(S),\ \abs{G_\sigma}\le2\eps\text{ on }W\}$. The ambiguity increases with $S$ and with $\eps$ and decreases when $W$ grows.
+\end{lemma}
+\begin{proof}
+A difference of probabilities lies in $\Mz(S)$. Conversely, let $\sigma=\sigma^+-\sigma^-$ be the Jordan decomposition and $t=\sigma^\pm(S)\le1$. For any $r\in S$, $\mu_1=\sigma^++(1-t)\delta_r$ and $\mu_2=\sigma^-+(1-t)\delta_r$ are probabilities with difference $\sigma$. The rest is immediate.
+\end{proof}
+
+The \emph{minimax error} is $\err_\eps(W;S)=\inf_T\sup\abs{T(y)-\int F\dd\mu}$, where the supremum is over $\mu\in\Pro(S)$ and data $y$ with $\abs{y_z-G_\mu(z)}\le\eps$ for all $z\in W$, and the infimum is over all maps $T$ from data to $\R$, with no regularity assumed.
+
+\begin{lemma}[Duality \lean]\label{lem:duality}
+\begin{enumerate}
+\item $\err_\eps(W;S)\ge\frac12\Delta_\eps(W;S)$.
+\item Let $z_1,\dots,z_n\in W$, $c\in\R$, $a\in\C^n$. The affine rule $T(y)=c+\Re\sum_ja_jy_j$ has worst-case error at most
+\[
+\sup_{r\in S}\Bigl|F(r)-c-\Re\sum_j\frac{a_j}{z_j-r}\Bigr|+\eps\sum_j\abs{a_j},
+\]
+so this number is an upper bound for $\err_\eps(W;S)$ and for $\frac12\Delta_\eps(W;S)$.
+\item If $W$ is finite and $\eps>0$, some affine rule makes the number in \textup{(b)} equal to $\frac12\Delta_\eps(W;S)$. In particular $\err_\eps(W;S)=\frac12\Delta_\eps(W;S)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) If $(\mu_1,\mu_2)$ is admissible in \eqref{eq:Delta}, the data $\frac12(G_{\mu_1}+G_{\mu_2})$ are within $\eps$ of both transforms, so every $T$ errs by at least half of $\int F\dd\mu_1-\int F\dd\mu_2$ on one of them.
+
+(b) Since $\mu(S)=1$, $T(y)-\int F\dd\mu=\int\bigl(c+\Re\sum_j\frac{a_j}{z_j-r}-F\bigr)\dd\mu+\Re\sum_ja_j(y_j-G_\mu(z_j))$. The bound for $\frac12\Delta_\eps$ then follows from (a).
+
+(c) Let $A\subset\R\times\C^n$ be the set of all $(\int F\dd\sigma,(G_\sigma(z_j))_j)$ with $\sigma\in\Mz(S)$. It is convex, contains $0$, and is disjoint from the convex set $B=\{(t,v):t>\Delta_\eps,\ \abs{v_j}\le2\eps\ \forall j\}$, which has nonempty interior because $\eps>0$. A hyperplane separates them: there are $(\alpha,a)\ne0$ and $s$ with $\alpha t-\Re\sum a_jv_j\le s$ on $A$ and $\ge s$ on $B$. Letting $t\to\infty$ in $B$ gives $\alpha\ge0$. If $\alpha=0$, then $0\in A$ and $(t,0)\in B$ force $s=0$, so $-\Re\sum a_jv_j\ge0$ whenever $\abs{v_j}\le2\eps$, and $a=0$, a contradiction. We may take $\alpha=1$. With $\varphi=F-\Re\sum_j\frac{a_j}{z_j-\cdot}$,
+\[
+\sup_{\sigma\in\Mz(S)}\int\varphi\dd\sigma\le\inf_B\Bigl(t-\Re\sum a_jv_j\Bigr)=\Delta_\eps-2\eps\sum_j\abs{a_j}.
+\]
+The left side is $\sup_S\varphi-\inf_S\varphi$ (use $\sigma=\delta_r-\delta_{r'}$), which equals $2\sup_S\abs{\varphi-c}$ for $c$ the midpoint of the range of $\varphi$.
+\end{proof}
+
+This is the duality of \cite[Theorem~1]{BOBig} for the Cauchy kernel and noise bounded in modulus. The proof by separation in finite dimension is the one formalised in Lean; it needs neither compactness of $S$ nor continuity of $F$. If the noise bound at $z_j$ is $\eps\theta_j$, the lemma holds with $\eps\theta_j$ in place of $\eps$ in each place.
+
+\section{Smeared densities on the Matsubara lattice}\label{sec:smeared}
+
+In this section $F(r)=\frac1\pi\frac\eta{(r-E_0)^2+\eta^2}$, $z_*=E_0+i\eta$ and $b(z)=\frac{z-z_*}{z-\bar z_*}$. Since $0<F\le\frac1{\pi\eta}$, the normalised ambiguity $\ND_\eps=\pi\eta\Delta_\eps$ lies in $[0,1]$. For finite $W\subset\Cp$ put
+\[
+B_W(z)=\prod_{w\in W}\frac{z-w}{z-\bar w},\qquad q_W=\abs{B_W(z_*)},
+\]
+and write $B_N,q_N$ when $W$ consists of the first $N$ points $i\om_0,\dots,i\om_{N-1}$ of $\Lat$.
+
+\subsection{An explicit rule}
+\begin{lemma}[\lean]\label{lem:rule}
+Let $W=\{z_1,\dots,z_N\}\subset\Cp$ consist of distinct points and $z_*\in\Cp\setminus W$. There are $c\in\R$ and $a\in\C^N$ with
+\[
+\sup_{r\in\R}\Bigl|F(r)-c-\Re\sum_j\frac{a_j}{z_j-r}\Bigr|\le\frac{q_W}{2\pi\eta},\qquad \abs{a_j}=\frac{q_W}{2\pi\eta}\,\frac{\abs{z_j-\bar z_*}}{\abs{z_j-z_*}\,\abs{B_W'(z_j)}} .
+\]
+\end{lemma}
+\begin{proof}
+Put $\alpha=\frac{q_W}{2\pi\eta}$, let $\varsigma=B_W(z_*)/q_W$, which has modulus one, and $Q=\alpha\varsigma/(B_Wb)$. This rational function is finite at $\infty$ and has simple poles $z_*,z_1,\dots,z_N$. Hence $Q(r)=Q(\infty)+\frac{\varrho_*}{r-z_*}+\sum_j\frac{\varrho_j}{r-z_j}$. Since $b'(z_*)=\frac1{2i\eta}$, we get $\varrho_*=\frac{\alpha\varsigma\cdot2i\eta}{B_W(z_*)}=\frac i\pi$ and $\abs{\varrho_j}=\frac{\alpha}{\abs{B_W'(z_j)}\abs{b(z_j)}}$. For real $r$, $\Re\frac{i/\pi}{r-z_*}=-F(r)$. With $c=\Re Q(\infty)$ and $a_j=-\varrho_j$ we obtain $F(r)-c-\Re\sum_j\frac{a_j}{z_j-r}=-\Re Q(r)$, and $\abs{Q}=\alpha$ on $\R$ because $\abs{B_W}=\abs b=1$ there.
+\end{proof}
+
+\subsection{An extremal pair}
+\begin{lemma}\label{lem:pair}
+Let $B$ be analytic in $\Cp$ with $\abs B\le1$ and $q=\abs{B(z_*)}>0$, and let $0<s<1$. There are $\rho_+,\rho_-\in\Pro(\R)$, with densities, such that
+\[
+\int F\dd\rho_+-\int F\dd\rho_-=\frac{sq}{\pi\eta},\qquad
+\abs{G_{\rho_+}(z)-G_{\rho_-}(z)}\le\frac{4\eta\,\abs{B(z)}}{(1-\abs{B(z)}^2)\,\abs{z-\bar z_*}^2}\quad(z\in\Cp,\ \abs{B(z)}<1).
+\]
+In particular $G_{\rho_+}=G_{\rho_-}$ at the zeros of $B$.
+\end{lemma}
+\begin{proof}
+Choose $\varsigma$ of modulus one with $\varsigma B(z_*)=-q$ and put $\Theta=s\varsigma Bb$. Then $\abs\Theta\le s$ and $\Theta(z_*)=0$. The functions $H_\pm=\frac{1\pm\Theta}{1\mp\Theta}$ are bounded and analytic in $\Cp$, have positive real part, and equal $1$ at $z_*$. Note that $F(t)$ is the Poisson kernel of $\Cp$ at the point $z_*$. By the Poisson formula, $\dd\rho_\pm=\Re H_\pm(t)F(t)\dd t$ (boundary values) are probabilities.
+
+Let $\Psi=H_+-H_-=\frac{4\Theta}{1-\Theta^2}$, a bounded analytic function with $\Psi(z_*)=0$, and $\rho=\rho_+-\rho_-$. For $z\in\Cp$, since $F(t)=\frac\eta\pi\frac1{(t-z_*)(t-\bar z_*)}$,
+\[
+G_\rho(z)=\frac\eta{2\pi}\int_\R\frac{\Psi(t)}{t-z_*}\,\frac{\dd t}{(t-\bar z_*)(z-t)}+\frac\eta{2\pi}\,\overline{\int_\R\frac{\Psi(t)}{t-z_*}\,\frac{\dd t}{(t-\bar z_*)(\bar z-t)}} .
+\]
+The function $\Psi/(\cdot-z_*)$ belongs to $H^2(\Cp)$, and so does $1/(\cdot-\bar z_*)$; their product is in $H^1(\Cp)$. The Cauchy formula gives $-2\pi i\,\Psi(z)/((z-z_*)(z-\bar z_*))$ for the first integral. In the second, $1/(\bar z-\cdot)$ is bounded and analytic in $\Cp$, so the integrand is in $H^1(\Cp)$ and the integral vanishes. Therefore
+\begin{equation}\label{eq:Grho}
+G_\rho(z)=-\frac{i\eta\,\Psi(z)}{(z-z_*)(z-\bar z_*)}=-\frac{4i\eta s\varsigma\,B(z)}{(1-\Theta(z)^2)\,(z-\bar z_*)^2} .
+\end{equation}
+The bound follows from $\abs{1-\Theta^2}\ge1-\abs B^2$. At $z_*$ we have $\Theta=0$ and $(z_*-\bar z_*)^2=-4\eta^2$, so $G_\rho(z_*)=-isq/\eta$ and $\int F\dd\rho=-\frac1\pi\Im G_\rho(z_*)=\frac{sq}{\pi\eta}$.
+\end{proof}
+
+As $s\to1$ with $B$ inner, $\rho_\pm$ tend to the Clark measures \cite{Clark} of $\varsigma Bb$ at $\pm1$. Keeping $s<1$ avoids boundary atoms and possible mass at infinity.
+
+\begin{theorem}[Noiseless data]\label{thm:noiseless}
+For every finite $W\subset\Cp$,\quad $\displaystyle\ND_0(W;\R)=2\pi\eta\,\err_0(W;\R)=\prod_{w\in W}\left|\frac{z_*-w}{z_*-\bar w}\right|.$
+\end{theorem}
+\begin{proof}
+If $z_*\in W$ everything vanishes. Otherwise \cref{lem:rule,lem:duality}(b) with $\eps=0$ give $\ND_0\le2\pi\eta\err_0\le q_W$, and \cref{lem:pair} with $B=B_W$ gives $\ND_0\ge sq_W$ for all $s<1$.
+\end{proof}
+
+\subsection{Bounds for every noise level}
+\begin{theorem}\label{thm:explicit}
+Let $\eps>0$ and $N\ge0$, and assume $z_*\notin\Lat$.
+\begin{enumerate}
+\item For every closed $S\subset\R$,
+\[
+\ND_\eps(\Lat;S)\le2\pi\eta\,\err_\eps(\Lat;S)\le q_N(1+\eps R_N),\qquad R_N=\sum_{k<N}\frac{\abs{i\om_k-\bar z_*}}{\abs{i\om_k-z_*}\,\abs{B_N'(i\om_k)}},
+\]
+and an explicit affine rule that uses only the first $N$ frequencies attains the bound \lean.
+\item For $S=\R$,\quad $\displaystyle\ND_\eps(\Lat;\R)\ge q_N\,e^{-\tau_N\eta}$,\quad $\displaystyle\tau_N=\frac1{\om_N}\arsinh\frac\eta{\eps\,(E_0^2+(\om_N+\eta)^2)}$ \paper.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Apply \cref{lem:rule} to the first $N$ frequencies, then \cref{lem:duality}(b). For $N=0$ the rule is a constant.
+
+(b) Apply \cref{lem:pair} with $B(z)=B_N(z)e^{i\tau z}$, $\tau=\tau_N$. At $i\om_k$ with $k<N$ the transforms agree. For $k\ge N$, $\abs{B(i\om_k)}\le e^{-\tau\om_k}$ and $\abs{i\om_k-\bar z_*}^2=E_0^2+(\om_k+\eta)^2$. Since $u\mapsto u/(1-u^2)$ increases on $(0,1)$, the transforms differ by at most
+\[
+\frac{4\eta}{E_0^2+(\om_k+\eta)^2}\cdot\frac{e^{-\tau\om_k}}{1-e^{-2\tau\om_k}}=\frac{2\eta}{\sinh(\tau\om_k)\,(E_0^2+(\om_k+\eta)^2)} .
+\]
+This decreases in $\om_k$ and equals $2\eps$ at $\om_N$ by the choice of $\tau_N$. The pair is admissible and $\abs{B(z_*)}=q_Ne^{-\tau\eta}$. Let $s\to1$.
+\end{proof}
+
+\begin{lemma}[\lean]\label{lem:qN}
+With $x,p,C_*$ as in \cref{thm:sharp} and $z_*\notin\Lat$:
+\begin{enumerate}
+\item $q_N=\left|\dfrac{\Gamma(\kappa+x)}{\Gamma(\kappa-x)}\,\dfrac{\Gamma(N+\kappa-x)}{\Gamma(N+\kappa+x)}\right|$, so $N^pq_N\to C_*\in(0,\infty)$;
+\item $R_N\le J\,\frac{2\pi}\beta N^2(N+1)(1+\sqrt2)^{2N-1}$ for $N\ge1$, with $J=\sup_k\frac{\abs{i\om_k-\bar z_*}}{\abs{i\om_k-z_*}}<\infty$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $-iz_*=\eta-iE_0=\frac{2\pi}\beta x$, so $\bigl|\frac{z_*-i\om_k}{z_*+i\om_k}\bigr|=\bigl|\frac{k+\kappa-x}{k+\kappa+x}\bigr|$. Multiply and use $\Gamma(N+u)/\Gamma(N+v)\sim N^{u-v}$. The point $\kappa-x$ is a pole of $\Gamma$ only if $x=\kappa+m$ with $m\ge0$ an integer, that is $z_*=i\om_m$, which is excluded.
+
+(b) We have $\abs{B_N'(i\om_k)}^{-1}=2\om_k\prod_{j<N,j\ne k}\frac{k+j+2\kappa}{\abs{k-j}}$. As $2\kappa\le2$, the product is at most
+\[
+\frac{(N+k+1)!}{(k+1)!\,(2k+2)\,k!\,(N-1-k)!}=\frac{N+k+1}{2k+2}\binom{N+k}{k+1,\,k,\,N-1-k}.
+\]
+Put $u=\sqrt2-1$, so that $u+u+u^2=1$. By the multinomial theorem the coefficient times $u^{k+1}u^ku^{2(N-1-k)}=u^{2N-1}$ is at most $1$. So the coefficient is at most $(1+\sqrt2)^{2N-1}$ for every $k$. Finally $\frac{N+k+1}{2k+2}\le\frac{N+1}2$ and $\om_k\le\frac{2\pi}\beta N$; sum over $N$ terms.
+\end{proof}
+
+\begin{corollary}\label{cor:log}
+$C_*(2/e)^p\le\liminf L^p\,\ND_\eps(\Lat;\R)\le\limsup L^p\,\ND_\eps(\Lat;\R)\le C_*(\log(3+2\sqrt2))^p$ as $\eps\to0$. The upper bound holds for every closed $S$ and is verified in Lean.
+\end{corollary}
+\begin{proof}
+For the upper bound take $N=\lfloor(1-\delta)L/\log(3+2\sqrt2)\rfloor$. Since $(1+\sqrt2)^2=3+2\sqrt2$, $\eps R_N\to0$; use \cref{thm:explicit}(a), then $\delta\to0$. For the lower bound take $N=\lceil L/2\rceil$. As $\arsinh s\le\log(1+2s)$, the $\arsinh$ in $\tau_N$ is at most $L+O(1)$, and $\om_N\sim\pi L/\beta$, so $\limsup\tau_N\eta\le p$, while $q_N\sim C_*(L/2)^{-p}$.
+\end{proof}
+
+\Cref{thm:sharp}(a) improves these constants to a single one: $\frac2e<\frac\pi2<\log(3+2\sqrt2)$. The gain comes from choosing the zeros better than ``the first $N$''.
+
+\subsection{Constrained equilibrium on the lattice}
+The best zeros for a data set $\Lat$ balance two requirements: $\abs{B_W}$ must be about $\eps$ at the unused nodes, and as large as possible at $z_*$. In the continuum limit this is an equilibrium problem for a density $\rho$ of zeros with the constraint $\rho\le\lambda$, where
+\[
+\lambda=\frac\beta{2\pi}
+\]
+is the density of the lattice. The next lemma solves it. Let $k(y,\om)=\log\bigl|\frac{y+\om}{y-\om}\bigr|$ be the Green function of $\Cp$ between $iy$ and $i\om$.
+
+\begin{lemma}\label{lem:eq1}
+Let $\Lambda>0$, $\om_*=\frac{2\Lambda}\beta$, and
+\[
+\rho(\om)=\lambda\ \ (0<\om\le\om_*),\qquad \rho(\om)=\tfrac{2\lambda}\pi\arcsin\tfrac{\om_*}\om\ \ (\om>\om_*).
+\]
+Then $v(y)=\int_0^\infty k(y,\om)\rho(\om)\dd\om$ equals $\Lambda$ on $[\om_*,\infty)$ and $2\lambda\int_0^y\arcosh\frac{\om_*}u\dd u<\Lambda$ on $(0,\om_*)$. Moreover $\int_{\om_*}^\infty\frac{\rho(\om)}{\lambda\om}\dd\om=\log2$.
+\end{lemma}
+\begin{proof}
+Extend $\rho$ to an odd function on $\R$. Then $v'(y)=-\mathrm{p.v.}\!\int_\R\frac{\rho(\om)}{y-\om}\dd\om$. The function $A(\zeta)=\frac{2\lambda}\pi\arcsin\frac{\om_*}\zeta$ is analytic in $\Cp$, is $O(1/\abs\zeta)$ at infinity and logarithmic at $0$, hence lies in $H^2(\Cp)$. Since $\arcsin(s-i0)=\frac\pi2-i\arcosh s$ for $s>1$, its boundary values satisfy $\Re A=\rho$, and $\Im A=-\frac{2\lambda}\pi\arcosh\frac{\om_*}{\abs\om}$ for $\abs\om<\om_*$, $\Im A=0$ otherwise. For functions in $H^2(\Cp)$, $\mathrm{p.v.}\!\int\frac{\Re A(\om)}{y-\om}\dd\om=\pi\Im A(y)$. So $v'=2\lambda\arcosh(\om_*/y)$ on $(0,\om_*)$ and $v'=0$ beyond. As $v(0)=0$ and $\int_0^1\arcosh\frac1u\dd u=\frac\pi2$, $v(\om_*)=\pi\lambda\om_*=\Lambda$. The last integral is $\frac2\pi\int_0^1\frac{\arcsin u}u\dd u=\log2$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_equilibrium}
+\caption{The two constrained equilibria (closed forms). Solid: \cref{lem:eq1}, smeared density. Dashed: \cref{lem:eq2}, half-line spectrum. Below $\om_*$ every lattice point is a zero; beyond it the density decays and the potential is constant.}\label{fig:equilibrium}
+\end{figure}
+
+The next lemma places zeros \emph{on the lattice} with a prescribed density. Let $\kappa_0(y,\om)$ be either $k(y,\om)$ or $\log\bigl|\frac{\sqrt y+\sqrt\om}{\sqrt y-\sqrt\om}\bigr|$; both increase in $\om<y$ and decrease in $\om>y$.
+
+\begin{lemma}\label{lem:sampling}
+Let $\rho:(0,\infty)\to[0,\lambda]$ be measurable, $M(\om)=\int_0^\om\rho$, $X>0$, and $I=\{k\ge0:\om_k\le X,\ \lfloor M(\om_{k+1})\rfloor>\lfloor M(\om_k)\rfloor\}$.
+\begin{enumerate}
+\item $\#\{k\in I:\om_k\le\om\}$ differs from $M(\om)$ by at most $2$ for $\om\in[0,X]$, and $I$ contains every $k$ with $\om_k\le X$ and $\rho=\lambda$ on $(\om_k,\om_{k+1})$.
+\item If $f\ge0$ is monotone on $J=[c,d]\subset[0,X]$, then $\bigl|\sum_{k\in I,\,\om_k\in J}f(\om_k)-\int_Jf\rho\bigr|\le8\max(f(c),f(d))$.
+\item Uniformly in $k$, $X$ and $\rho$,
+\begin{equation}\label{eq:sampling}
+\sum_{j\in I,\,j\ne k}\kappa_0(\om_k,\om_j)=\int_0^X\kappa_0(\om_k,\om)\rho(\om)\dd\om+O(\log(2+\om_k)).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Each cell $(\om_k,\om_{k+1})$ has $M$-mass at most $1$, so the integer parts increase by $0$ or $1$ from one lattice point to the next. For $\om\in[\om_k,\om_{k+1})$ the counting function is $\lfloor M(\om_{k+1})\rfloor-\lfloor M(\om_0)\rfloor$, and $M(\om_0)\le1$. A cell of mass $1$ always increases the integer part. (b) is summation by parts. (c) Apply (b) on both sides of $\om_k$ at distance at least $h=\frac{2\pi}\beta$, where $\kappa_0\le\log(C(1+\om_k))$, and note $\int_{\abs{\om-\om_k}<h}\kappa_0\rho=O(\log(2+\om_k))$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:sharp}(a) and (b)}{the sharp limit}}
+Given $\Lambda$ and $X$, take $\rho$ from \cref{lem:eq1}, $I$ from \cref{lem:sampling}, $W_I=\{i\om_k:k\in I\}$, $B_I=B_{W_I}$ and $q_I=\abs{B_I(z_*)}$. The noise at $i\om_k$ is at most $\eps\theta_k$; part (a) is $\theta_k\equiv1$, $m=0$.
+
+\emph{Step 1: $q_I\sim C_*\bigl(\frac\pi{2\Lambda}\bigr)^p$ when $\Lambda\to\infty$ and $X/\Lambda\to\infty$.} The set $I$ contains all $k<N_*$ with $N_*=\lambda\om_*+O(1)=\frac\Lambda\pi+O(1)$, and these contribute $q_{N_*}\sim C_*N_*^{-p}$ by \cref{lem:qN}(a). For the rest, with $s=k+\kappa=\lambda\om_k$ we have $\log\bigl|\frac{s-x}{s+x}\bigr|=-\frac ps+O(s^{-3})$, so by \cref{lem:sampling}(b) their sum is $-p\int_{\om_*}^X\frac\rho{\lambda\om}\dd\om+O(1/\om_*)\to-p\log2$.
+
+\emph{Step 2: upper bound.} Let $\Lambda=L-C_1\log L$ and $X=L^2$. By \eqref{eq:sampling} and $v\le\Lambda$,
+\[
+\frac1{\abs{B_I'(i\om_k)}}=2\om_k\exp\Bigl(\sum_{j\in I,j\ne k}k(\om_k,\om_j)\Bigr)\le e^{\Lambda+C\log L}\qquad(k\in I),
+\]
+with $C$ independent of $C_1$. The rule of \cref{lem:rule} for $W_I$ and \cref{lem:duality}(b) with noise $\eps\theta_k$ give, for every closed $S$,
+\[
+\ND_\eps(\Lat;S)\le q_I\Bigl(1+\eps\sum_{k\in I}\theta_k\frac{\abs{i\om_k-\bar z_*}}{\abs{i\om_k-z_*}\abs{B_I'(i\om_k)}}\Bigr)\le q_I\bigl(1+\eps\,e^{\Lambda+C'\log L}\bigr),
+\]
+because $\theta_k\le(1+X)^m$. With $C_1=C'+1$ the bracket tends to $1$, and $\Lambda\sim L$.
+
+\emph{Step 3: lower bound for $S=\R$.} Let $\Lambda=L+C_2\log L$, $X=L^4$, $\tau=L^{-1/2}$, and apply \cref{lem:pair} with $B=B_Ie^{i\tau z}$. At the nodes in $I$ the transforms agree. Let $k\notin I$; then $\om_k>\om_*-h$ by \cref{lem:sampling}(a), so $v(\om_k)\ge\Lambda-O(1)$. If $\om_k\le2L^{3/2}$, then \eqref{eq:sampling} and $\int_X^\infty k(\om_k,\om)\rho(\om)\dd\om\le C\om_k\om_*/X\to0$ give $\abs{B(i\om_k)}\le e^{-\Lambda+C\log L}$, while $\theta_k\ge cL^{-3m/2}$. If $\om_k>2L^{3/2}$, then $\abs{B(i\om_k)}\le e^{-\tau\om_k}\le\eps\,e^{-\tau\om_k/2}$, and $(1+\om_k)^me^{-\tau\om_k/2}\to0$ uniformly in these $k$. In both cases, for $C_2$ large and $\eps$ small, $\frac{4\eta\abs B}{(1-\abs B^2)\eta^2}\le2\eps\theta_k$ at $i\om_k$. The pair is admissible, and letting $s\to1$, $\ND_\eps\ge q_Ie^{-\tau\eta}\sim q_I$. \qed
+
+\subsection{Proof of \texorpdfstring{\cref{thm:sharp}(c)}{the law}: finite bandwidth}
+By monotonicity in $S$ we may take $R=c_0L$. Constants $c,C$ depend on $\beta,\kappa,E_0,\eta,c_0$. Let $S=[-R,R]$ and $\dom=\Chat\setminus S$. The map $\zeta(z)=\frac1R\bigl(z-\sqrt{z^2-R^2}\bigr)$, with the root asymptotic to $z$, sends $\dom$ conformally onto the unit disc, $\zeta(\infty)=0$ and $\zeta(\bar z)=\overline{\zeta(z)}$. For $u\in\dom\setminus\{\infty\}$ put $b_u=\frac{\zeta-\zeta(u)}{1-\overline{\zeta(u)}\zeta}$, so that $-\log\abs{b_u}$ is the Green function $g_S(\cdot,u)$ of $\dom$. Define, for integers $N,m\ge1$,
+\[
+h=\zeta^m\prod_{k<N}b_{i\om_k}b_{-i\om_k},\qquad \varphi(z)=\frac{b_{z_*}(z)\,b_{\bar z_*}(z)}{(z-z_*)(z-\bar z_*)},\qquad G=2\eta\,h\,\varphi .
+\]
+These functions are analytic in $\dom$ and real on $\R\setminus S$; $G=O(z^{-2})$ at infinity; and $\abs{G_\pm(t)}=2\eta/\abs{t-z_*}^2$ on $S$. By Cauchy's formula $G=G_\sigma$ with the real measure $\dd\sigma=-\frac1\pi\Im G_+(t)\dd t$ on $S$. Its total mass is $\lim zG(z)=0$, and $\norm\sigma\le2\int_\R F\dd t=2$. So $\sigma\in\Mz(S)$.
+
+\emph{At the data.} $G(i\om_k)=0$ for $k<N$. Let $N=\lceil L\rceil$, so that $\om_N/R\ge u_0:=\frac{2\pi}{\beta c_0}$, and let $m\in\{m_0,m_0+1\}$ with $m_0=\lceil2L/\arsinh u_0\rceil$. Since $\abs{\zeta(i\om)}=e^{-\arsinh(\om/R)}$, for $k\ge N$ we have $\abs{h(i\om_k)}\le e^{-m\arsinh u_0}\le\eps^2$. As $z_*\notin\Lat$, $\varphi$ is bounded on $\Lat$, and $\abs G\le C\eps^2\le2\eps$ there.
+
+\emph{At $z_*$.} In $\Cp$, $\zeta(z)=-i+\frac zR+O(R^{-2})$ locally uniformly. Hence $\abs{\zeta(z_*)}=1-\frac\eta R+O(R^{-2})$ and, as $m=O(R)$, $\abs{\zeta(z_*)}^m\ge c$. Similarly $b_{z_*}'(z_*)=\frac{\zeta'(z_*)}{1-\abs{\zeta(z_*)}^2}\to\frac1{2\eta}$ and $\abs{b_{\bar z_*}(z_*)}\to1$, so $\abs{\varphi(z_*)}\to\frac1{4\eta^2}$. It remains to compare the product with $q_N$. For $\om>0$ let
+\[
+P_\om(z)=g_S(z,i\om)+g_S(z,-i\om)-\log\Bigl|\frac{z+i\om}{z-i\om}\Bigr|,\qquad z\in\Cp .
+\]
+The singularities at $i\om$ cancel, so $P_\om$ is bounded and harmonic in $\Cp$. It vanishes on $S$. For real $t\notin S$ put $\xi=\zeta(t)^2\in[0,1)$ and $\varpi=e^{-2\arsinh(\om/R)}$; then $P_\om(t)=\log\frac{1+\varpi\xi}{\xi+\varpi}\le\log\frac1\varpi\le\frac{2\om}R$. By the Poisson formula, for $R\ge2\abs{E_0}$,
+\[
+P_\om(z_*)\le\frac{2\om}R\int_{\abs t>R}F(t)\dd t\le\frac{C\om}{R^2}.
+\]
+Summing over $\om=\om_k$, $k<N$, we get $\sum_{k<N}P_{\om_k}(z_*)\le CN^2/R^2\le C$, that is, $\prod_{k<N}\abs{b_{i\om_k}b_{-i\om_k}(z_*)}\ge c\,q_N\ge cL^{-p}$ by \cref{lem:qN}(a). Altogether $\abs{G(z_*)}\ge cL^{-p}$ for both values of $m$.
+
+\emph{Phase.} Passing from $m_0$ to $m_0+1$ multiplies $G(z_*)$ by $\zeta(z_*)=-i+O(1/R)$. Hence for one of the two values $\abs{\Im G(z_*)}\ge\frac12\abs{G(z_*)}$. For it, $\ND_\eps\ge\pi\eta\bigl|\int F\dd\sigma\bigr|=\eta\abs{\Im G(z_*)}\ge cL^{-p}$. \qed
+
+\begin{remark}
+For fixed $R$ and $\eps\to0$ the law fails: the spectrum is then compact, and \cref{thm:gap}(a) suggests faster decay. The condition $R\ge c_0L$ is what our construction needs; we do not know the exact transition.
+\end{remark}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:sharp}(d) and (e)}{the counting and resolution laws}}
+\emph{(d), upper bound.} In Step 2 above take $\Lambda=L-C_1\log L$ but $X=T\Lambda$ with $T$ fixed. The estimate of the noise term is unchanged, and Step 1 gives $q_I\le(1+O(1/T))^pC_*\bigl(\frac\pi{2\Lambda}\bigr)^p(1+o(1))$, because $\int_X^\infty\frac{\rho}{\lambda\om}\dd\om=O(1/T)$. For $T$ large this is at most $M\,\ND_\eps(\Lat;\R)$ when $\eps$ is small, and $\abs I\le\lambda X+2=O(L)$.
+
+\emph{(d), lower bound.} Let $\abs W=n\ge1$. By monotonicity in $\eps$ and \cref{thm:noiseless}, $\ND_\eps(W;\R)\ge q_W=\prod_{i\om_k\in W}t_k$ with $t_k=\bigl|\frac{k+\kappa-x}{k+\kappa+x}\bigr|\in(0,1)$. With $s=k+\kappa$ and $x=\xi+iy$, $t_k^2=1-\frac{4\xi s}{(s+\xi)^2+y^2}$ increases for $k\ge k_0$. Therefore $q_W\ge\prod_{k<k_0+n}t_k=q_{k_0+n}\ge c_1n^{-p}$. If also $\ND_\eps(W;\R)\le M\,\ND_\eps(\Lat;\R)\le C_2ML^{-p}$, then $n\ge(c_1/C_2M)^{1/p}L$.
+
+\emph{(e).} Fix $\beta,\kappa,E_0,\delta$ and work uniformly in $0<\eta\le\eta_0:=\frac12\om_0$; then $z_*\notin\Lat$. Write $\xi=\Re x=\frac p2\le\frac\kappa2$ and $y=\Im x$. With $s_k=k+\kappa$,
+\[
+-\log q_N=\sum_{k<N}\int_{-\xi}^\xi\frac{s_k+u}{(s_k+u)^2+y^2}\dd u=\sum_{k<N}\Bigl(\frac{2\xi}{s_k}+O\Bigl(\frac{\xi}{s_k^2}\Bigr)\Bigr)=p\,(\log N+O(1)).
+\]
+\emph{Upper bound.} Take $N=\lfloor L/2\rfloor$ in \cref{thm:explicit}(a). Here $J\le3$ and $\eps R_N=O\bigl(L^3\eps^{1-\log(1+\sqrt2)}\bigr)\to0$, so $\ND_\eps\le(1+o(1))e^{-p(\log L+O(1))}$. For $c>1$ and $\eta=\eta_c:=\frac{c\pi\log(1/\delta)}{\beta\log L}$ we have $p\log L=c\log\frac1\delta$ and $p\to0$; hence $\ND_\eps\le(1+o(1))\delta^c<\delta$ and $\eta_{\min}\le\eta_c$. \emph{Lower bound.} Take $N=\lceil L\rceil$ in \cref{thm:explicit}(b). The $\arsinh$ is at most $L+O(1)$ and $\eta/\om_N\le\frac p{2N}$, so $\tau_N\eta=O(p)$ and $\ND_\eps\ge e^{-p\log L-O(p)}$. For $c<1$ and \emph{every} $\eta\in(0,\eta_c]$ this is at least $\delta^c(1-o(1))>\delta$, uniformly. Hence $\eta_{\min}\ge\eta_c$. Let $c\to1$. \qed
+
+\section{Isolated mass, continuous window}\label{sec:window}
+
+\subsection{Setting}
+Let $K,r_0,S,\Om,E,w,\gamma$ be as in \cref{sec:results}, $\dom=\Chat\setminus K$, and $g(z,\zeta)$ its Green function. If $\om_2<\infty$, $E$ consists of two arcs; if $\om_2=\infty$, it is one arc through $\infty$. Let $\nu$ be the probability measure on $E$ proportional to the charge $(\abs{\partial_{n_+}w}+\abs{\partial_{n_-}w})\dd s$. For a unique $V>0$,
+\begin{equation}\label{eq:eqpot}
+\int g(z,\zeta)\dd\nu(\zeta)=V\,w(z)\qquad(z\in\Chat),
+\end{equation}
+because the difference of the two sides, for the right $V$, is continuous, has no jump of the normal derivative across $E$ and vanishes on $K$. $V$ is the modulus in \eqref{eq:gammaV}, and $\nu$ is symmetric under conjugation. The function $w$ is positive at $r_0$ and less than $1$, so $\gamma\in(0,1)$. Constants $c,C>0$ depend only on $(K,r_0,\Om)$ and may change from line to line.
+
+\subsection{Quantile nodes}
+Let $\sigma_a$ be the arcsine law $\frac{\dd x}{\pi\sqrt{1-x^2}}$ on $[-1,1]$.
+
+\begin{lemma}\label{lem:quantile}
+If $\om_2<\infty$, there is $Z$, analytic and injective in a complex neighbourhood of $[-1,1]$ with $Z'\ne0$, such that $Z([-1,1])=\Om$ and $Z_*\sigma_a=2\nu|_\Om$. If $\om_2=\infty$, there is $Z$, meromorphic and injective near $[-1,1]$ as a map to $\Chat$, with $Z([-1,1])=E$, $Z_*\sigma_a=\nu$, $Z(-x)=\overline{Z(x)}$ for real $x$, and one pole, simple, at $x=0$.
+\end{lemma}
+\begin{proof}
+Work in local charts of the sphere. Near an interior point of the analytic arc $E$, $w$ extends analytically from each side by reflection; the density of $\nu$ is real-analytic there, and positive by Hopf's lemma. Near an endpoint $e$ let $s$ be the coordinate with $z-e=c_0s^2$ that maps the local complement of the arc to $\Im s>0$ and the arc to the real axis, its two sides to $s>0$ and $s<0$. In this coordinate $w$ is harmonic in a half-disc and equals $1$ on the diameter, so it extends by reflection, and $a(s)=\abs{\partial_nw}$ is real-analytic and positive at $s=0$. The charge on the arc is proportional to $(a(s)+a(-s))\dd s$, $s>0$, with an even density. The mass $t(s)$ counted from $e$ is therefore analytic and odd in $s$ with $t'(0)>0$, $s$ is analytic and odd in $t$, and $z$ is analytic and even in $t$ with nonzero second derivative. So the quantile function $t\mapsto z(t)$ on $[0,1]$ extends to a real-analytic function on $\R$ that is even and $2$-periodic, hence an analytic function $Z$ of $x=\cos\pi t$ near $[-1,1]$. It pushes $\sigma_a$ to the mass, $Z'\ne0$ (at $\pm1$ because the second derivative in $t$ does not vanish), and injectivity on $[-1,1]$ extends to a neighbourhood. The symmetry is that of $\nu$, and then $x=0$ corresponds to $\infty$; the pole is simple because $Z$ is a local diffeomorphism into the sphere.
+\end{proof}
+
+\emph{Nodes.} For $n\ge1$ put $m=n$, $x_j=\cos\frac{(2j-1)\pi}{2n}$ if $\om_2<\infty$, and $m=2n$, $x_j=\cos\frac{(2j-1)\pi}{4n}$ if $\om_2=\infty$. In both cases the points $Z(x_j)$ and their conjugates form a set $\mathcal Z_n$ of $N=2n$ distinct finite points, $n$ of them in $\Om$. Let
+\[
+\abs{B_n(z)}=\exp\Bigl(-\sum_{\zeta\in\mathcal Z_n}g(z,\zeta)\Bigr).
+\]
+
+\begin{lemma}\label{lem:quadrature}
+There is $c>0$ such that, uniformly as $n\to\infty$, with $T_m$ the Chebyshev polynomial,
+\begin{enumerate}
+\item $\abs{B_n(Z(x))}=e^{-NV}\abs{2T_m(x)}\,(1+O(e^{-cn}))$ for $x\in[-1,1]$;
+\item $\abs{B_n(z)}=e^{-NVw(z)}(1+O(e^{-cn}))$ on compact subsets of $\Chat\setminus E$;
+\item $\displaystyle\lim_{x\to x_j}\frac{\abs{B_n(Z(x))}}{\abs{x-x_j}}=\frac{2m\,e^{-NV}}{\sqrt{1-x_j^2}}\,(1+O(e^{-cn}))$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If $f$ is analytic and bounded in a fixed Bernstein ellipse with parameter $\varrho>1$, its Chebyshev coefficients are $O(\varrho^{-l})$ and $\frac1m\sum_jf(x_j)-\int f\dd\sigma_a=\sum_{l\ge1}(-1)^l\hat f_{2lm}=O(\varrho^{-2m})$. Let $\Gamma(x,y)=g(Z(x),Z(y))+\log\abs{x-y}$. This is real-analytic near $[-1,1]^2$. Off the diagonal $g$ is. Near it, $g(z,\zeta)+\log\abs{z-\zeta}$ (in charts) is continuous in the pair and harmonic in each variable, so it is annihilated by the full Laplacian and is real-analytic; and $\log\bigl|\frac{Z(x)-Z(y)}{x-y}\bigr|$ is real-analytic because $Z$ is injective with $Z'\ne0$. By compactness the extension in $y$ holds in a fixed ellipse for all $x$. Since $\prod_j(x-x_j)=2^{1-m}T_m(x)$ and $\int\log\abs{x-y}\dd\sigma_a(y)=-\log2$ on $[-1,1]$,
+\[
+\sum_jg(Z(x),Z(x_j))=\sum_j\Gamma(x,x_j)-\log\abs{2T_m(x)}+m\log2=m\int g(Z(x),Z(y))\dd\sigma_a(y)-\log\abs{2T_m(x)}+O(me^{-cm}).
+\]
+If $\om_2=\infty$, $m\int g\dd\sigma_a=N\int g\dd\nu=NV$ by \eqref{eq:eqpot}. If $\om_2<\infty$ it is $N\int_\Om g\dd\nu$, and the conjugate nodes add $N\int_{\bar\Om}g\dd\nu+O(me^{-cm})$ because $g(Z(x),\overline{Z(y)})$ is analytic on $[-1,1]^2$; the sum is again $NV$. This is (a), and (c) follows from $\abs{T_m'(x_j)}=m/\sqrt{1-x_j^2}$. For (b) apply the quadrature to $y\mapsto g(z,Z(y))$.
+\end{proof}
+
+\subsection{A single-valued function with constant modulus on each band}
+\begin{lemma}\label{lem:h}
+Let $\mathcal Z\subset\dom$ be finite, symmetric under conjugation, with $r_0,\infty\notin\mathcal Z$. There are $h$ analytic in $\dom$, real numbers $c_1,\dots,c_g$ with $\max c_k=0$, and $C_K$ depending only on $K$, such that the zeros of $h$ are the points of $\mathcal Z$, all simple; $h(\bar z)=\overline{h(z)}$; $\abs h$ is continuous up to $K$ and equals $e^{c_k}$ on $[a_k,b_k]$; and
+\[
+e^{-C_K}\abs B\le\abs h\le\abs B\le1\ \text{ in }\dom,\qquad\abs B=\exp\Bigl(-\sum_{\zeta\in\mathcal Z}g(\cdot,\zeta)\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let $w_k$ be the harmonic measure of $[a_k,b_k]$ in $\dom$ and $v_c=\sum_kc_kw_k$. We look for $\log\abs h=\log\abs B+v_c$. The harmonic conjugate of the right side changes by $-2\pi\bigl(\sum_{\zeta}w_k(\zeta)+P_k(c)\bigr)$ along a loop around $[a_k,b_k]$, where $P$ is linear, $\sum_kP_k=0$, and $\sum_kc_kP_k(c)=\pm\frac1{2\pi}\int_\dom\abs{\nabla v_c}^2$. So the kernel of $P$ consists of the constant vectors, and $P$ maps onto $\{\sum P_k=0\}$ with a right inverse bounded by a constant of $K$. Since $\sum_k\sum_\zeta w_k(\zeta)=\#\mathcal Z$ is an integer, rounding the partial sums gives integers $M_k$ with $\sum_kM_k=\#\mathcal Z$ and $\bigl|M_k-\sum_\zeta w_k(\zeta)\bigr|\le1$. Solve $P_k(c)=M_k-\sum_\zeta w_k(\zeta)$ and normalise $\max c_k=0$. Then $-C_K\le c_k\le0$ and, by the maximum principle, $-C_K\le v_c\le0$. All periods of the argument are multiples of $2\pi$, so $h$ is single-valued. By symmetry $\overline{h(\bar z)}=\varsigma h(z)$ with $\abs\varsigma=1$; multiplying $h$ by a unimodular constant so that $h(r_0)>0$ gives $\varsigma=1$.
+\end{proof}
+
+For $g=1$ we have $c_1=0$ and $h$ is a Blaschke product. For $g\ge2$, requiring all $c_k=0$ would force the sums $\sum_\zeta w_k(\zeta)$ to be integers, a condition of Pell--Abel type; bounded constants remove it. In the coordinate $s$ of \cref{lem:quantile} at an endpoint of $K$, $h$ extends analytically by reflection, so it has continuous boundary values $h_\pm$ on the two sides of $K$, and $h_-=\overline{h_+}$.
+
+\begin{lemma}[Explicit rational rule]\label{lem:R}
+Let $h=h(\infty)+\sum_kh^{(k)}$ be the Cauchy decomposition, with $h^{(k)}$ analytic off $[a_k,b_k]$ and zero at $\infty$. Then
+\[
+\mathcal R:=\frac1h+\sum_{k=1}^ge^{-2c_k}h^{(k)}=\mathcal R(\infty)+\sum_{\zeta\in\mathcal Z}\frac1{h'(\zeta)(z-\zeta)}
+\]
+is a rational function, real on $\R$, with $\sup_K\abs{\mathcal R}\le C_K$ and $\sup_\dom\abs{\mathcal R-\frac1h}\le C_K$.
+\end{lemma}
+\begin{proof}
+Let $\Gamma_k$ be fixed disjoint contours around the bands. Outside $\Gamma_k$, $h^{(k)}$ is a Cauchy integral over a contour inside $\Gamma_k$ and is bounded by a constant of $K$, as $\abs h\le1$; inside $\Gamma_k$, so is $h^{(k)}=h-h(\infty)-\sum_{l\ne k}h^{(l)}$. This gives the two bounds, since $\abs{1/h_\pm}=e^{-c_k}$ on $K$. On the interior of $[a_k,b_k]$, $\frac1{h_\pm}=\overline{h_\pm}/\abs{h_\pm}^2=e^{-2c_k}h_\mp$ and $h^{(k)}_\pm=h_\pm-(\text{analytic})$, so
+\[
+\frac1{h_\pm}+e^{-2c_k}h^{(k)}_\pm=e^{-2c_k}(h_++h_-)-(\text{analytic})
+\]
+has no jump. Hence $\mathcal R$ is analytic across the bands, its singularities at the $2g$ endpoints are removable because it is bounded, and it is meromorphic on $\Chat$ with the simple poles of $1/h$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:window}(b)}{the design theorem} and of the upper bound in (a)}
+If $\om_2<\infty$ let $\mathcal Z=\mathcal Z_n$. If $\om_2=\infty$ let $n\ge2$ and remove from $\mathcal Z_n$ the pair of highest frequency, $\pm x_\circ$ with $x_\circ=\sin\frac\pi{4n}$; $n-1$ frequencies remain. Take $h,\mathcal R$ from \cref{lem:h,lem:R}.
+
+\emph{Residues: $\sum_{\zeta\in\mathcal Z}\abs{h'(\zeta)}^{-1}\le Ce^{NV}$.} In the bounded case \cref{lem:quadrature}(c) gives $\abs{h'(Z(x_j))}\abs{Z'(x_j)}\ge c\,m\,e^{-NV}$, there are $2m$ terms and $\abs{Z'}\le C$. In the unbounded case, removing the pair multiplies $\abs{B_n(Z(x))}$ by a factor comparable to $\abs{x^2-x_\circ^2}^{-1}$, and $\abs{Z'(x_j)}\le C/x_j^2$, so
+\[
+\frac1{\abs{h'(Z(x_j))}}\le\abs{Z'(x_j)}\cdot\frac{C\abs{x_j^2-x_\circ^2}\,e^{NV}}m\le\frac{Ce^{NV}}m .
+\]
+
+\emph{The rule.} By \cref{lem:quadrature}(b), $h(r_0)\le Ce^{-NV\gamma}$ (the removed pair costs a bounded factor), so $\mathcal R(r_0)\ge ce^{NV\gamma}-C_K$. The function $\mathcal R/\mathcal R(r_0)$ is $1$ at $r_0$ and at most $C_K/\mathcal R(r_0)$ on $K$. For real $r$, $\mathcal R(r)=\mathcal R(\infty)-\Re\sum_{z_j\in\Om}\frac{2/h'(z_j)}{z_j-r}$, so \cref{lem:duality}(b) gives
+\[
+\tfrac12\Delta_\eps(\mathcal Z\cap\Om;S)\le\frac1{\mathcal R(r_0)}\Bigl(C_K+\eps\sum_{\zeta\in\mathcal Z}\frac1{\abs{h'(\zeta)}}\Bigr)\le\frac{C(1+\eps e^{NV})}{ce^{NV\gamma}-C_K}.
+\]
+With $n=\lceil L/2V\rceil$ we have $\eps^{-1}\le e^{NV}\le e^{2V}\eps^{-1}$, and the right side is at most $C\eps^\gamma$ for $\eps\le\eps_0$. For $\eps_0\le\eps\le\frac12$ use $\Delta_\eps\le1$ and enlarge $C$. \qed
+
+\subsection{Proof of the lower bound in \texorpdfstring{\cref{thm:window}(a)}{the window theorem}}
+Let $h$ be the function of \cref{lem:h} for the full set $\mathcal Z_n$, $\varphi(z)=\frac1{(z-r_0)\sqrt{(z-a_1)(z-b_1)}}$ and $G=c_0h\varphi$ with $c_0>0$. $G$ is analytic in $\dom\setminus\{r_0\}$, real on $\R\setminus S$, $O(z^{-2})$ at $\infty$, and has integrable boundary values on $K$. Cauchy's formula gives
+\[
+G=G_\sigma,\qquad\sigma=\varkappa\,\delta_{r_0}-\tfrac1\pi\Im G_+(t)\dd t|_K,\qquad\abs\varkappa=\frac{c_0h(r_0)}{\sqrt{(r_0-a_1)(r_0-b_1)}} .
+\]
+Here $\sigma$ is real, $\sigma(S)=\lim zG(z)=0$ and $\norm\sigma\le Cc_0$. Fix $c_0$, independent of $n$, with $\norm\sigma\le2$; then $\pm\sigma\in\Mz(S)$. On $E$, $\varphi$ is bounded and $\abs G\le C\abs{B_n}\le C_1e^{-NV}$, $C_1\ge1$. With $n=\lceil(L+\log C_1)/2V\rceil$, $\abs{G_\sigma}\le\eps$ on $\Om$, and $\Delta_\eps(\Om;S)\ge\abs\varkappa\ge c\abs{B_n(r_0)}\ge ce^{-NV\gamma}\ge c\,\eps^\gamma$ for small $\eps$. For $\eps\le\frac12$ use monotonicity in $\eps$ and reduce $c$. \qed
+
+\subsection{Proof of \texorpdfstring{\cref{thm:window}(c)}{the counting bound}: every design}\label{sec:everydesign}
+Let $W\subset\Om$, $\abs W=n$, $N=2n$ and $\Delta=\Delta_\eps(W;S)$; by (a), $\Delta>0$. If $\Delta\ge\frac12$, the claim holds for any $\theta\le\gamma$ and $c\le\frac12$. Let $\Delta<\frac12$.
+
+\emph{Step 1: an optimal rule.} By \cref{lem:duality}(c) there are $c_\circ\in\R$ and $a_j$ with $\sup_S\bigl|F-c_\circ-\Re\sum_j\frac{a_j}{z_j-\cdot}\bigr|+\eps\sum\abs{a_j}=\frac12\Delta$. Let
+\[
+P(z)=c_\circ+\tfrac12\sum_j\Bigl(\frac{a_j}{z_j-z}+\frac{\bar a_j}{\bar z_j-z}\Bigr),\qquad\hat P=P/\Delta .
+\]
+Then $\abs{\hat P(r_0)}\ge\frac1{2\Delta}$, $\abs{\hat P}\le1$ on $K$, and the moduli of the residues of $\hat P$ add up to at most $\frac1\eps$. Evaluating at a point of $K$ gives $\abs{c_\circ}/\Delta\le\frac C\eps$.
+
+\emph{Step 2: two majorants.} Let $u=\log\abs{\hat P}$ and $U=\sum_{\zeta\in W\cup\overline W}g(\cdot,\zeta)$. The function $u-U$ is subharmonic in $\dom$, as the poles are at most simple, and $\le0$ on $K$; so $u\le U$. On the other hand, let $\omega$ be the harmonic measure of $\dom\setminus E$ from $r_0$, restricted to $E$, of mass $\gamma$. Then
+\begin{equation}\label{eq:umean}
+u(r_0)\le\int_Eu\dd\omega .
+\end{equation}
+Only the poles $\zeta_1,\dots,\zeta_N\in E$ need care, since $u$ is unbounded above there; elsewhere $u$ is continuous up to the boundary with values in $[-\infty,\infty)$. Near $\zeta_j$, $u\le C'+\log\frac1{\abs{z-\zeta_j}}$. Let $\omega_z$ be the harmonic measure of $\dom\setminus E$ from $z$ and $s_j(z)=\int\min(1,\abs{t-\zeta_j})^{-1/4}\dd\omega_z(t)$, a positive harmonic function, finite because $\omega_z$ has a density with singularities at most $\abs{t-e}^{-1/2}$. If $\varrho=\abs{z-\zeta_j}$ is small, $\omega_z\{\abs{t-\zeta_j}\le3\varrho\}\ge c$ because $E$ is connected near $\zeta_j$, so $s_j(z)\ge c\varrho^{-1/4}$. For $T,\delta>0$ the function $u-\int\max(u,-T)\dd\omega_z-\delta\sum_js_j$ is subharmonic and has nonpositive upper limits at every boundary point; by the maximum principle it is $\le0$. Let $\delta\to0$, $T\to\infty$, and drop the part on $K$, where $u\le0$.
+
+\emph{Step 3: the residues bound $u$ in the mean.} Write $u=L+u_+-u_-$ on $E$ with $u_\pm=(u-L)_\pm$. We claim $\int_Eu_+\dd\omega\le C$ and $\int_Eu_+\dd\nu\le C$. At $z=it$, $\eps\hat P$ is a bounded constant plus $\sum_j\frac{\alpha_j}{t-t_j}$ with real $t_j$ and $\sum\abs{\alpha_j}\le1$. For positive $\alpha_j$ Boole's identity \cite{Boole} says $\abs{\{t:\abs{\sum\frac{\alpha_j}{t-t_j}}>\ell\}}=\frac2\ell\sum\alpha_j$. Separating real and imaginary parts and signs, $\abs{\{\abs{\eps\hat P}>\ell\}}\le\frac C\ell$ for $\ell\ge C$. The densities of $\omega$ and $\nu$ with respect to $\dd t$ lie in $L^{3/2}$: they are $O(t^{-2})$ at infinity and of inverse square-root type at endpoints. By H\"older's inequality $\omega(A)+\nu(A)\le C\abs A^{1/3}$, and $\int u_+\dd\omega=\int_0^\infty\omega\{\eps\abs{\hat P}>e^s\}\dd s\le C$; the same for $\nu$.
+
+\emph{Step 4: balance.} In the coordinate $s$ of \cref{lem:quantile} the densities of $\omega$ and $\nu$ are continuous and positive up to the endpoints, so $\omega\ge\theta\nu$ on $E$ for some $\theta>0$; necessarily $\theta\le\gamma$. Integrating $u\le U$ against $\nu$ and using \eqref{eq:eqpot} with $w=1$ on $W\cup\overline W$,
+\[
+L-\int u_-\dd\nu\le\int_Eu\dd\nu\le\sum_{\zeta\in W\cup\overline W}V\,w(\zeta)=NV,
+\]
+that is, $\int u_-\dd\nu\ge(L-NV)_+$. With \eqref{eq:umean} and Step 3,
+\[
+\log\frac1{2\Delta}\le u(r_0)\le\gamma L+C-\int u_-\dd\omega\le\gamma L+C-\theta(L-2nV)_+ .
+\]
+This is (c). If $\Delta_\eps(W;S)\le M\eps^\gamma$ it gives $n\ge\frac L{2V}-C(M)$, and (b) provides a design with $\lceil\frac L{2V}\rceil$ frequencies when $M\ge C$. \qed
+
+\subsection{One band}\label{sec:onecase}
+Let $r_0=0$, $K=[a,b]$ with $a>0$, and $\Om=\{i\om:\om\ge\om_1\}$. The substitution $t=z/\sqrt{z^2+\om_1^2}$ maps $\C\setminus E$ conformally onto $\Chat\setminus\{t\in\R:\abs t\ge1\}$, $K$ to $[t_a,t_b]\subset(0,1)$ and $0$ to $0$. The complement of the two real slits is mapped by an elliptic integral to a rectangle in which harmonic measure is linear, whence
+\[
+\gamma=\int_0^{t_a}\frac{\dd t}{\sqrt{(1-t^2)(t_a-t)(t_b-t)}}\Bigm/\int_{-1}^{t_a}\frac{\dd t}{\sqrt{(1-t^2)(t_a-t)(t_b-t)}},\qquad\frac1{2V}=\frac{\mathsf K(1-\ell)}{2\pi\,\mathsf K(\ell)},
+\]
+with $\mathsf K$ the complete elliptic integral of the first kind as a function of its parameter and $\ell=\frac{(1+t_a)(1-t_b)}{(1-t_a)(1+t_b)}$. These are the exponent and the compression constant of \cite[Theorem~13]{BOBig}. That theorem reads $zG_\mu(z)$ instead of $G_\mu(z)$; this changes neither $\gamma$ nor the count, because $\abs{zG_\sigma}\le2\eps$ implies $\abs{G_\sigma}\le2\eps/\om_1$ and the pair of the lower bound also satisfies $\abs{zG_\sigma}\le Ce^{-NV}$ on $E$. The lower bound for the number of frequencies in \cite{BOBig} is $\frac{\gamma}{2g(0,i\om_1)}L-C$, where $g(0,i\om_1)=\max_Eg(0,\cdot)>\int g(0,\cdot)\dd\nu=V\gamma$; it is smaller than $\frac L{2V}$, so for one band \cref{thm:window}(c) shows that the design of \cite{BOBig} is optimal up to a bounded number of frequencies.
+
+\section{Isolated mass, lattice data}\label{sec:gap}
+
+Here $S=\{0\}\cup K$, $F=\one_{\{0\}}$, $\lambda=\frac\beta{2\pi}$, $h=\frac{2\pi}\beta$, $\dom=\Chat\setminus\overline K$, and $g_K$ is the Green function of $\dom$.
+
+\begin{lemma}\label{lem:eq2}
+Let $\Lambda>0$, $\om_*=\frac{4\Lambda}{\pi\beta}$, $\rho=\lambda$ on $(0,\om_*]$ and $\rho(\om)=\lambda\bigl(1-\sqrt{1-\om_*/\om}\bigr)$ on $(\om_*,\infty)$. Then $v(y)=\int_0^\infty\log\bigl|\frac{\sqrt y+\sqrt\om}{\sqrt y-\sqrt\om}\bigr|\rho(\om)\dd\om$ equals $\Lambda$ on $[\om_*,\infty)$ and is less than $\Lambda$ on $(0,\om_*)$. Moreover $\int_0^\infty\om^{-1/2}\rho\dd\om=\pi\lambda\sqrt{\om_*}$.
+\end{lemma}
+\begin{proof}
+Put $y=u^2$, $\om=\xi^2$, $\xi_*=\sqrt{\om_*}$. Then $v=\int_0^\infty\log\bigl|\frac{u+\xi}{u-\xi}\bigr|\chi(\xi)\dd\xi$ with $\chi(\xi)=2\xi\rho(\xi^2)=2\lambda\bigl(\xi-\sqrt{(\xi^2-\xi_*^2)_+}\bigr)$. The function $A(\zeta)=2\lambda(\zeta-\sqrt{\zeta^2-\xi_*^2})$ is in $H^2(\Cp)$, its real part on $\R$ is the odd extension of $\chi$, and $\Im A=-2\lambda\sqrt{(\xi_*^2-\xi^2)_+}$. As in \cref{lem:eq1}, $\frac{\dd v}{\dd u}=-\pi\Im A=2\pi\lambda\sqrt{(\xi_*^2-u^2)_+}$, and $v(\om_*)=2\pi\lambda\frac{\pi\om_*}4=\Lambda$. The last integral is $\int_0^\infty\frac{\chi(\xi)}\xi\dd\xi=2\lambda\xi_*\bigl[1+\int_1^\infty(1-\sqrt{1-t^{-2}})\dd t\bigr]=2\lambda\xi_*\cdot\frac\pi2$.
+\end{proof}
+
+\subsection{Rule and dual pair for \texorpdfstring{\cref{thm:gap}(b) and (c)}{the lattice laws}}\label{sec:rulepair}
+In both cases $\dom$ is simply connected. The map $s(z)=\sqrt{a-z}$ in case (b), $s(z)=\sqrt{\frac{a-z}{a+z}}$ in case (c), sends $\dom$ onto the right half-plane, with $s(\bar z)=\overline{s(z)}$, and $g_K(z,\zeta)=\log\bigl|\frac{s(z)+\overline{s(\zeta)}}{s(z)-s(\zeta)}\bigr|$. For finite $I$ let $h_I=\prod_{k\in I}b_{i\om_k}b_{-i\om_k}$ with $b_\zeta(z)=\frac{s(z)-s(\zeta)}{s(z)+\overline{s(\zeta)}}$. It is real on $\R\setminus K$, $h_I(0)=\exp(-2\sum_Ig_K(0,i\om_k))>0$, and on the two sides of $K$ we have $\abs{h_I}=1$, $h_{I,-}=\overline{h_{I,+}}$.
+
+\emph{Rule.} Let $\mathcal R=h_I+1/h_I$. On $K$, $\mathcal R_\pm=2\Re h_{I,+}$ has no jump and $\abs{\mathcal R}\le2$. As in \cref{lem:R}, $\mathcal R$ is rational, finite at infinity, with simple poles at $\pm i\om_k$ of residue $1/h_I'$. The rule $\mathcal R/\mathcal R(0)$ and \cref{lem:duality}(b) give
+\begin{equation}\label{eq:gapupper}
+\Delta_\eps(\Lat;S)\le2h_I(0)\Bigl(2+\eps\sum_{\zeta=\pm i\om_k,\,k\in I}\frac1{\abs{h_I'(\zeta)}}\Bigr),
+\end{equation}
+where $\frac1{\abs{h_I'(i\om_k)}}=\frac{2\Re s(i\om_k)}{\abs{s'(i\om_k)}}\exp\Bigl(\sum_{\zeta\ne i\om_k}g_K(i\om_k,\zeta)\Bigr)$; the prefactor is $O((1+\om_k)^2)$ and $g_K(i\om_k,-i\om_k)=O(1)$.
+
+\emph{Dual pair.} In case (b) let $\psi=\sqrt{a-z}$, $\varphi=\frac1{z\sqrt{a-z}}$; in case (c) $\psi=\sqrt{a^2-z^2}$, $\varphi=\frac1{z\sqrt{a^2-z^2}}$. Then $\Re\psi>0$ in $\dom$. Let $G=c_0h_Ie^{-\psi}\varphi$. This is $O(\abs z^{-3/2})$ at infinity and its boundary values on $K$ are integrable with norm at most $Cc_0$. Hence $G=G_\sigma$ with $\sigma=\varkappa\delta_0-\frac1\pi\Im G_+\dd t|_K$ real, $\sigma(S)=0$ and $\abs\varkappa=c_0h_I(0)e^{-\psi(0)}\abs{\Res_0\varphi}$. Fix $c_0$ with $\norm\sigma\le2$. As $\varphi$ is bounded on $\Lat$, after reducing $c_0$ further
+\begin{equation}\label{eq:gaplower}
+\abs{h_Ie^{-\psi}}\le\eps\ \text{ at }i\om_k\text{ for all }k\notin I\quad\Longrightarrow\quad\Delta_\eps(\Lat;S)\ge c\,h_I(0).
+\end{equation}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:gap}(b)}{the half-line law}}
+Let $\rho$ be the density of \cref{lem:eq2}, $I$ the set of \cref{lem:sampling}, and $\kappa_0(y,\om)=\log\bigl|\frac{\sqrt y+\sqrt\om}{\sqrt y-\sqrt\om}\bigr|$.
+
+\emph{Step 1: kernel.} Let $g_a$ be the Green function of $\C\setminus[a,\infty)$ and $k_a(y,\om)=g_a(iy,i\om)+g_a(iy,-i\om)$. With $s=\sqrt{-z}$ one computes $k_0=\kappa_0$. By monotonicity of domains $k_a\ge\kappa_0$. Conversely, $P(z)=\sum_{j\in I,\pm}(g_a-g_0)(z,\pm i\om_j)$ is bounded and harmonic in $\C\setminus[0,\infty)$, vanishes on $[a,\infty)$, and on $[0,a]$ is at most $C\sum_{j\in I}\om_j^{-1/2}\le C\sqrt\Lambda$. The harmonic measure of $[0,a]$ from $iy$ is $\le Cy^{-1/2}$ for $y\ge\om_0$. So
+\begin{equation}\label{eq:kernela}
+0\le P(i\om_k)\le C\sqrt{\Lambda/\om_k}.
+\end{equation}
+
+\emph{Step 2: value at $0$.} $2g_a(0,i\om)=\log\frac{u+\sqrt a}{u-\sqrt a}$ with $u^2=\frac12(\sqrt{a^2+\om^2}+a)$. This decreases in $\om$, has a logarithmic singularity at $0$, and equals $2\sqrt2\sqrt{a/\om}+O(\om^{-3/2})$. By \cref{lem:sampling}(b), \cref{lem:eq2} and $\int_X^\infty\om^{-1/2}\rho\dd\om\le C\Lambda X^{-1/2}$, if $X\ge\Lambda^2$,
+\begin{equation}\label{eq:valueB}
+\log\frac1{h_I(0)}=2\sqrt{2a}\int_0^\infty\om^{-1/2}\rho\dd\om+O(1)=\sqrt{\tfrac{8a\beta}\pi\Lambda}+O(1).
+\end{equation}
+
+\emph{Step 3: upper bound.} Let $\Lambda=L-C_1\log L$, $X=L^2$. By \eqref{eq:sampling} and \eqref{eq:kernela}, for $k\in I$, $\sum_{\zeta\ne i\om_k}g_a(i\om_k,\zeta)\le v(\om_k)+C\sqrt{\Lambda/\om_k}+C\log L$. If $\om_k\ge\om_*/2$ this is at most $\Lambda+C\log L$; if $\om_k<\om_*/2$, $v(\om_k)\le(1-c)\Lambda$ and the same bound holds. For $C_1$ large, $\eps\sum\abs{h_I'}^{-1}\le1$, and \eqref{eq:gapupper}, \eqref{eq:valueB} give the claim since $\sqrt\Lambda=\sqrt L+o(1)$.
+
+\emph{Step 4: lower bound.} Let $\Lambda=L+C_2\log L$, $X=L^4$ and $k\notin I$, so that $\om_k>\om_*-h$. If $\om_k\le2L^2$,
+\[
+\log\frac1{\abs{h_I(i\om_k)}}\ge\sum_{j\in I}\kappa_0(\om_k,\om_j)\ge v(\om_k)-\int_X^\infty\kappa_0(\om_k,\om)\rho(\om)\dd\om-C\log L\ge\Lambda-C\log L\ge L,
+\]
+because the tail is at most $C\sqrt{\om_k}\,\om_*X^{-1/2}\le C$. If $\om_k>2L^2$, $\Re\psi(i\om_k)\ge\sqrt{\om_k/2}\ge L$. Apply \eqref{eq:gaplower} and \eqref{eq:valueB}. Values of $\eps$ that are not small are covered by changing the constants. The rule uses $\abs I=O(L\log L)$ frequencies. \qed
+
+\subsection{Proof of \texorpdfstring{\cref{thm:gap}(c)}{the two-sided law}}
+Now $\rho$ is the density of \cref{lem:eq1}, $\om_*=2\Lambda/\beta$, and $k(y,\om)=\log\bigl|\frac{y+\om}{y-\om}\bigr|$.
+
+\emph{Kernel.} Let $k_a(y,\om)=g_K(iy,i\om)+g_K(iy,-i\om)$; then $k_a\ge k$. The function $P(z)=\sum_{j\in I}\bigl[g_K(z,i\om_j)+g_K(z,-i\om_j)-\log\bigl|\frac{z+i\om_j}{z-i\om_j}\bigr|\bigr]$ is bounded and harmonic in $\Cp$, vanishes on $K$, and is at most $C\sum_{j\in I}\om_j^{-1}\le C\log\Lambda$ on $[-a,a]$. So $0\le P\le C\log\Lambda$.
+
+\emph{Value at $0$.} The map $z\mapsto z/(a+\sqrt{a^2-z^2})$ sends $\dom$ to the disc and $0$ to $0$, so $g_K(0,i\om)=\arsinh\frac a\om$, and by \cref{lem:sampling}(b)
+\[
+\log\frac1{h_I(0)}=\sum_{k\in I}2\arsinh\frac a{\om_k}=2a\lambda\log\om_*+2a\int_{\om_*}^X\frac\rho\om\dd\om+O(1)=\frac{\beta a}\pi\log\Lambda+O(1).
+\]
+
+\emph{Conclusion.} For the upper bound take $\Lambda=L-C_1\log L$, $X=L^2$: by \eqref{eq:sampling} and the kernel estimate the exponent of $1/\abs{h_I'}$ is at most $\Lambda+C\log L$; use \eqref{eq:gapupper}. For the lower bound take $\Lambda=L+C_2\log L$, $X=L^4$. For $k\notin I$ and $\om_k\le2L$, $\log\frac1{\abs{h_I}}\ge v(\om_k)-o(1)-C\log L\ge L$; for $\om_k>2L$, $\Re\psi(i\om_k)=\sqrt{a^2+\om_k^2}\ge L$. Use \eqref{eq:gaplower}. \qed
+
+\subsection{Proof of \texorpdfstring{\cref{thm:gap}(a)}{the law for bounded spectra}}
+Let $E_\beta=\{i\om:\abs\om\ge\om_0\}\cup\{\infty\}$, a compact subset of $\dom$. On $E_\beta^2$, $g_K(z,\zeta)=-\log\bigl|\frac1z-\frac1\zeta\bigr|+O(1)$. Since $g_K(0,\cdot)$ is harmonic at $\infty$ and $g_K(0,i\om)=g_K(0,-i\om)$, $g_K(0,i\om)=g_\infty+O(\om^{-2})$. Hence $\sum_{k\in J}2g_K(0,i\om_k)=2g_\infty\abs J+O(1)$ uniformly over finite sets $J$. Let $J=\{0,\dots,N-1\}$, $\mathcal Z=\{\pm i\om_k:k\in J\}$ and $h$ the function of \cref{lem:h} with $r_0=0$, so $\log h(0)=-2g_\infty N+O(1)$.
+
+\emph{Lower bound.} Let $G=c_0h\varphi$ as in the lower bound of \cref{thm:window}(a). Its mass at $0$ is at least $ce^{-2g_\infty N}$, it vanishes at $i\om_k$, $k<N$, and for $k\ge N$
+\[
+\abs{h(i\om_k)}\le e^{CN}\prod_{j<N}\Bigl|\frac1{\om_j^2}-\frac1{\om_k^2}\Bigr|\le e^{CN}\prod_{j<N}\om_j^{-2}\le e^{-2N\log N+C'N}.
+\]
+If $2N\log N-C''N\ge L$, the pair is admissible and $\Delta_\eps(\Lat;S)\ge ce^{-2g_\infty N}$.
+
+\emph{Upper bound.} For the rule of \cref{lem:R} with the same $\mathcal Z$ we need the residues:
+\[
+\frac1{\abs{h'(i\om_k)}}\le e^{CN}\om_k^3\prod_{j<N,j\ne k}\frac{\om_j^2\om_k^2}{\abs{\om_k^2-\om_j^2}}\le e^{2N\log N+C'N},
+\]
+since $\prod_j\om_j^2$ and $\om_k^{2N}$ are at most $e^{2N\log N+CN}$ and $\prod_{j\ne k}\abs{\om_k^2-\om_j^2}=h^{2(N-1)}k!\,(N-1-k)!\prod_{j\ne k}(k+j+2\kappa)\ge e^{2N\log N-CN}$. If $2N\log N+C''N\le L$, $\Delta_\eps(\Lat;S)\le Ce^{-2g_\infty N}$.
+
+Both conditions hold with $N=\frac L{2(\log N+O(1))}$ and $\log N=\log L-\log\log L+O(1)$, that is $2N=\frac L{\log L}\bigl(1+\frac{\log\log L+O(1)}{\log L}\bigr)$. \qed
+
+The construction also shows that every $W\subset\Lat$ with $n$ elements has $\Delta_0(W;S)\ge ce^{-2g_\infty n}$, so no choice of $n$ lattice frequencies does better than the first $n$, up to a constant.
+
+\subsection{A bound with explicit constants}
+\begin{proposition}[\lean]\label{prop:gaprule}
+Let $a>0$, let $K\subset\{r\in\R:\abs{r-r_0}\ge a\}$ be \emph{any} set, $S=\{r_0\}\cup K$, $F=\one_{\{r_0\}}$, and take data at $r_0+i\xi_j$, $j\in J$, with finitely many distinct $\xi_j>0$. Let $\sigma_j=\sqrt{a^2+\xi_j^2}$ and $q=\prod_{j\in J}\frac{\sigma_j-a}{\sigma_j+a}$. For every $\eps\ge0$,
+\[
+\Delta_\eps\le\frac2{q+q^{-1}}\Bigl(2+\eps\sum_{j\in J}\frac{4\sigma_j^2}{\xi_j}\prod_{i\ne j}\Bigl|\frac{\sigma_j+\sigma_i}{\sigma_j-\sigma_i}\Bigr|\Bigr).
+\]
+\end{proposition}
+\begin{proof}
+Let $B(s)=\prod_j\frac{s-i\sigma_j}{s+i\sigma_j}$. Partial fractions for $1/B(s)$ and for $B(s)=1/B(-s)$ add up to
+\[
+B(s)+\frac1{B(s)}=2-\sum_j\frac{4\sigma_j^2\pi_j}{s^2+\sigma_j^2},\qquad\pi_j=\prod_{i\ne j}\frac{\sigma_j+\sigma_i}{\sigma_j-\sigma_i}.
+\]
+Put $s^2=(r-r_0)^2-a^2$. The denominators become $(r-r_0)^2+\xi_j^2$, and with $\varrho_j=-4i\sigma_j^2\pi_j/\xi_j$, $\frac{-4\sigma_j^2\pi_j}{(r-r_0)^2+\xi_j^2}=\Re\frac{\varrho_j}{z_j-r}$. So the right side $\mathcal R(r)$ is an affine function of the kernels at the nodes. For $r\in K$, $s$ is real, $\abs{B(s)}=1$ and $\abs{\mathcal R(r)}\le2$. For $r=r_0$, $s=ia$ and $\abs{\mathcal R(r_0)}=q+q^{-1}$. Apply \cref{lem:duality}(b) to $\mathcal R/\mathcal R(r_0)$.
+\end{proof}
+
+For $K=\{\abs r\ge a\}$ this is \eqref{eq:gapupper} with the residues written out. It needs no elliptic functions and holds for any number of bands outside the gap, but it is not optimal for asymmetric bands.
+
+\section{Matrix-valued spectra}\label{sec:matrix}
+
+For matrix-valued spectral measures one may ask whether the off-diagonal data help. If the class of measures is invariant under unitary conjugation they do not: \cref{prop:isotropic} in \cref{sec:deferred} shows that the scalar rule, applied to matrices, is minimax for the full matrix and for its off-diagonal entries. Here are two situations in which matrix data do change the exponent. Both are consequences of \cref{thm:window}. Let $\Om=\{i\om:\om_1\le\om\le\om_2\}$ with $\om_2<\infty$. For a finite union $K$ of compact intervals with $0\notin K$ write $\Delta^K_\eps=\Delta_\eps(\Om;\{0\}\cup K)$ for the target $\one_{\{0\}}$, and $\gamma(K)$ for its exponent.
+
+\begin{proposition}[Known projections]\label{prop:angle}
+Let $K_1,K_2$ be disjoint finite unions of compact intervals, $0\notin K_1\cup K_2$, and let $P_i=v_iv_i^*$ be known rank-one projections in $\C^2$ with $\abs{v_1^*v_2}=\cos\vartheta$, $\vartheta\in[0,\frac\pi2]$. Consider $\Sigma=\mu_1P_1+\mu_2P_2$ with $\mu_i\in\Pro(\{0\}\cup K_i)$, data $G_\Sigma$ on $\Om$ with noise $\eps$ in operator norm, and the target $\tr\Sigma(\{0\})$. The ambiguity $\Delta_\vartheta(\eps)$ satisfies
+\[
+\max_i\Delta^{K_i}_\eps\le\Delta_\vartheta(\eps)\le\Delta^{K_1}_{\eps/\sin\vartheta}+\Delta^{K_2}_{\eps/\sin\vartheta}\quad(\vartheta>0),\qquad\tfrac12\Delta_\eps^{K_1\cup K_2}\le\Delta_0(\eps)\le2\Delta^{K_1\cup K_2}_\eps .
+\]
+Hence $\Delta_\vartheta(\eps)\asymp_\vartheta\eps^{\min_i\gamma(K_i)}$ for every fixed $\vartheta>0$, but $\Delta_0(\eps)\asymp\eps^{\gamma(K_1\cup K_2)}$ with $\gamma(K_1\cup K_2)<\min_i\gamma(K_i)$.
+\end{proposition}
+\begin{proof}
+Let $\tau_i$ be the difference of the $i$-th components of two admissible spectra; the data say $\norm{G_{\tau_1}(z)P_1+G_{\tau_2}(z)P_2}\le2\eps$. Applying the matrix to a unit vector orthogonal to $v_2$ gives $\abs{G_{\tau_1}(z)}\sin\vartheta\le2\eps$, and similarly for $\tau_2$; this is the upper bound. For the lower bound take one of the $\tau_i$ equal to zero. If $\vartheta=0$ only $\tau=\tau_1+\tau_2$ is observed, with $\tau(S)=0$ and $\norm\tau\le4$; $\tau/2$ is admissible for $K_1\cup K_2$. Conversely, given $\sigma$ admissible for $K_1\cup K_2$, let $\tau_i=\frac12(\sigma|_{K_i}-\sigma(K_i)\delta_0)$. These have zero mass, $\norm{\tau_i}\le2$, and $\tau_1+\tau_2=\frac12\sigma$. The orders come from \cref{thm:window}, and the strict inequality from the maximum principle: enlarging $K$ lowers the harmonic measure of $E$ at $0$.
+\end{proof}
+
+What matters is that the projections are \emph{different} and known, not that they fail to commute: two orthogonal projections commute, and they also give the better exponent, being two separate scalar problems. For fixed $\eps$ the upper bound degenerates when $\sin\vartheta$ is comparable to $\eps$.
+
+\begin{proposition}[Off-diagonal data on one side only]\label{prop:half}
+Let $S=\{0\}\cup K$, let $\Sigma$ range over positive $d\times d$ matrix measures on $S$ with $\Sigma(S)=I$, $d\ge2$, with target $\Re\Sigma_{12}(\{0\})$, and suppose that only $G_{\Sigma,12}$ is measured, only on $\Om\subset\Cp$, with error $\eps$. The ambiguity is of exact order $\eps^{\gamma_+}$, where $\gamma_+$ is the harmonic measure of $\Om$ alone, without $\overline\Om$, at $0$ in $\Chat\setminus(K\cup\Om)$; and $\gamma_+<\gamma(K)$. With the full matrix on $\Om$ the order is $\eps^{\gamma(K)}$.
+\end{proposition}
+\begin{proof}
+\emph{Reduction.} Positivity gives $\abs{\Sigma_{12}}\le\frac12(\Sigma_{11}+\Sigma_{22})$ as measures, so differences of two values of $\Sigma_{12}$ are complex measures $\tau$ on $S$ with $\tau(S)=0$ and $\norm\tau\le2$. Conversely, given such $\tau$, let $\tau_0=\tau/2$, $x\in K$ and $\nu_0=\abs{\tau_0}+(1-\norm{\tau_0})\delta_x$; then $\Sigma_\pm=\nu_0I\pm(\tau_0e_1e_2^*+\bar\tau_0e_2e_1^*)$ are admissible with $(\Sigma_+-\Sigma_-)_{12}=\tau$. So the ambiguity is $\sup\Re\tau(\{0\})$ over such $\tau$ with $\abs{G_\tau}\le2\eps$ on $\Om$.
+
+\emph{Order.} We repeat \cref{sec:window} with $E=\Om$ and $n$ zeros $z_j=Z(x_j)$, without conjugates. \Cref{lem:quantile,lem:quadrature} hold for one arc, and so does \cref{lem:h} except for $h(\bar z)=\overline{h(z)}$. Let $h^*(z)=\overline{h(\bar z)}$. On $[a_k,b_k]$, $\frac1{h_\pm}=e^{-2c_k}h^*_\mp$, so $\mathcal R=\frac1h+\sum_ke^{-2c_k}(h^*)^{(k)}$ is rational with poles only at the $z_j$. For admissible $\tau$, integrating $\mathcal R/\mathcal R(0)$ against $\tau$ (the constant $\mathcal R(\infty)$ does not contribute),
+\[
+\abs{\tau(\{0\})}\le\frac{2\sup_K\abs{\mathcal R}+2\eps\sum_j\abs{h'(z_j)}^{-1}}{\abs{\mathcal R(0)}}\le C\eps^{\gamma_+}
+\]
+as in the proof of \cref{thm:window}(b). The lower bound uses $G=c_0h\varphi$ as before, now with the complex density $-\frac1{2\pi i}(G_+-G_-)$ and a unimodular factor that makes $\tau(\{0\})$ positive. The strict inequality is the maximum principle. The last statement is \cref{prop:isotropic}(b) with \cref{thm:window}(a).
+\end{proof}
+
+In words: $G_{21}$ at positive frequencies is $G_{12}$ at negative ones, and dropping it lowers the exponent.
+
+\section{Numerical experiments}\label{sec:experiments}
+
+\subsection{Protocol}
+The benchmarks, their acceptance criteria and all parameters were written down and frozen before the final runs; the protocol, one dated amendment that corrected a fault of the solver, and the raw records are in the repository. \emph{Certified} means that a primal and a dual feasible point were enclosed in ball arithmetic \cite{Johansson}, with an exchange algorithm over the continuum $S$; the conic programs of \cref{sec:bench3} use the solver of \cite{Clarabel}. Four limitations hold throughout. The spectra are synthetic. The noise is bounded by $\eps$ in modulus, as in the theory, and drawn uniformly from the disc or chosen least favourably; statistical noise with an estimated covariance is not treated. The competing methods are our own minimal implementations, tuned by simple rules, not the production codes of the cited groups. And averages over random noise measure something else than the worst case that our theorems describe.
+
+\subsection{The lattice law}
+\Cref{fig:law} compares certified values of $\ND_\eps(\Lat;[-\resLatBand,\resLatBand])$ with \cref{thm:explicit} and with the limit in \cref{thm:sharp}(a). In all \resLatCount\ cases the values lie between the explicit bounds; the upper bound exceeds the value by a factor of at most \resLatUpMax\ and the lower one falls short by at most \resLatLowMax. Convergence to the limit is slow, as the error terms of order $\log L/L$ in the proof suggest: for $\beta=5$, $\eta=1$, $E_0=0$ and $\eps=10^{-14}$ the value is still \resLimitRatio\ times the limit law. In an exploratory run with $S=[-R,R]$ and $R=c_0L$, $c_0$ as small as \resBandC, the \resBandCount\ certified values approach the same law; at $\eps=10^{-12}$ they are between \resBandLo\ and \resBandHi\ times the law for $S=\R$. This agrees with \cref{thm:sharp}(c).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_lattice_law}
+\caption{Smeared density on the fermionic lattice: certified $\pi\eta\Delta_\eps$ (dots), the explicit bounds of \cref{thm:explicit} optimised over $N$ (band) and the law $C_*(\pi/2)^pL^{-p}$ of \cref{thm:sharp} (dashed).}\label{fig:law}
+\end{figure}
+
+\subsection{Benchmark 1: which frequencies?}
+Two spectra with two bands and the window $\Om=i\resWindow$ are used, with the optimal rule computed for each set of frequencies. The exponents are \resGammaHalf\ for $K=\resBandsHalf$ and \resGammaDoped\ for $K=\resBandsDoped$; the slopes of $\log\Delta_\eps(\Om;S)$ fitted over ten decades of noise are \resSlopeHalf\ and \resSlopeDoped, and $\log(\Delta_\eps/\eps^\gamma)$ varies by \resConstHalf\ and \resConstDoped. \Cref{tab:bench1} and \cref{fig:designs} compare four designs with the same number $n=\lceil L/2V\rceil+1$ of frequencies, one more than \cref{thm:window}(b) uses; here $\frac1{2V}$ is \resMHalf\ and \resMDoped, and $n$ runs from \resNodesLo\ to \resNodesHi.
+
+\begin{table}[t]
+\centering\small
+\caption{Benchmark 1. Certified ambiguity of the full window and, for each design, the ratio of its certified ambiguity to that value. ``200 geom.'' uses 200 geometrically spaced frequencies; ``explicit rule'' is the guaranteed error of the rational rule of \cref{lem:R}, without optimisation.}\label{tab:bench1}
+\input{generated/tab_bench1}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_designs}
+\caption{Benchmark 1: loss of a design relative to the full window, \resNodesLo\ to \resNodesHi\ frequencies.}\label{fig:designs}
+\end{figure}
+
+The equilibrium nodes lose at most a factor \resEqHalf\ and \resEqDoped, whereas equally spaced frequencies lose up to \resUniHalf\ and \resUniDoped. This is the expected failure of equispaced samples \cite{PlatteTrefethenKuijlaars}. Three facts limit the claim. First, a geometric grid with the same $n$ is \emph{better} than the equilibrium design down to $\eps=10^{-\resLogBetterHalf}$ and $10^{-\resLogBetterDoped}$; its loss then keeps growing, to \resLogLastHalf\ and \resLogLastDoped\ at $\eps=10^{-12}$. The advantage of the equilibrium design is asymptotic. Second, our protocol asked for a factor below $2$ in the stated range of noise, and that factor is not a general constant: an exploratory continuation of the first example gives \resMarginA, \resMarginB\ and \resMarginC\ at $\eps=10^{-13},10^{-14},10^{-15}$. With one frequency less the factor at $10^{-14}$ is \resMarginLess, with one more \resMarginMore. \Cref{thm:window} promises only that it stays bounded. Third, the criterion that the unoptimised rule lose less than a factor of six was not met: the worst cases are \resRuleHalf\ and \resRuleDoped. In \resBoneTrials\ simulated data sets the true value was always inside the guaranteed interval, as it must be.
+
+In a further set of examples with one, two and three bands, the guaranteed error of the explicit rule was between \resRuleLo\ and \resRuleHi\ times the certified ambiguity, and the latter between \resPairLo\ and \resPairHi\ times the value of the explicit dual pair. For the half-line spectrum of \cref{thm:gap}(b) with $\beta=1$, $\log\Delta_\eps+\sqrt{8a\beta L/\pi}$ stays between $-(\resRayHi)$ and $-(\resRayLo)$ for all $\eps\le10^{-4}$.
+
+\subsection{Benchmark 2: smeared densities against other methods}
+Three synthetic spectra: a Breit--Wigner pair (\resBwParam), two broad bands (\resHubParam) and a resonance above a threshold (\resQcdParam). The data are the first \resBtwoFreq\ fermionic frequencies, the target is $A_\eta(E_0)$ at \resBtwoEnergies\ energies. We compare the minimax rule with a Backus--Gilbert functional tuned on its own worst-case bound (BG, in the spirit of \cite{BackusGilbert,HansenLupoTantalo}) or on a balance of bias and noise (BG$'$); with Tikhonov regularisation tuned by the discrepancy principle \cite{Morozov}; with projection onto causal data followed by interpolation, in the spirit of \cite{HuangGullLin}; and with the centre of the Nevanlinna--Pick disc \cite{FeiYehGull} for the longest block of frequencies that the noisy data admit.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Benchmark 2, averages over \resBtwoEnergies\ energies. Left: guaranteed half width of the minimax rule and the best guarantee of Backus--Gilbert. Right: root mean square error for random noise; bold marks the best method.}\label{tab:bench2}
+\setlength{\tabcolsep}{4.5pt}
+\input{generated/tab_bench2}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_spectra}
+\caption{Benchmark 2 at $\eps=10^{-6}$. The guaranteed intervals (shaded) are valid for every spectrum in the class and every admissible noise.}\label{fig:spectra}
+\end{figure}
+
+\emph{What the minimax rule is good for.} Its guaranteed interval contained the truth in all \resBtwoTrials\ trials, and no method can guarantee less. The best guarantee of the Backus--Gilbert family is wider by a factor between \resBgBoundLo\ and \resBgBoundHi. The noiseless Nevanlinna--Pick disc, used as an error bar, missed the truth in \resPickMissLo\,\% to \resPickMissHi\,\% of the trials: it ignores the noise.
+
+\emph{What it is not good for.} It never has the smallest root mean square error under random noise. That error is \resRmsLo\ to \resRmsHi\ times the best one, which belongs to Backus--Gilbert in \resBgWins\ and to the Nevanlinna--Pick centre in \resPickWins\ of the nine cases. A user who wants a good average estimate should not choose the minimax rule. The guaranteed intervals are also wide, as \cref{thm:sharp} predicts: at $\eps=10^{-6}$ the mean half width is \resBwWidth, \resHubWidth\ and \resQcdWidth, for mean densities of \resBwMean, \resHubMean\ and \resQcdMean, and four decades of noise reduction shrink it only by factors from \resGainLo\ to \resGainHi.
+
+\subsection{Benchmark 3: matrix data}\label{sec:bench3}
+We test \cref{prop:angle} with $K_1=\resBandOne$, $K_2=\resBandTwo$ and $\Om=i\resBthreeWindow$. The exponents are \resGammaOne\ and \resGammaTwo\ for the single sets and \resGammaUnion\ for the union. ``Full'' uses the known projections; ``diagonals'' uses only the two diagonal entries of $G$ with the same knowledge; ``one channel at a time'' treats each diagonal entry as a scalar spectrum on $K_1\cup K_2$, as an analysis that ignores the matrix structure would.
+
+\begin{table}[t]
+\centering\small
+\caption{Benchmark 3: bounds for the total weight at $0$. The last column is the noise level from which on the matrix bound is the better one.}\label{tab:bench3}
+\input{generated/tab_bench3}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_matrix}
+\caption{Benchmark 3. The shaded range is the one proved in \cref{prop:angle}; crosses are values of a conic program for the full matrix problem.}\label{fig:matrix}
+\end{figure}
+
+The slopes separate as predicted (\cref{tab:bench3,fig:matrix}). The gain comes from knowing the projections, not from the off-diagonal entry as such: with the same knowledge, the two diagonals alone lose only a factor between \resDiagLo\ and \resDiagHi. For the smallest angle, $\vartheta=\resThetaSmall$, the matrix bound is worse than the scalar one at large noise. For \cref{prop:half}, dropping $G_{21}$ lowers the exponent from \resGammaUnion\ to \resGammaUpper; at $\eps=10^{-4}$ the ambiguity of $\Re\Sigma_{12}(\{0\})$ rises from \resOffFull\ to \resOffHalf.
+
+\subsection{Benchmark 4: independent recomputation}
+Exponents, moduli, constants, residues and duality gaps were computed twice, by independent routes, at high precision. All \resChecks\ comparisons agree to at least \resChecksDigits\ digits; \resChecksArb\ of them are certified primal--dual gaps. \Cref{tab:verification} shows a selection.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Benchmark 4: selected quantities, number of agreeing digits, and the two computations. ``arb'' are enclosures in ball arithmetic, ``num'' ordinary multiprecision values.}\label{tab:verification}
+\setlength{\tabcolsep}{4pt}
+\input{generated/tab_verification}
+\end{table}
+
+\section{Limitations and open problems}\label{sec:limits}
+
+\begin{enumerate}
+\item \emph{Class of spectra.} We assume only positivity, total mass one and the support. Smoothness, moments or parametric models would shrink the ambiguity, and our lower bounds say nothing about estimators that use such information correctly.
+\item \emph{Noise.} It is bounded and independent of the frequency up to polynomial weights. Correlated statistical errors, for which \cite{CausalBootstrap,Lehner} have practical procedures, are outside the theory.
+\item \emph{Constants.} In \cref{thm:window,thm:gap} they are not explicit, and they degenerate when a gap closes, $\om_1\to0$ or $r_0\to K$. We do not claim that $\eps^{-\gamma}\Delta_\eps$ converges; numerically it oscillates slightly. In \cref{thm:sharp}(c) we do not know whether the sharp constant survives.
+\item \emph{Geometry.} The window is a segment or half-line of the imaginary axis and $K$ a finite union of intervals. More general compact sets $E$ and $K$ should be accessible with the same potential theory, but we have not done it.
+\item \emph{\Cref{thm:gap}.} In (a) the error term $O(1)/\log L$ in the exponent is not resolved. Numerically it is governed by a logarithmic capacity of the image of $K$ under $z\mapsto1/z$; this is a conjecture. Unbounded spectra with several bands on one side are not covered. For low temperatures (large $a\beta$) the regime of (b) sets in only at very small noise.
+\item \emph{Matrices.} The angle problem is solved when the projections are known. Unknown eigenvectors give a nonlinear problem that we have not studied.
+\item \emph{Formalisation.} The lower bounds and the asymptotic theorems remain unformalised, see \cref{sec:lean}.
+\end{enumerate}
+
+\appendix
+\section{Deferred statements}\label{sec:deferred}
+
+\begin{lemma}[Exact law for small noise \lean]\label{lem:smallnoise}
+Suppose $\bigl|F-c-\Re\sum_i\frac{a_i}{z_i-\cdot}\bigr|\le E$ on $S$, and that at points $x_k\in S$ this residual equals $Es_k$ with $s_k=\pm1$. Suppose there are real weights $\sigma_k,d_k$ and complex numbers $u_i$, $\abs{u_i}\le1$, with $s_k\sigma_k>0$ and
+\[
+\sum_k\sigma_k=\sum_kd_k=0,\quad\sum_ks_k\sigma_k=2,\quad\sum_ks_kd_k=0,\quad\sum_k\frac{\sigma_k}{z_i-x_k}=0,\quad\sum_k\frac{d_k}{z_i-x_k}=2u_i,\quad a_iu_i=\abs{a_i}.
+\]
+Then $\Delta_\eps\le2E+2\eps\sum_i\abs{a_i}$ for all $\eps\ge0$, with equality for $0\le\eps\le\eps^*:=\min\{-\sigma_k/d_k:\sigma_kd_k<0\}$.
+\end{lemma}
+\begin{proof}
+The bound is \cref{lem:duality}(b). For equality let $w=\sigma+\eps d$. By the choice of $\eps^*$, $s_kw_k\ge0$ for all $k$; so $\sum\abs{w_k}=2$, $\sum w_k=0$ and $\bigl|\sum_k\frac{w_k}{z_i-x_k}\bigr|\le2\eps$. By \cref{lem:differences} $\sum w_k\delta_{x_k}$ is an admissible difference, and $\sum_kw_kF(x_k)=2E+\Re\sum_i2\eps a_iu_i=2E+2\eps\sum_i\abs{a_i}$.
+\end{proof}
+
+This adapts \cite[Theorem~4]{BOBig} to the Cauchy kernel. It explains why certified ambiguities are often exactly affine in $\eps$ near $0$ for finitely many frequencies.
+
+\begin{proposition}[Isotropic matrix problem]\label{prop:isotropic}
+Let $\Sigma$ range over positive $d\times d$ matrix measures on $S$ with $\Sigma(S)=I$, let $W\subset\Cp$ be finite, and let the data be matrices $Y_j$ with $\norm{Y_j-G_\Sigma(z_j)}_{\mathrm{op}}\le\eps$.
+\begin{enumerate}
+\item The minimax error, in operator norm, for the matrix $\int F\dd\Sigma$ over all estimators equals the scalar one, $\frac12\Delta_\eps(W;S)$, and is attained by the affine rule $cI+\sum_j\frac12(a_jY_j+\bar a_jY_j^*)$ with the optimal scalar $c,a_j$.
+\item For $d\ge2$ the minimax error for $\Re\bigl(\int F\dd\Sigma\bigr)_{12}$ is also $\frac12\Delta_\eps(W;S)$, and it does not change if only the entries $(1,2)$ are measured, on $W\cup\overline W$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Upper bounds.} Let $\varphi=c+\Re\sum_j\frac{a_j}{z_j-\cdot}-F$ and $N_j=Y_j-G_\Sigma(z_j)$. As $G_\Sigma(z)^*=G_\Sigma(\bar z)$ and $\Sigma(S)=I$, the error of the rule is $\int\varphi\dd\Sigma+\sum_j\frac12(a_jN_j+\bar a_jN_j^*)$. Since $\varphi$ is real, $-\sup\abs\varphi\,I\preceq\int\varphi\dd\Sigma\preceq\sup\abs\varphi\,I$, and the operator norm of the error is at most $\sup_S\abs\varphi+\eps\sum\abs{a_j}$. Taking the entry $(1,2)$ gives (b); if only entries $(1,2)$ on $W\cup\overline W$ are known, use $Y_{j,21}:=\overline{y^{12}(\bar z_j)}$.
+
+\emph{Lower bounds.} Let $(\mu_1,\mu_2)$ be admissible in the scalar problem. For (a) take a unit vector $v$, any $\nu\in\Pro(S)$, and $\Sigma_i=\mu_ivv^*+\nu(I-vv^*)$: the transforms differ by $(G_{\mu_1}-G_{\mu_2})vv^*$ and the targets by $\bigl(\int F\dd\mu_1-\int F\dd\mu_2\bigr)vv^*$. For (b) let $u,w=(e_1\pm e_2)/\sqrt2$, and $\Sigma_1=\mu_1uu^*+\mu_2ww^*$, $\Sigma_2=\mu_2uu^*+\mu_1ww^*$ (plus $\nu(I-uu^*-ww^*)$ if $d>2$). The transforms differ by $(G_{\mu_1}-G_{\mu_2})(uu^*-ww^*)$, of norm $\abs{G_{\mu_1}-G_{\mu_2}}$, and the entries $(1,2)$ of the targets by $\int F\dd\mu_1-\int F\dd\mu_2$. In both cases the midpoint argument of \cref{lem:duality}(a) applies.
+\end{proof}
+
+%LEAN%
+
+\section{Reproducibility}\label{sec:repro}
+The repository contains the solver, the frozen protocol with its hash, all raw records, the scripts that generate the figures, the tables and every number in \cref{sec:experiments}, and a checker that fails if a number in this text does not come from those records. The Lean library is built and audited by one script. The hardware, the software versions and the command for each table are listed in the documentation of the repository. The companion \cite{BOBig} is used only by reference, at a fixed commit.
+
+\section*{Statements for the editor}
+\humantodo{To be completed by the human authors: acknowledgements, funding, conflicts of interest, data and code availability with a permanent identifier, and the declaration on the use of AI tools required by the journal.}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

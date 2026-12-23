@@ -19,6 +19,11 @@
   "source": "phase1/1b_smeared/beta5_eta1_E0_W100_e014.json",
   "what": "certified value / sharp limit, beta=5, eta=1, W=100, eps=1e-14"
  },
+ "LatBand": {
+  "value": "100",
+  "source": "phase1/1b_smeared/beta5_eta1_E0_W100_e014.json",
+  "what": "half bandwidth R of the certified values"
+ },
  "BandLo": {
   "value": "1.16",
   "source": "phase5/finite_band_beta*.json",
