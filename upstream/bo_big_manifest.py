@@ -17,7 +17,8 @@ from pathlib import Path
 COMMIT = "89c74d7aec0e90a352f1a9ef3eb0f8ae6b04e30d"
 MANIFEST = Path(__file__).with_name("BO_BIG_MANIFEST.json")
 
-# Files actually opened during Phase 0 (read in full or searched for statements).
+# Files actually opened (read in full or searched for statements); Phase 0 unless noted.
+# In Phase 3 all lean/RheoOED/*.lean were also compared line by line, by a script, with lean/HerglotzOR.
 CONSULTED = {
     "README.md": "read in full",
     "paper/main.tex": "read in full (all sections, appendices, bibliography)",
@@ -27,7 +28,7 @@ CONSULTED = {
     "lean/lean-toolchain": "read in full",
     "lean/lake-manifest.json": "read in full",
     "lean/RheoOED.lean": "read in full (correspondence table)",
-    "lean/RheoOED/Duality.lean": "statements only (grep of theorem/def headers)",
+    "lean/RheoOED/Duality.lean": "Phase 0: statements only; Phase 3: read with its proofs before writing HerglotzOR/Duality.lean (different argument, no code copied)",
     "lean/RheoOED/SlitBlaschke.lean": "statements only",
     "lean/RheoOED/LimitLower.lean": "statements only",
     "lean/RheoOED/LimitUpper.lean": "statements only",
@@ -39,7 +40,8 @@ CONSULTED = {
     "lean/RheoOED/Count.lean": "definition of Delta",
     "lean/RheoOED/Geometry.lean": "definitions of limGamma, limM",
     "lean/RheoOED/Phase.lean": "definition of h",
-    "lean/RheoOED/SmallNoise.lean": "definitions of freqDesign, lawValue",
+    "lean/RheoOED/SmallNoise.lean": "Phase 0: definitions of freqDesign, lawValue; Phase 3: first part read",
+    "lean/RheoOED/PartialFractions.lean": "Phase 3: names and headers of its two theorems",
 }
 
 

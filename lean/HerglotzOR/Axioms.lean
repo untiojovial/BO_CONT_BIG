@@ -36,7 +36,7 @@ namespace HerglotzOR
 #print axioms matrixGaps_eq
 #print axioms scalar_collapse
 #print axioms rotatedAmbiguity_le
-#print axioms le_rotatedAmbiguity
+#print axioms max_le_rotatedAmbiguity
 #print axioms not_commute
 #print axioms witness_rotated
 #print axioms witness_aligned

@@ -13,7 +13,7 @@
  "license_file_present": false,
  "phase0_note": "No file, text, code or Lean proof of BO_Big has been copied into this repository. 'reused' must be set to true, with the destination path, the first time any content is reused.",
  "files_total": 123,
- "files_consulted": 21,
+ "files_consulted": 22,
  "files": [
   {
    "path": ".gitignore",
@@ -188,7 +188,7 @@
    "sha256": "a0da4d05bb7eb9ffefc8331f0ddee2aa841365bc24100126c3d6d9651c0ecfaf",
    "bytes": 12079,
    "consulted": true,
-   "how": "statements only (grep of theorem/def headers)",
+   "how": "Phase 0: statements only; Phase 3: read with its proofs before writing HerglotzOR/Duality.lean (different argument, no code copied)",
    "reused": false
   },
   {
@@ -451,7 +451,8 @@
    "path": "lean/RheoOED/PartialFractions.lean",
    "sha256": "bc8c494fb6863693fdda268e5ca6923ad7207d0cf1dfd6443c7f049f5c7ef762",
    "bytes": 5293,
-   "consulted": false,
+   "consulted": true,
+   "how": "Phase 3: names and headers of its two theorems",
    "reused": false
   },
   {
@@ -587,7 +588,7 @@
    "sha256": "3af234c080680201bbc763c46183d4a4aab36b2c73b4e9899f2870798c755d31",
    "bytes": 8191,
    "consulted": true,
-   "how": "definitions of freqDesign, lawValue",
+   "how": "Phase 0: definitions of freqDesign, lawValue; Phase 3: first part read",
    "reused": false
   },
   {

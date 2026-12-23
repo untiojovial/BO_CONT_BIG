@@ -8,7 +8,7 @@
 | Commit | `89c74d7aec0e90a352f1a9ef3eb0f8ae6b04e30d` (2026-12-22, árbol `9b03873493261bb13957d9e42d872bcc621563fd`) |
 | Herramientas | Lean `v4.20.0`, Mathlib `v4.20.0` (`c211948…`), paquete `RheoOED` |
 | Copia local | fuera de este repositorio (p. ej. `/tmp/bo_big_ref`), excluida de git |
-| Inventario | `upstream/BO_BIG_MANIFEST.json`: SHA-256 de los 123 archivos del árbol; 21 consultados; 0 reutilizados |
+| Inventario | `upstream/BO_BIG_MANIFEST.json`: SHA-256 de los 123 archivos del árbol; 22 consultados; 0 reutilizados |
 | Verificación | `python upstream/bo_big_manifest.py verify /tmp/bo_big_ref` |
 | Licencia | **`BO_Big` no tiene archivo LICENSE.** Ningún código, texto o prueba Lean puede copiarse sin decisión expresa del titular (anotado en `paper/SUBMISSION_CHECKLIST.md`). |
 
@@ -69,7 +69,7 @@ repeticiones; la interpretación reológica y los datos reales de `BO_Big`.
 |---|---|---|
 | Texto del manuscrito | nada reutilizado | prohibido copiar; se cita |
 | Código Python (`src/rheo_oed`) | nada reutilizado | sin licencia: solo con autorización del titular; si se reutiliza, `reused: true` y destino en el manifiesto |
-| Pruebas Lean (`lean/RheoOED`) | nada reutilizado | ídem. La **idea** de sustituir funciones de Jacobi por pasos de Landen puede adoptarse citando `BO_Big` |
+| Pruebas Lean (`lean/RheoOED`) | nada reutilizado | ídem. La **idea** de sustituir funciones de Jacobi por pasos de Landen puede adoptarse citando `BO_Big`. Fase 3: `HerglotzOR` está escrita de nuevo; una comparación automática no encuentra ninguna línea de más de 45 caracteres en común. `ambiguity_eq` (Lema 0.7) y la dualidad adaptan **enunciados** de `BO_Big` (Teoremas 4 y 1) y se atribuyen |
 | Datos experimentales | nada reutilizado | fuera del alcance |
 
 ## 6. Riesgos editoriales de solapamiento

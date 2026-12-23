@@ -3,7 +3,8 @@
 Este documento contiene las demostraciones completas de todo enunciado etiquetado `[DEM]` en el
 repositorio. Las etiquetas siguen la regla epistemológica 1 de la especificación:
 `[DEM]` demostrado aquí paso a paso; `[CONOCIDO]` resultado clásico o de `BO_Big` (no se reivindica);
-`[CONJ]` conjetura. La Fase 2 añadirá las secciones de los teoremas principales.
+`[CONJ]` conjetura; `[LEAN]` verificado además en `lean/` sin `sorry`. Cuando solo está verificada una parte se dice cuál; la
+correspondencia enunciado a enunciado está en `docs/LEAN_STATUS.md`.
 
 ---
 
@@ -39,7 +40,7 @@ Hechos usados repetidamente (todos inmediatos):
 * (H3) $G_\Sigma(z)^*=G_\Sigma(\bar z)$, porque $\Sigma(E)$ es hermítica y $r$ es real.
 * (H4) Para $A$ cualquiera y $v$ unitario, $|v^*Av|\le\|A\|_{\rm op}\le\|A\|_p$; y $\|c\,vv^*\|_p=|c|$ para todo $p$.
 
-### Lema 0.1 (dualidad escalar; las reglas afines son óptimas) `[DEM]`
+### Lema 0.1 (dualidad escalar; las reglas afines son óptimas) `[DEM]` `[LEAN]` ($\varepsilon>0$, sin compacidad)
 
 *Es la adaptación al núcleo de Cauchy y al ruido en módulo complejo del Teorema 1 de `BO_Big`
 (núcleo de relajación y ruido por componentes). El argumento (Sion) es el mismo; no se reivindica
@@ -120,7 +121,7 @@ rayo completo ($\omega_{\max}=\infty$) **solo se transfiere la cota inferior**: 
 por el Teorema 13 de `BO_Big`. La cota superior $C\varepsilon^\gamma$ en la normalización de Cauchy **no** se deduce de este lema
 (véase E-006 en `docs/ERRATA_AND_KILLS.md`).
 
-### Lema 0.4 (Colapso Escalar, paso C0) `[DEM]`
+### Lema 0.4 (Colapso Escalar, paso C0) `[DEM]` `[LEAN]` ($p=\infty$)
 
 Sea $v\in\mathbb C^d$ unitario y $L_v(\Sigma)=v^*Z(\Sigma)v$. Sea
 $\Delta^{\rm m}_\varepsilon(W)=\sup\{L_v(\Sigma_1)-L_v(\Sigma_2):\Sigma_i\in M^d_I(S),\ \max_j\|G_{\Sigma_1}(z_j)-G_{\Sigma_2}(z_j)\|_p\le2\varepsilon\}$.
@@ -180,6 +181,22 @@ $|e_1^*Ae_2|\le\|A\|_{\rm op}\le\|\varphi\|_{C(S)}$ (H2) y el término de ruido 
 positivas): falta $G_{21}=\overline{G_{12}(\bar z)}$ y la cota superior anterior no aplica. La cota inferior $\Delta^{\rm s}_\varepsilon/2$ sigue valiendo.
 Si existe ganancia estricta de la matriz completa, solo puede estar ahí.
 
+### Lema 0.7 (ley exacta de ruido pequeño) `[DEM]` `[LEAN]`
+
+*Es la adaptación al núcleo de Cauchy y al ruido en módulo del Teorema 4 de `BO_Big`. No se reivindica como nuevo.*
+
+Sean $(c,\gamma)$ una regla con $|F-c-\operatorname{Re}\sum_i\gamma_ik_{z_i}|\le E$ en $S$, y puntos $x_k\in S$ con signos $s_k=\pm1$ en los que ese residuo vale $Es_k$. Supóngase que hay pesos reales $\sigma_k$, $d_k$ y complejos $u_i$, $|u_i|\le1$, con
+$$s_k\sigma_k>0,\quad\sum_k\sigma_k=0,\quad\sum_ks_k\sigma_k=2,\quad\sum_k\sigma_kk_{z_i}(x_k)=0;\qquad\sum_kd_k=0,\quad\sum_ks_kd_k=0,\quad\sum_kd_kk_{z_i}(x_k)=2u_i,\quad\gamma_iu_i=|\gamma_i| .$$
+Entonces $\Delta_\varepsilon\le2E+2\varepsilon\sum_i|\gamma_i|$ para todo $\varepsilon\ge0$, con igualdad para
+$$0\le\varepsilon\le\varepsilon^*:=\min\{-\sigma_k/d_k:\ \sigma_kd_k<0\} .$$
+
+*Demostración.* La cota es el Lema 1.1(ii). Para la igualdad sea $w=\sigma+\varepsilon d$. Si $s_kd_k\ge0$, $s_kw_k\ge0$; si $s_kd_k<0$, $s_kw_k=s_k\sigma_k-\varepsilon|d_k|\ge0$ porque $\varepsilon\le-\sigma_k/d_k=|\sigma_k|/|d_k|$. Luego $\sum|w_k|=\sum s_kw_k=2$, $\sum w_k=0$ y
+$|\sum_kw_kk_{z_i}(x_k)|=2\varepsilon|u_i|\le2\varepsilon$: $w$ es diferencia de dos espectros admisibles (Lema 0.1, paso 1). Además
+$$\sum_kw_kF(x_k)=\sum_kw_k\Bigl(Es_k+c+\operatorname{Re}\sum_i\gamma_ik_{z_i}(x_k)\Bigr)=2E+\operatorname{Re}\sum_i2\varepsilon\gamma_iu_i=2E+2\varepsilon\sum_i|\gamma_i| .\qquad\square$$
+
+*Ejemplo* (`example_ambiguity` en Lean). $S=\{-2,-1,0,1,2\}$, $F=\mathbf 1_{\{0\}}$, un nodo $z=i$. Con $c=-\frac7{16}$, $\gamma=\frac54i$, $E=\frac3{16}$, $s=(1,-1,1,-1,1)$, $\sigma=(\frac5{16},-\frac12,\frac38,-\frac12,\frac5{16})$, $d=(-\frac54,0,\frac52,0,-\frac54)$ y $u=-i$ se cumplen
+las condiciones, y $\varepsilon^*=\frac14$. Por tanto $\Delta_\varepsilon=\frac38+\frac52\varepsilon$ en $[0,\frac14]$; en $\varepsilon^*$ alcanza el máximo trivial $1$ y ahí se queda. La hipótesis no es vacía.
+
 ---
 
 ## §1. Teorema 1: densidad suavizada sin brecha (régimen B3)
@@ -196,13 +213,13 @@ Si existe ganancia estricta de la matriz completa, solo puede estar ahí.
   $b(z)=\frac{z-z_*}{z-\bar z_*}$.
 * $x=\frac{\beta}{2\pi}(\eta-iE_0)$ y $p=2\operatorname{Re}x=\frac{\beta\eta}\pi$.
 
-### Lema 1.1 (las dos mitades de la dualidad que no usan compacidad) `[DEM]`
+### Lema 1.1 (las dos mitades de la dualidad que no usan compacidad) `[DEM]` `[LEAN]`
 
 (i) $E_\varepsilon(W;S)\ge\frac12\Delta_\varepsilon(W;S)$. (ii) Si $T(y)=c+\operatorname{Re}\sum_j\gamma_jy_j$ usa un número finito de nodos $z_j\in W$, entonces
 $$\tfrac12\Delta_\varepsilon(W;S)\le E_\varepsilon(W;S)\le\sup_{r\in S}\Bigl|F(r)-c-\operatorname{Re}\sum_j\frac{\gamma_j}{z_j-r}\Bigr|+\varepsilon\sum_j|\gamma_j|.$$
 *Demostración.* Los pasos 7 y 6 de la prueba del Lema 0.1 solo usan que $F$ y $k_{z_j}$ son acotadas y continuas y que $\mu(S)=1$. $\square$
 
-### Lema 1.2 (regla explícita) `[DEM]`
+### Lema 1.2 (regla explícita) `[DEM]` `[LEAN]`
 
 Sea $W=\{z_1,\dots,z_N\}\subset\mathbb C_+$ de puntos distintos, $z_*\in\mathbb C_+\setminus W$, $q=q_W>0$. Existen $c\in\mathbb R$ y $\gamma\in\mathbb C^N$ con
 $$\sup_{r\in\mathbb R}\Bigl|F(r)-c-\operatorname{Re}\sum_j\frac{\gamma_j}{z_j-r}\Bigr|\le\frac{q}{2\pi\eta},\qquad |\gamma_j|=\frac q{2\pi\eta}\,\frac{|z_j-\bar z_*|}{|z_j-z_*|\,|B_W'(z_j)|}.$$
@@ -249,7 +266,7 @@ $G_{\rho_+}=G_{\rho_-}$ en $W$, así que $\Delta_0\ge\frac{q_We^{-\tau\eta}}{\pi
 *Alcance y prioridad.* Es la versión «peor caso» del radio del disco de Weyl en la interpolación de Nevanlinna–Pick, y es posible que sea folclore: `pendiente de cotejo en original`. No se reivindica como
 novedad principal.
 
-### Teorema 1B (cotas explícitas con ruido) `[DEM]`
+### Teorema 1B (cotas explícitas con ruido) `[DEM]` `[LEAN]` (parte (a))
 
 Sea $\varepsilon>0$.
 (a) Para todo $S\subset\mathbb R$ cerrado y todo $N\ge0$,
@@ -264,7 +281,7 @@ como $s\mapsto\frac s{1-s^2}$ crece en $(0,1)$,
 $$|G_{\rho_+}-G_{\rho_-}|(i\omega_k)\le\frac{4\eta}{E_0^2+(\omega_k+\eta)^2}\,\frac{e^{-\tau\omega_k}}{1-e^{-2\tau\omega_k}}=\frac{2\eta}{\sinh(\tau\omega_k)\,(E_0^2+(\omega_k+\eta)^2)}.$$
 Decrece en $\omega_k$, y en $\omega_N$ vale $2\varepsilon$ por definición de $\tau_N$. El par es admisible y $|B(z_*)|=q_Ne^{-\tau\eta}$. $\square$
 
-### Lema 1.4 (asintótica de $q_N$ y crecimiento de $R_N$) `[DEM]`
+### Lema 1.4 (asintótica de $q_N$ y crecimiento de $R_N$) `[DEM]` `[LEAN]`
 
 (a) $q_N=\left|\frac{\Gamma(\kappa+x)}{\Gamma(\kappa-x)}\cdot\frac{\Gamma(N+\kappa-x)}{\Gamma(N+\kappa+x)}\right|$, luego $N^pq_N\to C_*:=\left|\frac{\Gamma(\kappa+x)}{\Gamma(\kappa-x)}\right|\in(0,\infty)$.
 (b) $R_N\le K\,\frac{2\pi}\beta\,N^2(N+1)\,(1+\sqrt2)^{2N-1}$ con $K=\sup_k\frac{|i\omega_k-\bar z_*|}{|i\omega_k-z_*|}<\infty$.
@@ -276,7 +293,7 @@ $$P_k\le\frac{(N+k+1)!}{(k+1)!\,(2k+2)\,k!\,(N-1-k)!}=\frac{N+k+1}{2k+2}\binom{N
 Con $a=\sqrt2-1$ se tiene $a+a+a^2=1$, y el teorema multinomial da $\binom{N+k}{k+1,k,N-1-k}a^{k+1}a^{k}a^{2(N-1-k)}\le1$, esto es, el coeficiente es $\le a^{-(2N-1)}=(1+\sqrt2)^{2N-1}$ para todo $k$.
 Además $\frac{N+k+1}{2k+2}\le\frac{N+1}2$ y $\omega_k\le\frac{2\pi}\beta N$. Se suman $N$ términos. $K<\infty$ porque el cociente tiende a $1$ y ningún denominador se anula. $\square$
 
-### Teorema 1C (ley de estabilidad logarítmica) `[DEM]`
+### Teorema 1C (ley de estabilidad logarítmica) `[DEM]` `[LEAN]` (mitad superior)
 
 Sean $\beta,\eta,E_0$ fijos con $z_*\notin\Omega_\beta$, $L=\log(1/\varepsilon)$, $p=\beta\eta/\pi$. Entonces
 $$C_*\Bigl(\frac2e\Bigr)^{p}\ \le\ \liminf_{\varepsilon\to0}L^{p}D_\varepsilon(\Omega_\beta;\mathbb R)\ \le\ \limsup_{\varepsilon\to0}L^{p}D_\varepsilon(\Omega_\beta;\mathbb R)\ \le\ C_*\bigl(\log(3+2\sqrt2)\bigr)^{p}.$$
@@ -576,6 +593,19 @@ Sea $E_\beta=\{i\omega:|\omega|\ge\omega_0\}\cup\{\infty\}$, compacto en $D$. En
 * La ley completa $U(L)$ de la Fase 1, que incluye el cruce en $L_c=\pi a\beta/2$, sigue siendo `[CONJ]` como descripción uniforme en $\beta$. (B) solo prueba su comportamiento cuando $L\to\infty$ con $a\beta$ fijo: en $\beta=20$ y $50$ los datos de la Fase 1 ($\varepsilon\ge10^{-10}$) aún no están en ese régimen.
 * Semirrecta con varias bandas, $K=[a,b]\cup[c,\infty)$, u otras masas aisladas: no se demuestra.
 
+### Proposición 3.7 (cota explícita para cualquier número de bandas fuera de una brecha) `[DEM]` `[LEAN]`
+
+Sean $a>0$, $K\subset\{r\in\mathbb R:|r-r_0|\ge a\}$ **cualquiera**, $S=\{r_0\}\cup K$, $F=\mathbf 1_{\{r_0\}}$, y nodos $r_0+i\omega_j$, $j\in J$ finito, con $\omega_j>0$ distintos. Sean $\sigma_j=\sqrt{a^2+\omega_j^2}$ y $q=\prod_{j\in J}\frac{\sigma_j-a}{\sigma_j+a}$. Para todo $\varepsilon\ge0$,
+$$\Delta_\varepsilon\le\frac2{q+q^{-1}}\Bigl(2+\varepsilon\sum_{j\in J}\frac{4\sigma_j^2}{\omega_j}\prod_{i\ne j}\Bigl|\frac{\sigma_j+\sigma_i}{\sigma_j-\sigma_i}\Bigr|\Bigr)\le2q\,(2+\varepsilon\,\cdots),$$
+y lo mismo si se dispone de más nodos.
+
+*Demostración.* Sea $B(s)=\prod_j\frac{s-i\sigma_j}{s+i\sigma_j}$. Fracciones simples para $1/B(s)$ y $B(s)=1/B(-s)$, sumadas, dan
+$$B(s)+\frac1{B(s)}=2-\sum_j\frac{4\sigma_j^2\,\pi_j}{s^2+\sigma_j^2},\qquad\pi_j=\prod_{i\ne j}\frac{\sigma_j+\sigma_i}{\sigma_j-\sigma_i}.$$
+Con $s^2=(r-r_0)^2-a^2$ el denominador es $(r-r_0)^2+\omega_j^2$, y $\frac{-4\sigma_j^2\pi_j}{(r-r_0)^2+\omega_j^2}=\operatorname{Re}\frac{\rho_j}{z_j-r}$ con $\rho_j=-\frac{4i\sigma_j^2\pi_j}{\omega_j}$: el miembro derecho $R(r)$ es una regla afín en los datos. Si $r\in K$, $s$ es real, $|B(s)|=1$ y
+$|R(r)|\le2$. Si $r=r_0$, $s=ia$ y $|R(r_0)|=q+q^{-1}$. La regla $R/R(r_0)$ y el Lema 1.1(ii) dan la cota. $\square$
+
+*Observaciones.* Para $K=\{|r|\ge a\}$, $q=h_I(0)$ y es (3.1) con los residuos escritos: la usa la mitad superior de 3(C). No interviene ninguna función elíptica. Para $K$ con bandas asimétricas es válida pero no óptima: el exponente correcto es el del Teorema 2 o el de 3(A).
+
 ---
 
 ## §4. Dos proposiciones para datos matriciales
@@ -583,7 +613,7 @@ Sea $E_\beta=\{i\omega:|\omega|\ge\omega_0\}\cup\{\infty\}$, compacto en $D$. En
 Quedan del Pilar C tras el recorte acordado al cerrar la Fase 1. Son consecuencias breves del Teorema 2 y no se presentan como teoremas principales. $\Omega=\{i\omega:\omega_1\le\omega\le\omega_2\}$, $0<\omega_1<\omega_2<\infty$. Para $K$ unión finita de intervalos compactos con
 $0\notin K$, $\Delta^K_\varepsilon=\Delta_\varepsilon(\Omega;\{0\}\cup K)$ con objetivo $\mathbf 1_{\{0\}}$, y $\gamma(K)$ es su exponente (Teorema 2).
 
-### Proposición 4.1 (el exponente salta con el ángulo entre proyecciones) `[DEM]`
+### Proposición 4.1 (el exponente salta con el ángulo entre proyecciones) `[DEM]` `[LEAN]` (las dos cotas para $\vartheta>0$)
 
 Sean $K_1,K_2$ uniones finitas disjuntas de intervalos compactos, $0\notin K_1\cup K_2$, y $P_i=v_iv_i^*$ proyecciones de rango uno en $\mathbb C^2$ con ángulo $\vartheta\in[0,\frac\pi2]$, $|v_1^*v_2|=\cos\vartheta$. Modelo: $\Sigma=\mu_1P_1+\mu_2P_2$, $\mu_i\in\mathcal P(\{0\}\cup K_i)$, con $P_i$ conocidas; datos
 $G_\Sigma$ en $\Omega$ con ruido $\varepsilon$ en norma de operador; objetivo $\operatorname{tr}\Sigma(\{0\})=\mu_1(\{0\})+\mu_2(\{0\})$. Sea $\Delta_\vartheta(\varepsilon)$ la ambigüedad. Entonces, si $\vartheta>0$,
@@ -595,6 +625,11 @@ $|G_{\tau_i}|\le2\varepsilon/\sin\vartheta$, y sale la cota superior. La inferio
 Recíprocamente, dada $\sigma$ admisible para $K_1\cup K_2$, sean $\tau_i=\frac12(\sigma|_{K_i}-\sigma(K_i)\delta_0)$: masa nula, $\|\tau_i\|\le\|\sigma\|\le2$, $\tau_1+\tau_2=\frac12\sigma$. Los órdenes salen del Teorema 2; la desigualdad estricta, del principio del máximo: al añadir $K_2$ baja la medida armónica de $\Omega\cup\bar\Omega$ en $0$. $\square$
 
 *Alcance.* El salto es en $\varepsilon\to0$ con $\vartheta$ fijo. Para $\varepsilon$ dado, la cota superior degenera cuando $\sin\vartheta\sim\varepsilon$. Los datos de la Fase 1 cumplen las cotas, pero **no resuelven** el salto ($0{,}738$ frente a $0{,}713$).
+
+*Testigo exacto $2\times2$* `[DEM]` `[LEAN]`. Sean $K_1=\{1\}$, $K_2=\{2,3\}$, un solo nodo $z=i$ y $\varepsilon=0$. Con $v_1=(1,0)$, $v_2=(\frac35,\frac45)$ es $[P_1,P_2]\ne0$, $\sin\vartheta=\frac45$ y la ambigüedad es $0$. Con $P_1=P_2$ es exactamente $\frac1{15}$.
+*Demostración.* $k_i(r)=-\frac{r+i}{r^2+1}$. Si $\vartheta>0$, $G_{\tau_1}(i)=G_{\tau_2}(i)=0$; en $\{0,1\}$, $\operatorname{Re}G_{\tau_1}(i)=-\frac12\tau_1(1)=0$, y en $\{0,2,3\}$ las tres ecuaciones reales (masa, $\operatorname{Re}$, $\operatorname{Im}$) tienen determinante no nulo: $\tau_1=\tau_2=0$. Si $P_1=P_2$ solo se sabe
+$G_{\tau_1+\tau_2}(i)=0$: el núcleo en $\{0,1,2,3\}$ es $t\,(1,-6,15,-10)$, con $t$ el valor del objetivo, y $\tau_2(\{2\})=15t\le1$. Lo alcanzan $\mu_1=\delta_0$, $\mu_1'=\frac35\delta_0+\frac25\delta_1$, $\mu_2=\delta_2$, $\mu_2'=\frac13\delta_0+\frac23\delta_3$. $\square$
+Lo decisivo es que las proyecciones sean distintas; dos proyecciones ortogonales, que conmutan, también dan $0$. La no conmutatividad añade que ninguna base diagonaliza las dos a la vez, no un valor distinto.
 
 ### Proposición 4.2 (coste de medir solo $G_{12}$ en $\mathbb C_+$) `[DEM]`
 

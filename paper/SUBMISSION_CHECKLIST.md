@@ -12,6 +12,7 @@ corresponde a la Fase 5.
 ## B. Licencias y relación con `BO_Big`
 - [ ] Elegir la licencia de este repositorio (`LICENSE` no se ha creado a propósito).
 - [ ] `BO_Big` no tiene licencia: decidir si se autoriza reutilizar código o pruebas Lean de `RheoOED` (hasta ahora no se ha reutilizado nada).
+- [ ] Leer las definiciones de `docs/LEAN_STATUS.md` §3 y confirmar que los enunciados Lean dicen lo que el manuscrito afirma. El manuscrito debe precisar que las cotas inferiores no están formalizadas.
 - [ ] Hacer público `BO_Big` (arXiv o depósito con DOI) antes de enviar este manuscrito, y declarar al editor el manuscrito relacionado.
 
 ## C. Lectura directa de originales marcados en la Fase 0 (`docs/PRIORITY_AUDIT.md`)

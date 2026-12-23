@@ -196,3 +196,15 @@ Trabajos no mencionados en la especificación que tocan la frontera y deben disc
 ### Estado de las leyes `[CONJ]` de la Fase 1
 * **B3** (sin brecha): `[DEM]` cuando $L\to\infty$ (1F). **B2** (semirrecta): `[DEM]` salvo constantes cuando $L\to\infty$ (3B). **B1** (acotado): `[DEM]` en término principal, con el segundo acotado (3A); la constante con $\operatorname{cap}$ sigue `[CONJ]`. La uniformidad en $\beta$ sigue `[CONJ]` en los tres casos.
 
+---
+
+## Fase 3
+
+### E-015 — Alcance de «testigo de separación no conmutativa» · Fase 3 · precisado
+* La especificación pide un testigo $2\times2$ de separación **no conmutativa**. El testigo existe y está en Lean ($0$ frente a $\frac1{15}$), pero lo que separa es que las proyecciones sean **distintas**. Dos proyecciones ortogonales conmutan y también dan $0$. El texto no debe atribuir la ganancia a la no conmutatividad.
+
+### E-016 — Ley de ruido pequeño: faltaba en `docs/THEORY.md` · Fase 3 · añadida
+* La Fase 3 la pide en Lean y `docs/THEORY.md` no la enunciaba. Añadida como Lema 0.7, con atribución al Teorema 4 de `BO_Big`. La existencia del certificado es una **hipótesis**; el ejemplo de cinco puntos ($\varepsilon^*=\frac14$) demuestra que no es vacía.
+
+### D-002 — Qué no se ha formalizado · Fase 3 · delimitación
+* Las cotas inferiores de los Teoremas 1–3, la constante exacta de 1F y todo el Teorema 2 siguen solo en papel. Mathlib v4.20.0 no trae la representación de Herglotz ni la medida armónica. Inventario en `docs/LEAN_STATUS.md` §4.

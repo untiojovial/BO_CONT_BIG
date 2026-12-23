@@ -17,7 +17,7 @@ La especificación que gobierna el proyecto es [`HERGLOTZ_OR_PROMPT.pdf`](HERGLO
 | 0 | Auditoría de `BO_Big` y prioridad científica | **Cerrada** (2026-12-23) |
 | 1 | Laboratorio de alta precisión y falsación | **Cerrada** (2026-12-23), GO para los Pilares A, B y D |
 | 2 | Teoría rigurosa y auditoría adversarial | **cerrada**, pendiente de lectura humana: Teoremas 1–3 y dos proposiciones matriciales (`docs/THEORY.md`) |
-| 3 | Lean 4.20 + Mathlib v4.20.0 | pendiente |
+| 3 | Lean 4.20 + Mathlib v4.20.0 | **cerrada**: dualidad, reglas explícitas, cotas superiores y testigo $2\times2$, sin `sorry`; las cotas inferiores siguen en papel (`docs/LEAN_STATUS.md`) |
 | 4 | Validación computacional congelada | pendiente |
 | 5 | Manuscrito y revisión adversarial #2 | pendiente |
 
@@ -46,6 +46,7 @@ La especificación que gobierna el proyecto es [`HERGLOTZ_OR_PROMPT.pdf`](HERGLO
 | `docs/THEORY.md` | Demostraciones completas de todo lo etiquetado `[DEM]` |
 | `docs/ERRATA_AND_KILLS.md` | Erratas, conjeturas refutadas y delimitaciones |
 | `docs/ADVERSARIAL_MATH_AUDIT.md` | Auditoría hostil de cada demostración |
+| `docs/LEAN_STATUS.md` | Salida de `#print axioms` e inventario: qué está en Lean y qué en papel |
 | `docs/PHASE1_DISCOVERY.md` | Experimentos 1A–1D, evidencia, reservas y decisión Go/No-Go |
 | `paper/SUBMISSION_CHECKLIST.md` | Tareas reservadas al autor humano |
 | `upstream/BO_BIG_MANIFEST.json` | Commit fijado y SHA-256 de todos los archivos de `BO_Big` |
@@ -68,6 +69,13 @@ export OPENBLAS_NUM_THREADS=1
 .venv/bin/python -m pytest -q                              # unos segundos
 .venv/bin/python experiments/phase1/exp1b_matsubara.py 5 5 2,4,6   # un caso; el uso está en la cabecera de cada script
 .venv/bin/python experiments/phase1/summarise.py           # rehace las tablas
+```
+
+## Reproducir la Fase 3
+Hace falta [elan](https://github.com/leanprover/elan). La caché de Mathlib ocupa unos 6 GB.
+```bash
+cd lean && lake exe cache get
+CLEAN=1 ./verify.sh          # menos de dos minutos con 4 núcleos
 ```
 
 ## Estructura prevista

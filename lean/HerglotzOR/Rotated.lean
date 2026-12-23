@@ -111,7 +111,7 @@ theorem rotatedAmbiguity_le {v₁ v₂ : EuclideanSpace ℂ (Fin 2)} (h1 : ‖v�
     rw [add_comm, ← e]; exact h i
   linarith
 
-/-- **The angle bound, lower half**: the matrix problem is at least as hard as its first scalar part. -/
+/-- The matrix problem is at least as hard as its first scalar part. -/
 theorem le_rotatedAmbiguity {v₁ v₂ : EuclideanSpace ℂ (Fin 2)} (h1 : ‖v₁‖ = 1) {K₁ K₂ : Set ℝ} {z : ι → ℂ} {ε : ℝ} (hε : 0 ≤ ε) :
     ambiguity ({0} ∪ K₁) (atom 0) z ε ≤ rotatedAmbiguity (proj v₁) (proj v₂) K₁ K₂ z ε := by
   have mass : ∀ (S : Set ℝ) (μ : Measure ℝ), IsSpectrum S μ → 0 ≤ μ.real {0} ∧ μ.real {0} ≤ 1 := fun S μ h => by
@@ -140,6 +140,19 @@ theorem le_rotatedAmbiguity {v₁ v₂ : EuclideanSpace ℂ (Fin 2)} (h1 : ‖v�
   rw [add_sub_add_right_eq_sub, ← sub_smul, norm_smul]
   calc _ ≤ ‖cauchy μ (z i) - cauchy μ' (z i)‖ * 1 := by gcongr
     _ ≤ 2 * ε := by rw [mul_one]; exact h i
+
+theorem rotatedAmbiguity_swap (P₁ P₂ : Matrix d d ℂ) (K₁ K₂ : Set ℝ) (z : ι → ℂ) (ε : ℝ) :
+    rotatedAmbiguity P₁ P₂ K₁ K₂ z ε = rotatedAmbiguity P₂ P₁ K₂ K₁ z ε := by
+  have sub : ∀ (P₁ P₂ : Matrix d d ℂ) (K₁ K₂ : Set ℝ), rotatedGaps P₁ P₂ K₁ K₂ z ε ⊆ rotatedGaps P₂ P₁ K₂ K₁ z ε := by
+    rintro P₁ P₂ K₁ K₂ _ ⟨μ₁, μ₁', μ₂, μ₂', m1, m1', m2, m2', h, rfl⟩
+    refine ⟨μ₂, μ₂', μ₁, μ₁', m2, m2', m1, m1', fun i => ?_, by ring⟩
+    rw [add_comm (cauchy μ₂ (z i) • P₂), add_comm (cauchy μ₂' (z i) • P₂)]; exact h i
+  exact congrArg sSup ((sub P₁ P₂ K₁ K₂).antisymm (sub P₂ P₁ K₂ K₁))
+
+/-- **The angle bound** (Proposition 4.1, lower half): the matrix problem is at least as hard as each scalar part. -/
+theorem max_le_rotatedAmbiguity {v₁ v₂ : EuclideanSpace ℂ (Fin 2)} (h1 : ‖v₁‖ = 1) (h2 : ‖v₂‖ = 1) {K₁ K₂ : Set ℝ} {z : ι → ℂ} {ε : ℝ}
+    (hε : 0 ≤ ε) : max (ambiguity ({0} ∪ K₁) (atom 0) z ε) (ambiguity ({0} ∪ K₂) (atom 0) z ε) ≤ rotatedAmbiguity (proj v₁) (proj v₂) K₁ K₂ z ε :=
+  max_le (le_rotatedAmbiguity h1 hε) (by rw [rotatedAmbiguity_swap]; exact le_rotatedAmbiguity h2 hε)
 
 /-! ### The witness -/
 
