@@ -600,7 +600,7 @@ def _solve(P, eps, tol, keys, n0, max_rounds, verbose, geom, iptol):
         pts = keep + [q for q in newp if str(q[1]) not in seen]
         if om.kind == "ray":
             act = [k for k, g in zip(keys, gam) if float(abs(g) * eps / E) > 1e-8]
-            keys = sorted(act + [k for k in newk], key=float)
+            keys = sorted(act + [k for k in newk], key=float) or keys       # no active node: the data are useless, Delta = 1
             ks = [keys[0]]
             for k in keys[1:]:
                 if float((k - ks[-1]) / k) > min(1e-13, tol):

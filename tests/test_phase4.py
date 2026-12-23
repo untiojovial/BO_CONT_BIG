@@ -36,6 +36,16 @@ def test_list_of_nodes_uses_every_node():
     assert abs(float(a.value / b.value) - 1) < 1e-7
 
 
+@pytest.mark.parametrize("eps, value", [("0.36", 1), ("2", 1), ("0.2", None)])
+def test_noise_so_large_that_the_data_are_useless(eps, value):
+    """Phase 4, amendment 1: with no active node the solver crashed.  Delta = 1 once 2 eps >= |G(delta_0 - delta_1)(i)| = 1/sqrt 2."""
+    P = Problem([arb(0)], [(arb(1), arb(2))], Omega("ray", w1=arb(1), w2=arb(4)), ("atom", 0))
+    r = solve_ambiguity(P, eps, tol=1e-13)
+    up, lo = enclosure(P, eps, r, "1e-8")
+    assert up is not None and lo is not None
+    assert abs(float(r.value) - 1) < 1e-8 if value else float(r.value) < 0.7
+
+
 def test_certificate_beyond_double_precision():
     P = Problem([arb(0)], [(arb(1), arb(3))], Omega("matsubara", beta=arb(4)), ("atom", 0))
     r = solve_ambiguity(P, "1e-3", tol=1e-50)

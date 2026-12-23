@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-23T17:13:20+00:00",
+ "utc": "2026-12-23T17:29:38+00:00",
  "sha256": {
   "docs/PROTOCOL_EXPERIMENTS.md": "9fd330ce57f0ecf1e49d914263b8dfc29e7df94220886c0aacfd05efffe2b0e0",
   "experiments/phase4/bench1_multiband.py": "da240ce379a987fb30e74d6a9135391c8de47f7eae0500d93b859444c1b9241b",
@@ -17,7 +17,7 @@
   "src/herglotzor/gapped.py": "922ad9a72e44639cdee9330d82a049abcbfede3a64c3c955f2376f973c86c998",
   "src/herglotzor/multiband.py": "d3192c11928865c5ba1158b6708fbe1506fd47beda5ca8c65ac4345f4250d382",
   "src/herglotzor/potential.py": "eaa4a7aac9ac52da1b9e5f4d4931437d3beca5337850f71ccd8c748ba7bc6127",
-  "src/herglotzor/recovery.py": "920b236cf33d1c354222ab461d4734dc51e128492a5a3412e8f7290856409f6f",
+  "src/herglotzor/recovery.py": "9d51311047cdb9bac33c49689547af6b44f2df69fd99a3b7e7b88f7f452b2a3d",
   "src/herglotzor/socp.py": "4149f6441e647a2c39ed11b7eed5cfe93e60860498cefda4a15b2dd1a133d457"
  }
 }

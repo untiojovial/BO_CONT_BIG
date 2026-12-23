@@ -1,0 +1,23 @@
+{
+ "utc": "2026-12-23T17:13:20+00:00",
+ "sha256": {
+  "docs/PROTOCOL_EXPERIMENTS.md": "9fd330ce57f0ecf1e49d914263b8dfc29e7df94220886c0aacfd05efffe2b0e0",
+  "experiments/phase4/bench1_multiband.py": "da240ce379a987fb30e74d6a9135391c8de47f7eae0500d93b859444c1b9241b",
+  "experiments/phase4/bench2_matsubara.py": "fcb844861bca2a982bc3910e72e2f9c3c604ae7508b695116d712b9c9da74a76",
+  "experiments/phase4/bench3_matrix.py": "05b1fbf2af17ee7da59fdaa1c6e5cbabd564c9d88bd428585fb4997414a8c93c",
+  "experiments/phase4/bench4_table.py": "82db46de7bed419a01431e2e8b8d77050f050f5907b4d97ce54796014e7e5393",
+  "experiments/phase4/common.py": "7e857c6c8fcc81fb3e2d4d09619f392e115548acb91e7735ec0d2ac18b770dea",
+  "experiments/phase4/summarise.py": "283787d9c3da9b37cd03f0416a858eadaa24c73318ad90a38b584336e05bb4a4",
+  "src/herglotzor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/herglotzor/certify.py": "2e3a816e17f75f39993dcf48396f36a617471ed0b034d1c793f412bd79171fae",
+  "src/herglotzor/constrained.py": "422e087b67b053918d0ec12fe31a5e7f180842b864f64bcc971c7fe40d499352",
+  "src/herglotzor/continuum.py": "2eb0cf25585888e2b964fca87b3b8fb3c0a356b53c2f48699ecc4534bb5ff5ee",
+  "src/herglotzor/estimators.py": "3bfd788fc981c76feaa0e234177978f54328918ea4fa3d78b021f35f8b13b08d",
+  "src/herglotzor/gapless.py": "3b08e0f3b723b6faa8cdf84876fd344471f330df179bfec5fa0d441d18d1f31c",
+  "src/herglotzor/gapped.py": "922ad9a72e44639cdee9330d82a049abcbfede3a64c3c955f2376f973c86c998",
+  "src/herglotzor/multiband.py": "d3192c11928865c5ba1158b6708fbe1506fd47beda5ca8c65ac4345f4250d382",
+  "src/herglotzor/potential.py": "eaa4a7aac9ac52da1b9e5f4d4931437d3beca5337850f71ccd8c748ba7bc6127",
+  "src/herglotzor/recovery.py": "920b236cf33d1c354222ab461d4734dc51e128492a5a3412e8f7290856409f6f",
+  "src/herglotzor/socp.py": "4149f6441e647a2c39ed11b7eed5cfe93e60860498cefda4a15b2dd1a133d457"
+ }
+}
