@@ -443,7 +443,7 @@ def solve_ambiguity(P: Problem, eps, tol=1e-15, keys=None, n0=None, max_rounds=2
     old = ctx.dps
     ctx.dps = max(old, working_dps(eps, tol))
     try:
-        return _solve(P, arb(eps), tol, keys, n0, max_rounds, verbose, geom, iptol)
+        return _solve(P, arb(eps).mid() if arb(eps).rad() == 0 or not isinstance(eps, str) else arb(eps), tol, keys, n0, max_rounds, verbose, geom, iptol)
     finally:
         ctx.dps = old
 
@@ -525,7 +525,7 @@ def _solve(P, eps, tol, keys, n0, max_rounds, verbose, geom, iptol):
         newp, newk, viol = evaluate(st, sol.E, tol / 100 if tol > 1e-13 else 1e-13)
         g1 = float((bup[0] - blo[0]) / bup[0])
         done = g1 < tol
-        if not done and rnd >= 2 and (g1 < 0.2):
+        if rnd >= 2 and g1 < 0.2:          # always try to polish: certificates need the exact structure
             for wt in (1e-7, 1e-9, 1e-5):
                 pol = _polish(st, sol.E, wthr=wt)
                 if pol is not None:

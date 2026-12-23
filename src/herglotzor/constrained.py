@@ -133,9 +133,11 @@ def predict(bands, beta, L, tol=1e-4):
     """(U, w*) for bounded bands or a single half line [(a, None)]."""
     if bands[0][1] is None:
         a = bands[0][0]
-        return _bracketed(lambda w: U_halfline(a, beta, L, w), a + 4 * L / (math.pi * beta), 1e-7)
+        U, ws = _bracketed(lambda w: U_halfline(a, beta, L, w), a + 4 * L / (math.pi * beta), 1e-7)
+        return min(U, L), ws        # w* -> 0 gives U = L exactly
     guess = max(0.5 * min(min(abs(a), abs(b)) for a, b in bands), 2 * L / beta / max(1.0, math.log(2 + 2 * L / beta)))
-    return _bracketed(lambda w: U_bounded(bands, beta, L, w), guess, tol)
+    U, ws = _bracketed(lambda w: U_bounded(bands, beta, L, w), guess, tol)
+    return min(U, L), ws
 
 
 # ------------------------------------------------------------------ closed forms
@@ -176,3 +178,43 @@ def U_gapless_closed(eta, beta, L):
     """E0 = 0: U = (2/pi)[L arcsin(Lc/L) + Lc arccosh(L/Lc)], Lc = beta eta/2 (U = L below Lc)."""
     Lc = beta * eta / 2
     return L if L <= Lc else 2 / math.pi * (L * math.asin(Lc / L) + Lc * math.acosh(L / Lc))
+
+
+def U_even(band_t, t0, beta, L, ws, n=None):
+    """Even spectra via t = z^2: S_bg = {z : z^2 in [t1,t2]} (t1 >= 0), target z0 with t0 = z0^2 <= 0
+    (z0 = 0 for the residue, z0 = i eta for A_eta(0)).  Lattice pairs +-i w map to t = -w^2, so
+    U = L H_t + (beta/2pi) int_0^{w*} g_t(t0; -w^2) dw  in the chart x = 1/(t - t0)."""
+    t1, t2 = band_t
+    if ws * ws <= -t0:
+        return float(L)
+    segs = [(complex(1 / (t2 - t0)), complex(1 / (t1 - t0))), (complex(-1 / (ws * ws + t0)), 0j)]
+    if n is None:
+        d = 1 / (t2 - t0)
+        n = [int(min(400, 30 + 7 * math.sqrt(abs(q - p) / d) * 2)) for p, q in segs]
+    T, W, A = _arcs(segs, n)
+    N = len(T)
+    M = np.zeros((N + 1, N + 1))
+    M[:N, :N], M[:N, N], M[N, :N] = A, 1, W
+    rhs = np.zeros((N + 1, 2))
+    rhs[n[0]:N, 0] = 1
+    rhs[N, 1] = 1
+    s = np.linalg.solve(M, rhs)
+    gam, V, f = s[N, 0], s[N, 1], s[:N, 1]
+    g = lambda w: V + np.log(np.abs((1 / (-w * w - t0))[:, None] - T[None, :])) @ (W * f)
+    x = (_GX + 1) / 2
+    y = x * x * (3 - 2 * x)
+    y2 = y * y * (3 - 2 * y)
+    jac = 6 * x * (1 - x) * 6 * y * (1 - y)
+    I, eta = 0.0, math.sqrt(-t0)
+    for lo, hi in ([(0.0, eta), (eta, ws)] if eta > 0 else [(0.0, ws)]):
+        I += np.sum(_GW / 2 * jac * g(lo + (hi - lo) * y2)) * (hi - lo)
+    return L * gam + beta / (2 * math.pi) * I
+
+
+def predict_even(band_t, t0, beta, L, tol=1e-5):
+    eta = math.sqrt(-t0)
+    s = math.sqrt(band_t[1])
+    f = lambda w: U_even(band_t, t0, beta, L, w)
+    guess = max(1.5 * eta, 0.1 * s, 2 * L / beta / max(1.0, math.log(2 + 2 * L / beta / s)))
+    U, ws = _bracketed(f, guess, tol)
+    return min(U, L), ws

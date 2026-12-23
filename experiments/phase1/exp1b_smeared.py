@@ -12,7 +12,7 @@ import time
 
 from flint import arb, ctx
 
-from herglotzor.constrained import U_gapless
+from herglotzor.constrained import U_gapless, predict_even
 from herglotzor.recovery import Omega, Problem, certify_lower, certify_upper, solve_ambiguity, working_dps
 
 OUT = pathlib.Path(__file__).resolve().parents[2] / "results" / "phase1" / "1b_smeared"
@@ -24,18 +24,19 @@ if __name__ == "__main__":
         t0 = time.time()
         L = e * math.log(10)
         ws = 2 * L / beta
-        U = L if (E0 == 0 and ws <= eta) else float(U_gapless(eta, beta, L, E0))
+        UR = L if (E0 == 0 and ws <= eta) else float(U_gapless(eta, beta, L, E0))
+        U = float(predict_even((0.0, W * W), -eta * eta, beta, L)[0]) if E0 == 0 else UR
         P = Problem([], [(arb(-W), arb(W))], Omega("matsubara", beta=arb(beta)), ("lorentz", arb(E0), arb(eta)))
         eps = f"1e-{e}"
         m = max(6, int(1.3 * L / math.pi) + 3)
         keys, x = list(range(m)), float(m)
-        while x * 2 * math.pi / beta < 6 * W and len(keys) < m + 24:
+        while x * 2 * math.pi / beta < 2 * W and len(keys) < m + 16:
             x = max(x * 1.45, x + 1)
             keys.append(int(x))
         r = solve_ambiguity(P, eps, keys=keys, max_rounds=12)
         rec = dict(beta=beta, eta=eta, E0=E0, W=W, eps_exponent=e, delta=r.value.str(25, radius=False),
                    delta_normalised=float(r.value * arb.pi() * arb(eta)), rel_gap_num=r.relgap, polished=r.polished,
-                   rounds=r.rounds, nodes_in_rule=len(r.keys), U_R=U, N_sat_R=L / math.pi)
+                   rounds=r.rounds, nodes_in_rule=len(r.keys), U=U, U_R=UR, N_sat_R=L / math.pi)
         rec["minus_log"] = -math.log(rec["delta_normalised"])
         rec["diff"] = rec["minus_log"] - U
         if r.relgap < 1e-9:
