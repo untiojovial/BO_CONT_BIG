@@ -28,9 +28,9 @@ rows = sorted(load("1b/*.json"), key=key)
 table("1B: full Matsubara lattice, S = {0} u [1,b]; diff = -log Delta - U (U has no fitted parameter)",
       ["b", "beta", "-log10 eps", "Delta", "gap", "cert", "U", "diff"],
       [[r["b"], f"{r['beta']:g}", r["eps_exponent"], f"{float(r['delta']):.6e}", f"{abs(r['rel_gap_num']):.0e}", cert(r), f"{r['U']:.4f}", f"{r['diff']:+.4f}"] for r in rows])
-rows = sorted(load("1b_twosided/*.json"), key=lambda r: r["eps_exponent"])
-table("1B: two symmetric bands", ["beta", "-log10 eps", "Delta", "cert", "U", "diff"],
-      [[r.get("beta"), r["eps_exponent"], f"{float(r['delta']):.6e}", cert(r), f"{r['U']:.4f}", f"{r['diff']:+.4f}"] for r in rows])
+rows = sorted(load("1b_twosided/*.json"), key=lambda r: (r["W"], r["beta"], r["eps_exponent"]))
+table("1B: two symmetric bands +-[1,W] (W = 1000 was added in Phase 2)", ["W", "beta", "-log10 eps", "Delta", "cert", "U", "diff"],
+      [[f"{r['W']:g}", r.get("beta"), r["eps_exponent"], f"{float(r['delta']):.6e}", cert(r), f"{r['U']:.4f}", f"{r['diff']:+.4f}"] for r in rows])
 rows = sorted(load("1b_smeared/*.json"), key=lambda r: (r["W"], r["beta"], r["eta"], r["E0"], r["eps_exponent"]))
 table("1B: smeared density, D = pi eta Delta", ["W", "beta", "eta", "E0", "-log10 eps", "D", "cert", "U", "diff"],
       [[f"{r['W']:g}", f"{r['beta']:g}", f"{r['eta']:g}", f"{r['E0']:g}", r["eps_exponent"], f"{r['delta_normalised']:.5e}", cert(r), f"{r['U']:.4f}", f"{r['diff']:+.4f}"] for r in rows])

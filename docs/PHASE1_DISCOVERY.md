@@ -144,7 +144,7 @@ Alcance: tres casos con $n=2$, sin garantía de óptimo global. No se enunciará
 
 ## 6. Fiabilidad del software
 
-* Primal y dual independientes; el valor se acepta con brecha relativa pequeña y después se certifica en aritmética de bolas por una vía separada del solver. De 163 valores, 146 están certificados y 144 de ellos con anchura relativa $<10^{-10}$; los demás son `[NUM]`.
+* Primal y dual independientes; el valor se acepta con brecha relativa pequeña y después se certifica en aritmética de bolas por una vía separada del solver. De 163 valores, 147 están certificados y 145 de ellos con anchura relativa $<10^{-10}$; los demás son `[NUM]`.
 * Contraste externo: Clarabel (doble precisión) y la fórmula cerrada de `BO_Big` con $n=1,2,3$ nodos (diferencia relativa $<10^{-13}$).
 * **Error encontrado y corregido (E-010):** el barrido de $\Omega$ continuo no miraba más allá de los nodos activos y podía dar una cota inferior falsa. Lo delató la falta de certificado. Hay test de regresión.
 * `tests/`: 29 pasan, ninguno omitido ni fallido.

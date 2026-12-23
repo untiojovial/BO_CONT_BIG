@@ -95,7 +95,11 @@ def _band_grid(band, n, wmax, scale=None):
             m = n + int(6 * (hi - lo))
             g = [(arb(scale) * arb(lo + (hi - lo) * i / (m - 1)).sinh()).mid() for i in range(m)]
             g[0], g[-1] = arb(a).mid(), arb(b).mid()
-            return g
+            out = []                                             # plus Chebyshev points: contacts cluster at the band edges
+            for r in sorted(g + _cheb(arb(a), arb(b), n), key=float):
+                if not out or float(r - out[-1]) > 1e-9 * float(arb(b) - arb(a)):
+                    out.append(r)
+            return out[:-1] + [arb(b).mid()]
         return _cheb(arb(a), arb(b), n)
     lo, hi = math.log(1e-3), math.log(max(10.0, 30 * wmax / float(arb(a))))
     out = [arb(a).mid()]
@@ -103,23 +107,66 @@ def _band_grid(band, n, wmax, scale=None):
     return out + [None]
 
 
-def _refine_max(f, x0, xl, xr, steps=8):
+def _top(*v):
+    """Exact maximum of mid points (comparing in double precision loses everything below 1e-16)."""
+    best = v[0]
+    for x in v[1:]:
+        if x > best:
+            best = x
+    return best
+
+
+def _newton_max(f, x0, xl, xr, steps):
+    """(best x, f, converged) for a maximum in (xl, xr)."""
     h = ((xr - xl) * arb(10) ** (-(ctx.dps // 4))).mid()
     best, fb, x = x0, f(x0), x0
     for _ in range(steps):
         fp, fm, f0 = f(x + h), f(x - h), f(x)
         d1, d2 = (fp - fm) / (2 * h), (fp - 2 * f0 + fm) / (h * h)
         if not (d2 < 0):
-            break
+            return best, fb, False
         dx = (-d1 / d2).mid()
         x = (x + dx).mid()
         if not (x > xl and x < xr):
-            break
+            return best, fb, False
         fx = f(x)
         if fx > fb:
             best, fb = x, fx.mid()
         if abs(dx) < (xr - xl) * arb(10) ** (-(ctx.dps // 5)):
-            break
+            return best, fb, True
+    return best, fb, False
+
+
+def _refine_max(f, x0, xl, xr, steps=8):
+    """Local maximum in [xl, xr].  x0 may be an end point: then the function may still rise inwards (E-017)."""
+    if x0 == xl or x0 == xr:
+        other = xr if x0 == xl else xl
+        d, f0 = other - x0, f(x0)
+        if not (f((x0 + d * arb(10) ** (-(ctx.dps // 4))).mid()) > f0):
+            return x0, f0
+        best, fb, ok = x0, f0, False
+    else:
+        best, fb, ok = _newton_max(f, x0, xl, xr, steps)
+    if not ok:                                               # golden section, then Newton again
+        q = (arb(5).sqrt().mid() - 1) / 2
+        lo, hi = xl, xr
+        u, v = (hi - q * (hi - lo)).mid(), (lo + q * (hi - lo)).mid()
+        fu, fv = f(u), f(v)
+        for _ in range(24):
+            if fu > fv:
+                hi, v, fv = v, u, fu
+                u = (hi - q * (hi - lo)).mid()
+                fu = f(u)
+            else:
+                lo, u, fu = u, v, fv
+                v = (lo + q * (hi - lo)).mid()
+                fv = f(v)
+        x, fx = (u, fu) if fu > fv else (v, fv)
+        if fx > fb:
+            best, fb = x, fx
+        y, fy, _ = _newton_max(f, x, xl, xr, 2 * steps)
+        if fy > fb:
+            best, fb = y, fy
     return best, fb
 
 
@@ -152,13 +199,13 @@ def _scan_residual(st: _State, E, tol, base):
     sup = arb(0)
     new = []
     for i, r in enumerate(P.atoms):
-        sup = max(sup, abs(st.psi(r, i)).mid(), key=float)
+        sup = _top(sup, abs(st.psi(r, i)).mid())
     coef = [x for g in st.gam for x in (g.real, -g.imag)]
     for bi, band in enumerate(P.bands):
         grid = [r for r in base[bi] if r is not None]
         grid = sorted(set(grid), key=float)
         if band[1] is None:
-            sup = max(sup, abs(st.c).mid(), key=float)
+            sup = _top(sup, abs(st.c).mid())
             if abs(st.c) > E * (1 + tol):
                 new.append((None, None))
             top = grid[-1]
@@ -174,10 +221,8 @@ def _scan_residual(st: _State, E, tol, base):
             sg = 1 if ph[i] > 0 else -1
             if (i > 0 and sg * ph[i - 1] > a) or (i < n - 1 and sg * ph[i + 1] > a):
                 continue
-            x, fx = grid[i], a
-            if 0 < i < n - 1:
-                x, fx = _refine_max(lambda r: sg * st.psi(r), grid[i], grid[i - 1], grid[i + 1])
-            sup = max(sup, fx.mid(), key=float)
+            x, fx = _refine_max(lambda r: sg * st.psi(r), grid[i], grid[max(i - 1, 0)], grid[min(i + 1, n - 1)])
+            sup = _top(sup, fx.mid())
             if fx > E * (1 + tol):
                 new.append((None, x))
     return sup, new
@@ -190,7 +235,9 @@ def _scan_nodes(st: _State, tol, geom):
     viol, new = arb(0), []
     f = lambda k: (st.G(om.z(k)) / (2 * eps)).mid()
     if om.kind == "list":
-        return max((f(k) for k in keys), key=float), []
+        vals = [f(k) for k in range(len(om.nodes))]              # every node, also those left out of the starting set
+        new = [k for k, v in enumerate(vals) if v > 1 + tol and k not in keys]
+        return _top(*vals), sorted(new, key=lambda k: -float(vals[k]))[:12]
     if om.kind == "matsubara":
         if om.N is not None:
             cand = list(range(om.N))
@@ -217,7 +264,7 @@ def _scan_nodes(st: _State, tol, geom):
                     hi = m
             kb = max(range(lo, hi + 1), key=lambda q: float(f(q)))
             v = f(kb)
-            viol = max(viol, v, key=float)
+            viol = _top(viol, v)
             if v > 1 + tol and kb not in keys:
                 new.append(kb)
         return viol, new
@@ -236,10 +283,8 @@ def _scan_nodes(st: _State, tol, geom):
     for i in range(len(grid)):
         if (i > 0 and vals[i - 1] > vals[i]) or (i + 1 < len(grid) and vals[i + 1] > vals[i]):
             continue
-        x, fx = grid[i], vals[i]
-        if 0 < i < len(grid) - 1:
-            x, fx = _refine_max(f, grid[i], grid[i - 1], grid[i + 1])
-        viol = max(viol, fx, key=float)
+        x, fx = _refine_max(f, grid[i], grid[max(i - 1, 0)], grid[min(i + 1, len(grid) - 1)])
+        viol = _top(viol, fx)
         if fx > 1 + tol:
             new.append(x)
     return viol, new
@@ -520,14 +565,14 @@ def _solve(P, eps, tol, keys, n0, max_rounds, verbose, geom, iptol):
             up = (2 * (sup + eps * l1)).mid()
             Lv = 2 * sum((P.F(r, ai) * x for (ai, r), x in zip(st.pts, st.w)), arb(0))
             tv = sum((abs(x) for x in st.w), arb(0)).mid()
-            lo = (Lv / max([arb(1), viol, tv], key=float)).mid()
+            lo = (Lv / _top(arb(1), viol, tv)).mid()
             if bup is None or up < bup[0]:
                 bup = (up, st)
             if blo is None or lo > blo[0]:
                 blo = (lo, st)
             return newp, newk, viol
 
-        newp, newk, viol = evaluate(st, sol.E, tol / 100 if tol > 1e-13 else 1e-13)
+        newp, newk, viol = evaluate(st, sol.E, tol / 100 if tol > 1e-13 else min(1e-13, iptol))
         g1 = float((bup[0] - blo[0]) / bup[0])
         done = g1 < tol
         if rnd >= 2 and g1 < 0.2:          # always try to polish: certificates need the exact structure
@@ -558,7 +603,7 @@ def _solve(P, eps, tol, keys, n0, max_rounds, verbose, geom, iptol):
             keys = sorted(act + [k for k in newk], key=float)
             ks = [keys[0]]
             for k in keys[1:]:
-                if float((k - ks[-1]) / k) > 1e-13:
+                if float((k - ks[-1]) / k) > min(1e-13, tol):
                     ks.append(k)
             keys = ks
         else:
@@ -629,7 +674,7 @@ def certify_upper(P: Problem, eps, res: Result, slack="1e-14"):
 def certify_lower(P: Problem, eps, res: Result, slack="1e-14", kcont=10 ** 6):
     """Rigorous lower bound on Delta: the measure, corrected to zero mass and rescaled."""
     eps, om = arb(eps), P.omega
-    big = (arb(10) ** 20 / eps).mid()
+    big = (arb(10) ** max(20, ctx.dps // 3) / eps).mid()      # stands for r = infinity
     # any measure is admissible here, so points at |r| < 1e-40 may be snapped to 0 (1/r^2 appears below)
     pts = [[ai, (big if r is None else arb(0) if float(abs(arb(r))) < 1e-40 else arb(r).mid()), arb(x).mid()]
            for ai, r, x in res.measure]
@@ -653,7 +698,7 @@ def certify_lower(P: Problem, eps, res: Result, slack="1e-14", kcont=10 ** 6):
         ok = all(abs(sum((p[2] / (acb(z) - p[1]) for p in pts), acb(0))) <= T for z in om.nodes)
     if not ok:
         return None
-    return L / max([arb(1), (tv / 2).abs_upper(), (T / (2 * eps)).abs_upper()], key=float)
+    return L / arb(1).max((tv / 2).abs_upper()).max((T / (2 * eps)).abs_upper())
 
 
 def _tail_leq(pts, xK, T):

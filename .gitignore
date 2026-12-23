@@ -28,3 +28,6 @@ lean/.lake/
 # OS / editors
 .DS_Store
 *.swp
+
+# pilot runs of Phase 4 are not evidence
+results/phase4_pilot/

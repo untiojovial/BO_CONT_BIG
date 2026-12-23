@@ -208,3 +208,15 @@ Trabajos no mencionados en la especificación que tocan la frontera y deben disc
 
 ### D-002 — Qué no se ha formalizado · Fase 3 · delimitación
 * Las cotas inferiores de los Teoremas 1–3, la constante exacta de 1F y todo el Teorema 2 siguen solo en papel. Mathlib v4.20.0 no trae la representación de Herglotz ni la medida armónica. Inventario en `docs/LEAN_STATUS.md` §4.
+
+---
+
+## Fase 4
+
+### E-017 — El solver podía dar cotas superiores falsas cuando no había certificado · Fase 4 · corregido antes de congelar el protocolo
+* **Qué se vio.** En un piloto, con la rejilla truncada a 32 frecuencias la ambigüedad salía *menor* ($0{,}0408212$) que con la rejilla completa ($0{,}0408254$), y el resultado dependía de los nodos iniciales en la quinta cifra, con brecha aparente $10^{-14}$. El valor correcto es $0{,}0408268518$.
+* **Causas.** (1) El barrido del residuo aceptaba el extremo de una banda como máximo local sin mirar si la función subía hacia dentro, y en bandas anchas la malla no acumulaba puntos en los extremos. (2) Con $\Omega$ dado como lista finita y un
+  subconjunto inicial de nodos, los demás no se miraban nunca. (3) Varias comparaciones se hacían en doble precisión, también el denominador de `certify_lower`, que por eso no era riguroso por debajo de $10^{-16}$ relativo.
+* **Alcance.** Los certificados `[ARB]` son independientes del barrido y **rechazaban** los valores malos. El punto (3) no afecta a ninguno publicado: todos usaban holgura $\ge10^{-14}$. El punto (2) no se daba en ningún cálculo anterior.
+* **Revisión.** Repetidos todos los cálculos de la Fase 1 que no llevaban certificado o se derivan de valores sin certificar; el más caro, `binf_beta1_e012`, sigue repitiéndose al escribir esto. Cambia uno: `1a/symmetric_e12`, de $1{,}472688\cdot10^{-6}$ a $1{,}472660\cdot10^{-6}$ ($2\cdot10^{-5}$ relativo). Ya estaba marcado como no certificado; ahora lo está. Ninguna conclusión depende de él.
+* **Regresión.** `tests/test_phase4.py`. **Regla desde ahora:** todo valor de la Fase 4 que se cite va certificado.

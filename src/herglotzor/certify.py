@@ -44,12 +44,13 @@ def _polyval(c, x):
     return s
 
 
-def sup_leq(f: PoleSum, p, q, target, mode="re", lattice=None, max_depth=70) -> bool:
+def sup_leq(f: PoleSum, p, q, target, mode="re", lattice=None, max_depth=None) -> bool:
     """Prove  size(f(y)) <= target for all y in [p,q] (or for lattice points y=o+k*s, k1<=k<=k2).
 
     mode: 're' bounds |Re f|, 'abs' bounds |f|.  lattice = (o, s, k1, k2) replaces [p,q].
-    Returns False if the bound could not be proved.
+    Returns False if the bound could not be proved.  At a contact point a slack of 10^-s needs about 1.7 s bisections.
     """
+    max_depth = max_depth or max(70, ctx.prec // 4)
     target = arb(target)
     if lattice is not None:
         o, s, k1, k2 = lattice
