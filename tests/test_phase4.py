@@ -91,3 +91,19 @@ def test_regularised_competitors_on_nearly_exact_data(setting):
     for _ in range(20):                                            # Morozov with a safety factor never fits the noise
         u = np.sqrt(rng.random(12)) * np.exp(2j * np.pi * rng.random(12))
         assert abs(S.tikhonov(y + S.eps * u, [0.75])[0] - F) < 0.1
+
+
+def test_final_results_belong_to_the_frozen_protocol():
+    """Every final record carries the SHA-256 of the protocol, and the frozen files have not changed since."""
+    import hashlib
+    import json
+    import pathlib
+    root = pathlib.Path(__file__).resolve().parents[1]
+    frozen = json.loads((root / "experiments/phase4/FREEZE.json").read_text())["sha256"]
+    for name, sha in frozen.items():
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == sha, name
+    records = sorted((root / "results/phase4").glob("bench*/*.json"))
+    assert len(records) >= 45
+    for f in records:
+        r = json.loads(f.read_text())
+        assert r["mode"] == "final" and r["protocol_sha256"] == frozen["docs/PROTOCOL_EXPERIMENTS.md"], f.name
