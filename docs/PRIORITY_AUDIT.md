@@ -217,3 +217,21 @@ No se han hecho búsquedas nuevas en la Fase 2. Lo que sigue es lo que habría q
 | 2(c) (recuento $\frac L{2V}+O(1)$, necesario para todo diseño) | `BO_Big` 13(iii) da una cota inferior menor | pendiente de búsqueda específica |
 | Lema 2.4 (regla racional sin ceros parásitos) | Widom 1969; Gonchar–Rakhmanov–Stahl; Bogatyrev | pendiente de búsqueda específica |
 
+## 9. Actualización de la Fase 5 (2026-12-23)
+
+**Alcance.** Búsquedas en arXiv y OpenAlex, y resúmenes o búsqueda de palabras en el texto cuando estaba disponible. MathSciNet y zbMATH siguen sin consultar. Cada entrada de `paper/references.bib` lleva `x-status`: `metadata` (existencia y datos comprobados), `abstract` (resumen leído) o `text` (texto consultado, no
+necesariamente entero). Son 57 entradas y 52 no pasan de metadatos o resumen: **hay que leerlas antes de enviar.**
+
+| Trabajo | Clave en la bibliografía | Relación con este trabajo |
+|---|---|---|
+| R. Abbott, S. Fields, W. I. Jay, P. R. Oare, M. Saccardi, *Causal bootstrap* | `CausalBootstrap` | **La más próxima.** Intervalos óptimos para densidades suavizadas por optimización convexa y dualidad de Lagrange, con ruido correlacionado y núcleos generales. En la búsqueda de texto no aparece cómo dependen del ruido, de $\beta,\eta$ ni del número de frecuencias |
+| C. Lehner, arXiv:2611.24374 | `Lehner` | Convierte esos intervalos en errores con significado estadístico. Misma delimitación |
+| B. Beckermann, A. Gryson | `BeckermannGryson` | Funciones racionales extremales en conjuntos discretos simétricos: antecedente directo del equilibrio con restricción |
+| Rakhmanov; P. Dragnev, E. Saff; B. Beckermann, A. Kuijlaars | `Rakhmanov`, `DragnevSaff`, `BeckermannKuijlaars` | Datos bibliográficos verificados (V0 → V1). Origen del mecanismo; no se usa ningún teorema general suyo |
+| K. Miller (1970) | `MillerPoles` | Continuación estabilizada con cota previa: antecedente clásico |
+| M. Bertero, P. Boccacci, E. R. Pike (1982) | `BerteroBoccacciPike` | Resolución de la transformada de Laplace con ruido, por valores singulares: antecedente de la ley de resolución |
+| J. Fan (1991); C. Butucea, A. Tsybakov (2008); L. Cavalier et al. (2004) | `Fan`, `ButuceaTsybakov`, `CavalierGolubevLepskiTsybakov` | Tasas logarítmicas y constantes exactas en problemas muy mal puestos. **Obligan a no presentar la tasa logarítmica como novedad en sí** |
+| D. Donoho (1994) | `Donoho` | Reglas afines casi minimax con ruido gaussiano. Resumen comprobado |
+
+**Dictamen de prioridad.** Lo que el manuscrito reclama: el límite exacto y sus extensiones (Teorema 1.1), el orden exacto y el recuento necesario con varias bandas (Teorema 1.2) y las tres leyes de la rejilla (Teorema 1.3). No reclama el exponente $\gamma$, la dualidad, la ley de ruido pequeño, el valor sin ruido
+ni el mecanismo del equilibrio con restricción. «Nuevo» significa «no encontrado en arXiv ni OpenAlex hasta diciembre de 2026».

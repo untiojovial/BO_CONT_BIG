@@ -17,7 +17,7 @@ Veredictos: **resiste** · **resiste con precisión** (había que acotar el enun
 | A7 | 1D intercambia $\varepsilon\to0$ y $\eta\to0$. | Las estimaciones de $q_N$, $R_N$ y $\tau_N\eta$ son uniformes en $0<\eta\le\omega_0/2$; el error en el exponente es $O(p)$ y $p\to0$. | resiste |
 | A8 | 1D supone que $D_\varepsilon$ es monótona en $\eta$. | No: la cota inferior se prueba para todo $\eta\le\eta_c$, y la superior solo en $\eta_c$. | resiste |
 | A9 | En 1E, un diseño $W$ podría elegir frecuencias altas o repetir. | $W$ es un conjunto; el producto de $n$ factores se minimiza (salvo un número finito) con los menores, porque $t_k$ crece para $k\ge k_0$. | resiste |
-| A10 | $S=\mathbb R$ no es físico: todo modelo de retículo tiene banda finita. | Cierto y declarado en §1.5. La cota superior vale para todo $S$. La inferior con $W$ finito y grande **no está demostrada**; la evidencia con $W=100$ es `[NUM]`. | **abierto** |
+| A10 | $S=\mathbb R$ no es físico: todo modelo de retículo tiene banda finita. | Cierto. En la Fase 5 se demuestra la cota inferior para $S=[-R,R]$ con $R\ge c_0\log\frac1\varepsilon$ (`docs/THEORY.md` 1.8.3), con constante no óptima. Con $R$ fijo la ley deja de valer, y se dice. | **cerrado en la Fase 5** |
 | A11 | 1A es conocido (Schwarz–Pick, disco de Weyl). | Probable. Se declara así y no se reivindica como novedad. La novedad que se propone es 1B–1E. | resiste con precisión |
 | A12 | $\varepsilon$ tiene dimensiones de $G$; ¿qué significa $\log(1/\varepsilon)$? | Con $\beta,\eta,E_0$ fijos, cambiar de unidades suma una constante a $L$ y no altera los límites. En 1B todo es adimensional ($\varepsilon\eta$, $\varepsilon R_N$). | resiste |
 
@@ -75,5 +75,6 @@ diseño de la prueba, y su cociente llega a $88$: **no** ilustra la constante $c
 
 1. Lectura humana independiente de §1–§4 (la auditoría es del mismo agente que escribió las pruebas).
 2. Cotejo bibliográfico: Weyl/Nevanlinna–Pick (1A), equilibrio con restricción (Rakhmanov; Dragnev–Saff; Beckermann–Kuijlaars), leyes $\varepsilon^\gamma$ (Demanet–Townsend; Trefethen), sección de ruido de Cuniberti–De Micheli–Viano 2001.
-3. A10 y B10: banda finita y grande en T1; $\Omega$ general en T2.
+3. B10: $\Omega$ general en T2. (A10 quedó cerrado en la Fase 5.)
+4. La segunda ronda, sobre el manuscrito, está en `paper/REVIEWER_2_AUDIT.md`.
 

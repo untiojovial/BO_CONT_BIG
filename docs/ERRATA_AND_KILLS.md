@@ -232,3 +232,22 @@ Trabajos no mencionados en la especificación que tocan la frontera y deben disc
 
 ### D-003 — De dónde sale la ganancia matricial · Fase 4 · delimitación
 * El exponente mejora por **conocer** las proyecciones. Las dos diagonales bastan para el mismo exponente salvo en la rotación simétrica $\sin(2\varphi+\vartheta)=0$; los elementos no diagonales mejoran la constante.
+
+---
+
+## Fase 5
+
+### E-020 — «No depende de si el error es absoluto o relativo» · Fase 5 · corregido
+* La introducción lo decía sin condiciones. Solo vale para pesos entre dos potencias de $1+\omega_k$, que es lo que demuestra 1.8.2.
+
+### E-021 — «Las $n$ primeras frecuencias son las mejores», sin condición · Fase 5 · corregido
+* En el espectro acotado la cota superior de las $n$ primeras exige que el ruido sea despreciable ($2n\log n+C''n\le L$). Faltaba decirlo.
+
+### E-022 — «Clase invariante por conjugación unitaria» · Fase 5 · corregido
+* La Proposición 0.6 se demuestra para la clase de todas las medidas matriciales positivas de masa total $I$, no para cualquier clase invariante.
+
+### E-023 — Un intervalo impreso con doble signo negativo · Fase 5 · corregido
+* Las macros `RayLo`, `RayHi` guardaban valores ya negativos y el texto anteponía otro signo. La diferencia $\log\Delta+\sqrt{8a\beta L/\pi}$ está entre $2{,}93$ y $3{,}14$. El comprobador de números no podía verlo: el número venía de los datos, y lo que fallaba era la frase.
+
+### D-004 — Ruido aleatorio · Fase 5 · delimitación
+* Se intentó refutar que el límite exacto sobreviva al ruido gaussiano independiente, porque promediar datos podría ayudar. No ayuda, y se demuestra (1.8.4). La cota inferior con ruido **correlacionado** no está demostrada.

@@ -1,4 +1,5 @@
-"""Every number of the manuscript, computed from the JSON records under results/.  Nothing is typed by hand.
+"""Every number of the manuscript, computed from the JSON records under results/ (and the count of Lean theorems from
+lean/HerglotzOR/Axioms.lean).  Nothing is typed by hand.
 
 usage: python paper/make_macros.py        writes paper/generated/{macros.tex, macros.json, tab_*.tex}
 paper/check_numbers.py calls build() again and fails if the files on disk differ."""
@@ -72,6 +73,16 @@ def build():
     put("BandHi", fix(max(v), 2), "phase5/finite_band_beta*.json", "largest value / law at eps=1e-12, W = c0 L")
     put("BandCount", sum(len(f["rows"]) for f in fb), "phase5/finite_band_beta*.json", "certified values with W = c0 L")
     put("BandC", fix(min(f["c0"] for f in fb), 2), "phase5/finite_band_beta*.json", "smallest c0 tried")
+    src = "phase5/random_noise.json"
+    r = [q for q in load(src)["rows"]]
+    top = [q for q in r if q["L"] == max(q["L"] for q in r)]
+    put("RandL", max(q["L"] for q in r), src, "largest L = log(1/eps) of the check with Gaussian noise")
+    put("RandCount", len(top), src, "configurations")
+    put("RandLo", fix(min(q["lower_over_law"] for q in top), 2), src, "two-point lower bound / law at the largest L")
+    put("RandHi", fix(max(q["upper_over_law"] for q in top), 2), src, "risk of the explicit rule / law at the largest L")
+    assert all(q["lower_over_law"] < 1 < q["upper_over_law"] for q in r)
+    src = "lean/HerglotzOR/Axioms.lean"
+    put("LeanCount", (HERE.parent / src).read_text().count("\n#print axioms "), src, "headline theorems audited by lean/verify.sh")
 
     # ---- Theorem 2 and 3: explicit rule and dual pair against certified values
     R = [q for f in sorted(glob.glob(str(RES / "phase2/t2_check_*.json"))) for q in json.load(open(f))["rows"]]
@@ -81,8 +92,8 @@ def build():
     put("PairLo", fix(min(q["delta_over_lower"] for q in R), 2), src, "ambiguity / dual pair, smallest")
     put("PairHi", fix(max(q["delta_over_lower"] for q in R), 2), src, "ambiguity / dual pair, largest")
     R = [q for q in load("phase2/t3_bounds_ray.json") if q["beta"] == 1]
-    put("RayLo", fix(min(q["minus_law"] for q in R if q["e"] >= 4), 2), "phase2/t3_bounds_ray.json", "-log Delta - sqrt(8 a beta L/pi), beta=1, eps<=1e-4, smallest")
-    put("RayHi", fix(max(q["minus_law"] for q in R if q["e"] >= 4), 2), "phase2/t3_bounds_ray.json", "same, largest")
+    put("RayLo", fix(min(-q["minus_law"] for q in R if q["e"] >= 4), 2), "phase2/t3_bounds_ray.json", "log Delta + sqrt(8 a beta L/pi), beta=1, eps<=1e-4, smallest")
+    put("RayHi", fix(max(-q["minus_law"] for q in R if q["e"] >= 4), 2), "phase2/t3_bounds_ray.json", "same, largest")
 
     # ---- Benchmark 1
     B1 = {c: [load(f"phase4/bench1/{c}_e{e:02d}.json") for e in range(2, 13)] for c in ("half_filled", "doped")}
@@ -202,16 +213,16 @@ def build():
     put("ChecksArb", sum(x["kind"] == "ARB" for x in R4), src, "certified primal-dual gaps")
     pick = [("exponents", 0, r"$\gamma$, $K=[-3,-1]\cup[1,3]$, $\Omega=i[\tfrac12,6]$"), ("exponents", 1, r"$V$, same"), ("exponents", 4, r"$\gamma$, $K=[1,5]$, $\Omega=i[1,\infty)$"),
             ("constants", 0, r"$C_*$, $\beta=8$, $z_*=\tfrac34+\tfrac i2$"), ("constants", 2, r"limit in Theorem~\ref{thm:sharp}, same"), ("constants", 6, r"$C_*$, $\beta=5$, $z_*=-\tfrac52+i$"),
-            ("gaps_gapless", 1, r"$\Delta_\varepsilon$, smeared density, $\varepsilon=10^{-8}$"), ("gaps_ray", 1, r"$\Delta_\varepsilon$, half-line spectrum, $\varepsilon=10^{-8}$"), ("gaps_window", 1, r"$\Delta_\varepsilon$, two bands and window, $\varepsilon=10^{-8}$")]
+            ("gaps_gapless", 1, r"$\Delta_\varepsilon$, smeared, $\varepsilon=10^{-8}$"), ("gaps_ray", 1, r"$\Delta_\varepsilon$, half-line, $\varepsilon=10^{-8}$"), ("gaps_window", 1, r"$\Delta_\varepsilon$, two bands, $\varepsilon=10^{-8}$")]
     rows = []
     for n, i, lab in pick:
         x = load(f"phase4/bench4/{n}.json")["rows"][i]
         how = x["method"] if x["kind"] == "NUM" else "certified primal and dual bounds"
         how = {"elliptic integral / Symm": "elliptic integral; integral equation", "elliptic (BO_Big Thm 13) / Symm": "elliptic integral; integral equation"}.get(how, how.replace(" / ", "; "))
         how = how.replace("extrapolated product, 262144 factors", "extrapolated product").replace("extrapolated product and quadrature", "product and quadrature")
-        rows.append([lab, x["value"][:24].rstrip("."), str(x["digits"]), how, x["kind"].lower()])
+        rows.append([lab, x["value"][:16].rstrip("."), str(x["digits"]), how, x["kind"].lower()])
         assert x["value"][0].isdigit()
-    T["tab_verification"] = table("lllll", [r"quantity & value & digits & two independent computations & \\"], rows)
+    T["tab_verification"] = table("lllll", [r"quantity & value & digits & two independent computations & type \\"], rows)
     return M, T
 
 

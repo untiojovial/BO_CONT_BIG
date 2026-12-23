@@ -232,7 +232,7 @@ $\operatorname{Re}\frac{i/\pi}{r-z_*}=\operatorname{Re}\frac{i(r-\bar z_*)}{\pi|
 $$F(r)-c-\operatorname{Re}\sum_j\frac{\gamma_j}{z_j-r}=-\operatorname{Re}Q(r),$$
 y $|Q(r)|=\alpha$ en $\mathbb R$, porque $|B_W|=|b|=1$ allí. $\square$
 
-### Lema 1.3 (par extremal) `[DEM]`
+### Lema 1.3 (par extremal) `[DEM]` `[LEAN]` (versión 1.8.1, para $|B|<1$ analítica en un entorno del disco cerrado)
 
 Sea $B$ una función interior en $\mathbb C_+$ con $q=|B(z_*)|>0$ y $B(E_0+iy)\to0$ cuando $y\to\infty$. Existen $\rho_+,\rho_-\in\mathcal P(\mathbb R)$ con
 $$\int F\,d\rho_+-\int F\,d\rho_-=\frac{q}{\pi\eta},\qquad |G_{\rho_+}(z)-G_{\rho_-}(z)|\le\frac{4\eta\,|B(z)|}{(1-|B(z)|^2)\,|z-\bar z_*|^2}\quad(z\in\mathbb C_+,\ |B(z)|<1).$$
@@ -255,7 +255,7 @@ Además $G_{\rho_+}-G_{\rho_-}$ se anula en los ceros de $B$.
 
 *Observación.* $\rho_\pm$ son las medidas de Clark de $\Theta$ en $\pm1$, trasladadas a la recta. `BO_Big` usa medidas de Clark de polinomios en su propio problema; aquí el argumento es autónomo.
 
-### Teorema 1A (valor exacto sin ruido) `[DEM]`
+### Teorema 1A (valor exacto sin ruido) `[DEM]` `[LEAN]`
 
 Para todo $W\subset\mathbb C_+$ finito,
 $$\Delta_0(W;\mathbb R)=2E_0(W;\mathbb R)=\frac1{\pi\eta}\prod_{w\in W}\left|\frac{z_*-w}{z_*-\bar w}\right| .$$
@@ -266,7 +266,7 @@ $G_{\rho_+}=G_{\rho_-}$ en $W$, así que $\Delta_0\ge\frac{q_We^{-\tau\eta}}{\pi
 *Alcance y prioridad.* Es la versión «peor caso» del radio del disco de Weyl en la interpolación de Nevanlinna–Pick, y es posible que sea folclore: `pendiente de cotejo en original`. No se reivindica como
 novedad principal.
 
-### Teorema 1B (cotas explícitas con ruido) `[DEM]` `[LEAN]` (parte (a))
+### Teorema 1B (cotas explícitas con ruido) `[DEM]` `[LEAN]`
 
 Sea $\varepsilon>0$.
 (a) Para todo $S\subset\mathbb R$ cerrado y todo $N\ge0$,
@@ -293,7 +293,7 @@ $$P_k\le\frac{(N+k+1)!}{(k+1)!\,(2k+2)\,k!\,(N-1-k)!}=\frac{N+k+1}{2k+2}\binom{N
 Con $a=\sqrt2-1$ se tiene $a+a+a^2=1$, y el teorema multinomial da $\binom{N+k}{k+1,k,N-1-k}a^{k+1}a^{k}a^{2(N-1-k)}\le1$, esto es, el coeficiente es $\le a^{-(2N-1)}=(1+\sqrt2)^{2N-1}$ para todo $k$.
 Además $\frac{N+k+1}{2k+2}\le\frac{N+1}2$ y $\omega_k\le\frac{2\pi}\beta N$. Se suman $N$ términos. $K<\infty$ porque el cociente tiende a $1$ y ningún denominador se anula. $\square$
 
-### Teorema 1C (ley de estabilidad logarítmica) `[DEM]` `[LEAN]` (mitad superior)
+### Teorema 1C (ley de estabilidad logarítmica) `[DEM]` `[LEAN]` (las dos mitades, con estas mismas constantes)
 
 Sean $\beta,\eta,E_0$ fijos con $z_*\notin\Omega_\beta$, $L=\log(1/\varepsilon)$, $p=\beta\eta/\pi$. Entonces
 $$C_*\Bigl(\frac2e\Bigr)^{p}\ \le\ \liminf_{\varepsilon\to0}L^{p}D_\varepsilon(\Omega_\beta;\mathbb R)\ \le\ \limsup_{\varepsilon\to0}L^{p}D_\varepsilon(\Omega_\beta;\mathbb R)\ \le\ C_*\bigl(\log(3+2\sqrt2)\bigr)^{p}.$$
@@ -318,7 +318,7 @@ $$\lim_{\varepsilon\to0}\ \eta_{\min}(\varepsilon)\,\frac{\beta\,\log\log(1/\var
    $p\log L\le c\log(1/\delta)$ y $p\le p(\eta_c)\to0$, así que $D_\varepsilon\ge\delta^c(1-o(1))>\delta$ uniformemente. Por tanto $\eta_{\min}\ge\eta_c$.
 Se hace $c\to1$. (No se ha usado monotonía de $D_\varepsilon$ en $\eta$.) $\square$
 
-### Teorema 1E (número de frecuencias útiles) `[DEM]`
+### Teorema 1E (número de frecuencias útiles) `[DEM]` `[LEAN]` (solo el paso clave de la cota inferior: $D_0(W)\ge c\,|W|^{-p}$)
 
 En las condiciones de 1C, sea $N_M(\varepsilon)$ el menor cardinal de $W\subset\Omega_\beta$ con $\Delta_\varepsilon(W;\mathbb R)\le M\,\Delta_\varepsilon(\Omega_\beta;\mathbb R)$. Para todo $M>\bigl(\frac e2\log(3+2\sqrt2)\bigr)^p$ existe $c=c(M)>0$ con
 $$c\,L\ \le\ N_M(\varepsilon)\ \le\ \frac{L}{\log(3+2\sqrt2)}\qquad(\varepsilon\ \text{pequeño}),$$
@@ -365,10 +365,38 @@ Además $\limsup_\varepsilon L^p\pi\eta\Delta_\varepsilon(\Omega_\beta;S)$ no su
 
 ### 1.7 Qué no dice el Teorema 1
 
-* **La cota inferior exige $S=\mathbb R$.** Para $S=[-W,W]$ solo se afirma la superior; con $W$ fijo y $\varepsilon\to0$ la ley cambia (régimen B1). El ajuste con $W=100$ es `[NUM]`.
+* **El límite exacto exige $S=\mathbb R$.** Para $S=[-R,R]$ con $R\ge c_0L$ la cota inferior vale con una constante no óptima (1.8.3). Con $R$ fijo y $\varepsilon\to0$ la ley cambia (régimen B1). El ajuste con $R=100$ es `[NUM]`.
 * **1F es asintótico.** La convergencia es lenta, con error relativo $O(\log L/L)$: con $\beta=5$, $\eta=1$ y $\varepsilon=10^{-14}$, el valor certificado es todavía $1{,}31$ veces el límite `[NUM]`. Para $\varepsilon$ concreto se usa 1B.
-* **Modelo de ruido:** $\varepsilon$ acota $|y_k-G(i\omega_k)|$ de forma absoluta y uniforme en $k$. Con otro peso cambian las constantes; un ruido relativo $\propto1/\omega_k$ exige repetir 1B.
+* **Modelo de ruido.** 1B supone $|y_k-G(i\omega_k)|\le\varepsilon$ para todo $k$. Los pesos polinómicos (1.8.2) y el ruido aleatorio (1.8.4) no cambian el límite 1F.
 * **Frecuencia bosónica cero:** $z=0\in S$ no es un dato admisible del modelo y se excluye.
+
+### 1.8 Añadidos de la Fase 5
+
+Notación de la prueba de 1F: $I$, $W_I$, $q_I$, $\Lambda$, $X$, $\tau$.
+
+**1.8.1 Par extremal con parámetro $s$** `[DEM]` `[LEAN]`. En el Lema 1.3 se toma $\Theta=s\lambda Bb$ con $0<s<1$. Entonces $|\Theta|\le s$ en el semiplano cerrado, $H_\pm$ son continuas en la frontera, no hace falta el paso 2 (no hay masa en $\infty$) y las medidas tienen densidad
+$\operatorname{Re}H_\pm$ respecto de la medida armónica de $z_*$. La conclusión es la misma con $\frac{sq}{\pi\eta}$ en lugar de $\frac q{\pi\eta}$; se hace $s\to1$ al final.
+
+**1.8.2 Pesos en el ruido** `[DEM]`. Si el ruido en $i\omega_k$ está acotado por $\varepsilon\theta_k$ con $(1+\omega_k)^{-m}\le\theta_k\le(1+\omega_k)^m$, 1F vale igual.
+*Demostración.* En el paso 2 de 1F los pesos aportan un factor $\le(1+X)^m=e^{O(\log L)}$, que se absorbe en $C_1$. En el paso 3, $\theta_k\ge cL^{-3m/2}$ si $\omega_k\le2L^{3/2}$, que se absorbe en $C_2$; y si $\omega_k>2L^{3/2}$, $|B(i\omega_k)|\le\varepsilon e^{-\tau\omega_k/2}$ con
+$(1+\omega_k)^me^{-\tau\omega_k/2}\to0$ uniformemente. $\square$
+*Bosones.* Si $A(\omega)\,\mathrm{sgn}\,\omega\ge0$, $d\mu=\frac{A(\omega)}\omega d\omega$ es positiva y $G(i\omega_k)-G(0)=i\omega_kG_\mu(i\omega_k)$: un error uniforme en $G$ es un error con peso $1/\omega_k$ en $G_\mu$.
+
+**1.8.3 Banda finita** `[DEM]`. *Para todo $c_0>0$ hay $c,\varepsilon_0>0$ con $D_\varepsilon(\Omega_\beta;[-R,R])\ge cL^{-p}$ si $\varepsilon\le\varepsilon_0$ y $R\ge c_0L$.* Cierra A10 de la auditoría.
+*Demostración.* Por monotonía, $R=c_0L$. Sean $S=[-R,R]$, $\zeta(z)=\frac1R(z-\sqrt{z^2-R^2})$ la aplicación conforme de $\hat{\mathbb C}\setminus S$ en el disco, $b_u=\frac{\zeta-\zeta(u)}{1-\overline{\zeta(u)}\zeta}$ y
+$$G=2\eta\,\zeta^m\prod_{k<N}b_{i\omega_k}b_{-i\omega_k}\cdot\frac{b_{z_*}b_{\bar z_*}}{(z-z_*)(z-\bar z_*)},\qquad N=\lceil L\rceil,\quad m\in\{m_0,m_0+1\},\quad m_0=\lceil2L/\operatorname{arsinh}\tfrac{2\pi}{\beta c_0}\rceil .$$
+$G$ es analítica fuera de $S$, real en $\mathbb R\setminus S$, $O(z^{-2})$ en $\infty$ y $|G_\pm(t)|=2\eta/|t-z_*|^2$ en $S$; por Cauchy es la transformada de una medida real $\sigma$ en $S$ de masa total $0$ y norma $\le2$. Se anula en los $N$ primeros nodos; en los demás $|\zeta(i\omega_k)|^m\le e^{-m\operatorname{arsinh}(2\pi/\beta c_0)}\le\varepsilon^2$.
+En $z_*$: $|\zeta(z_*)|=1-\frac\eta R+O(R^{-2})$ y $m=O(R)$, luego $|\zeta(z_*)|^m\ge c$; el último factor tiene módulo $\to\frac1{4\eta^2}$. Para el producto,
+$P_\omega=g_S(\cdot,i\omega)+g_S(\cdot,-i\omega)-\log\bigl|\frac{z+i\omega}{z-i\omega}\bigr|$ es armónica y acotada en $\mathbb C_+$, nula en $S$ y $\le\frac{2\omega}R$ en $\mathbb R\setminus S$; Poisson da $P_\omega(z_*)\le C\omega/R^2$ y $\sum_{k<N}P_{\omega_k}(z_*)\le C$. Así el producto es $\ge cq_N\ge cL^{-p}$.
+Al pasar de $m_0$ a $m_0+1$, $G(z_*)$ se multiplica por $\zeta(z_*)=-i+O(1/R)$, de modo que para uno de los dos $|\operatorname{Im}G(z_*)|\ge\frac12|G(z_*)|$. $\square$
+
+**1.8.4 Ruido aleatorio** `[DEM]`. *Sea $y_k=G_\mu(i\omega_k)+\varepsilon\theta_k\xi_k$ y $\ell_\varepsilon=\frac{C_*}{2\pi\eta}\bigl(\frac\pi{2L}\bigr)^p$. Si $\mathbb E|\xi_k|^2\le1$, la regla de 1F tiene error cuadrático medio $\le(1+o(1))\ell_\varepsilon$ para toda $\mu$. Si las $\xi_k$ son gaussianas complejas circulares
+independientes con $\mathbb E|\xi_k|^2=1$, todo estimador medible tiene error medio absoluto $\ge(1-o(1))\ell_\varepsilon$ para alguna $\mu\in\mathcal P(\mathbb R)$.*
+*Demostración.* Superior: el error es una parte determinista $\le\frac{q_I}{2\pi\eta}$ más una suma de norma $L^2$ $\le\varepsilon\sum\theta_k|a_k|=o(q_I)$ (Minkowski). Inferior: para el par del paso 3 de 1F, $D^2=\sum_k|G_{\rho_+}-G_{\rho_-}|^2(i\omega_k)/(\varepsilon\theta_k)^2\to0$ si $C_2$ es grande: nulo en $I$,
+$\le L^{2(C-C_2)}$ en otros $O(L^{3/2})$ índices y sumable con suma $\to0$ en el resto. La divergencia de Kullback–Leibler entre las dos leyes es $D^2$, la distancia en variación total es $\le D/\sqrt2$ (Pinsker), y el método de los dos puntos da error $\ge\frac12|\int F\,d(\rho_+-\rho_-)|(1-\frac D{\sqrt2})$ para una de las dos. $\square$
+
+**1.8.5 Ventana continua con ruido aleatorio** `[DEM]`. Con $J$ datos gaussianos independientes en $\Omega$, la regla del Teorema 2 tiene error cuadrático medio $\le C\varepsilon^\gamma$ y todo estimador tiene error $\ge c(\varepsilon/\sqrt J)^\gamma$ en el peor caso: el par del Teorema 2 con $e^{-NV}\asymp\varepsilon/\sqrt J$ y el
+método de los dos puntos. Con $J\asymp L$ queda un hueco de orden $L^{\gamma/2}$.
 
 ---
 

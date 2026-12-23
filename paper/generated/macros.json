@@ -44,6 +44,31 @@
   "source": "phase5/finite_band_beta*.json",
   "what": "smallest c0 tried"
  },
+ "RandL": {
+  "value": "600",
+  "source": "phase5/random_noise.json",
+  "what": "largest L = log(1/eps) of the check with Gaussian noise"
+ },
+ "RandCount": {
+  "value": "3",
+  "source": "phase5/random_noise.json",
+  "what": "configurations"
+ },
+ "RandLo": {
+  "value": "0.90",
+  "source": "phase5/random_noise.json",
+  "what": "two-point lower bound / law at the largest L"
+ },
+ "RandHi": {
+  "value": "1.08",
+  "source": "phase5/random_noise.json",
+  "what": "risk of the explicit rule / law at the largest L"
+ },
+ "LeanCount": {
+  "value": "31",
+  "source": "lean/HerglotzOR/Axioms.lean",
+  "what": "headline theorems audited by lean/verify.sh"
+ },
  "RuleLo": {
   "value": "1.67",
   "source": "phase2/t2_check_*.json",
@@ -65,12 +90,12 @@
   "what": "ambiguity / dual pair, largest"
  },
  "RayLo": {
-  "value": "-3.14",
+  "value": "2.93",
   "source": "phase2/t3_bounds_ray.json",
-  "what": "-log Delta - sqrt(8 a beta L/pi), beta=1, eps<=1e-4, smallest"
+  "what": "log Delta + sqrt(8 a beta L/pi), beta=1, eps<=1e-4, smallest"
  },
  "RayHi": {
-  "value": "-2.93",
+  "value": "3.14",
   "source": "phase2/t3_bounds_ray.json",
   "what": "same, largest"
  },

@@ -17,9 +17,9 @@ La especificación que gobierna el proyecto es [`HERGLOTZ_OR_PROMPT.pdf`](HERGLO
 | 0 | Auditoría de `BO_Big` y prioridad científica | **Cerrada** (2026-12-23) |
 | 1 | Laboratorio de alta precisión y falsación | **Cerrada** (2026-12-23), GO para los Pilares A, B y D |
 | 2 | Teoría rigurosa y auditoría adversarial | **cerrada**, pendiente de lectura humana: Teoremas 1–3 y dos proposiciones matriciales (`docs/THEORY.md`) |
-| 3 | Lean 4.20 + Mathlib v4.20.0 | **cerrada**: dualidad, reglas explícitas, cotas superiores y testigo $2\times2$, sin `sorry`; las cotas inferiores siguen en papel (`docs/LEAN_STATUS.md`) |
+| 3 | Lean 4.20 + Mathlib v4.20.0 | **cerrada** y ampliada en la Fase 5: 31 teoremas sin `sorry`, con las cotas inferiores del problema sin brecha; la constante exacta y los Teoremas 2 y 3 siguen en papel (`docs/LEAN_STATUS.md`) |
 | 4 | Validación computacional congelada | **cerrada**, con una enmienda: todos los criterios cumplidos salvo B1.4 en un caso; la regla minimax da la mejor garantía, no el menor error medio (`docs/PHASE4_RESULTS.md`) |
-| 5 | Manuscrito y revisión adversarial #2 | pendiente |
+| 5 | Manuscrito y revisión adversarial #2 | **cerrada** en lo que puede hacer el agente: `paper/main.pdf`, `paper/REVIEWER_2_AUDIT.md`; el envío depende de `paper/SUBMISSION_CHECKLIST.md` |
 
 ### Resultado de la Fase 0, en breve
 - **Columna vertebral provisional:** Pilar B (rejillas de Matsubara), con la teoría del potencial del Pilar A para las
@@ -42,6 +42,10 @@ La especificación que gobierna el proyecto es [`HERGLOTZ_OR_PROMPT.pdf`](HERGLO
 - En la rejilla de Matsubara, los intervalos certificados contienen el valor verdadero en las 30 600 pruebas. Con ruido aleatorio, la regla minimax **nunca** fue la de menor error medio.
 - Con dos orbitales y proyecciones conocidas, el exponente pasa de 0,560 a 0,738: 254 veces mejor cota en $\varepsilon=10^{-12}$ con bandas ortogonales.
 
+### Resultado de la Fase 5, en breve
+- Manuscrito en inglés, con todos los números generados desde los datos. Resultados nuevos: la ley de la rejilla resiste pesos en el ruido, banda finita y ruido aleatorio (`docs/THEORY.md` §1.8).
+- **No está listo para enviarse:** faltan la lectura humana de las pruebas que no están en Lean, la lectura de las referencias y las decisiones del autor.
+
 ## Documentos
 
 | Archivo | Contenido |
@@ -55,7 +59,11 @@ La especificación que gobierna el proyecto es [`HERGLOTZ_OR_PROMPT.pdf`](HERGLO
 | `docs/PHASE1_DISCOVERY.md` | Experimentos 1A–1D, evidencia, reservas y decisión Go/No-Go |
 | `docs/PROTOCOL_EXPERIMENTS.md` | Protocolo de la Fase 4, congelado antes de las corridas finales |
 | `docs/PHASE4_RESULTS.md` | Enmienda, veredictos, lectura de los resultados y limitaciones |
+| `paper/main.pdf` | El manuscrito |
+| `paper/REVIEWER_2_AUDIT.md` | Informe hostil simulado y qué se hizo con cada hallazgo |
 | `paper/SUBMISSION_CHECKLIST.md` | Tareas reservadas al autor humano |
+| `docs/QUALITY_GATE.md` | Puerta de calidad y hooks: qué comprueban, cómo se usan y cómo se apagan |
+| `docs/REPRODUCIBILITY.md` | Equipo, versiones y comando de cada tabla y figura |
 | `upstream/BO_BIG_MANIFEST.json` | Commit fijado y SHA-256 de todos los archivos de `BO_Big` |
 
 ## Reglas
@@ -82,7 +90,7 @@ export OPENBLAS_NUM_THREADS=1
 Hace falta [elan](https://github.com/leanprover/elan). La caché de Mathlib ocupa unos 6 GB.
 ```bash
 cd lean && lake exe cache get
-CLEAN=1 ./verify.sh          # menos de dos minutos con 4 núcleos
+CLEAN=1 ./verify.sh          # unos 3 minutos y medio con 4 núcleos
 ```
 
 ## Reproducir la Fase 4
@@ -93,7 +101,14 @@ experiments/phase4/run.sh final 4                          # 18 minutos con 4 n�
 .venv/bin/python experiments/phase4_extra/equilibrium_margin.py 14   # exploratorio, fuera del protocolo
 ```
 
-## Estructura prevista
+## Reproducir la Fase 5
+```bash
+.venv/bin/python paper/make_macros.py && .venv/bin/python paper/make_figures.py
+cd paper && latexmk -pdf main.tex && cd ..
+python3 paper/quality_gate.py --full                       # --submit añade lo que falta por parte del autor
+```
+
+## Estructura
 
 ```
 upstream/   docs/   src/herglotzor/   tests/   experiments/   results/   lean/   paper/

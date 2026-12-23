@@ -1,0 +1,1 @@
+{"sha256": "dfb1d0589e6f49d4d55f603985fd15ec8dd3d6324dc09e20d76d9defb96a394e", "theorems": 31, "axioms": ["propext", "Classical.choice", "Quot.sound"]}

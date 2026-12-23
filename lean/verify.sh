@@ -13,3 +13,6 @@ want=$(grep -c "^#print axioms" HerglotzOR/Axioms.lean)
 got=$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]$" "$log" || true)
 [ "$want" = "$got" ] || { echo "FAIL: $got of $want theorems have the expected axioms"; exit 1; }
 echo "OK: $got theorems, axioms propext, Classical.choice, Quot.sound"
+# record which sources were verified; paper/quality_gate.py notices later changes
+sha=$((LC_ALL=C; export LC_ALL; cat HerglotzOR.lean HerglotzOR/*.lean lakefile.toml lake-manifest.json lean-toolchain) | sha256sum | cut -d" " -f1)
+printf '{"sha256": "%s", "theorems": %s, "axioms": ["propext", "Classical.choice", "Quot.sound"]}\n' "$sha" "$got" > VERIFIED.json
