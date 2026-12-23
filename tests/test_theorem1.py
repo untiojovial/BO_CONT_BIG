@@ -8,9 +8,9 @@ import pytest
 
 from herglotzor.gapless import RN, freq, lower, qN, upper
 
-mp.mp.dps = 60
+DPS = mp.mp.dps = 60
 TOL = mp.mpf(10) ** -40
-H, SQ = mp.mpf(1) / 2, 1 + mp.sqrt(2)
+H, SQ = mp.mpf(1) / 2, 1 + mp.sqrt(2)          # evaluated at 60 digits
 CASES = [(5, 1, 0, H), (5, 2, "0.3", H), (20, "0.25", 1, H), (3, "0.4", "-2.5", mp.mpf(1)), (7, "1.3", "0.8", mp.mpf("0.2"))]
 
 

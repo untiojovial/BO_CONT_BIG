@@ -2,7 +2,7 @@
 import mpmath as mp
 import pytest
 
-mp.mp.dps = 40
+DPS = mp.mp.dps = 40
 CASES = [(5, 1, 0), (5, 2, 0), (20, "0.25", 0), (5, 1, 1), (3, "0.4", "-2.5")]
 
 
