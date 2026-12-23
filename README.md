@@ -16,7 +16,7 @@ La especificación que gobierna el proyecto es [`HERGLOTZ_OR_PROMPT.pdf`](HERGLO
 |---|---|---|
 | 0 | Auditoría de `BO_Big` y prioridad científica | **Cerrada** (2026-12-23) |
 | 1 | Laboratorio de alta precisión y falsación | **Cerrada** (2026-12-23), GO para los Pilares A, B y D |
-| 2 | Teoría rigurosa y auditoría adversarial | pendiente |
+| 2 | Teoría rigurosa y auditoría adversarial | **en curso**: Teorema 1 demostrado (`docs/THEORY.md` §1) |
 | 3 | Lean 4.20 + Mathlib v4.20.0 | pendiente |
 | 4 | Validación computacional congelada | pendiente |
 | 5 | Manuscrito y revisión adversarial #2 | pendiente |
@@ -45,6 +45,7 @@ La especificación que gobierna el proyecto es [`HERGLOTZ_OR_PROMPT.pdf`](HERGLO
 | `docs/REUSE_AND_OVERLAP.md` | Qué pertenece a `BO_Big`, diccionario de convenciones, separación exacta |
 | `docs/THEORY.md` | Demostraciones completas de todo lo etiquetado `[DEM]` |
 | `docs/ERRATA_AND_KILLS.md` | Erratas, conjeturas refutadas y delimitaciones |
+| `docs/ADVERSARIAL_MATH_AUDIT.md` | Auditoría hostil de cada demostración |
 | `docs/PHASE1_DISCOVERY.md` | Experimentos 1A–1D, evidencia, reservas y decisión Go/No-Go |
 | `paper/SUBMISSION_CHECKLIST.md` | Tareas reservadas al autor humano |
 | `upstream/BO_BIG_MANIFEST.json` | Commit fijado y SHA-256 de todos los archivos de `BO_Big` |

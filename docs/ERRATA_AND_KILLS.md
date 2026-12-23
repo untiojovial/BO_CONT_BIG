@@ -175,3 +175,12 @@ Trabajos no mencionados en la especificación que tocan la frontera y deben disc
 ### K-009 — «Racionalidad de las medidas armónicas» y constante $C(g)$ (Exp. 1A) · Fase 1 · **sin efecto observado**
 * La constante oscila de forma acotada en el caso racional (simétrico) y en el genérico, con amplitud parecida. No se enunciará ningún teorema al respecto.
 
+---
+
+## Fase 2
+
+### E-012 — Cotas sin brecha de la Fase 1: correctas pero no óptimas · Fase 2 · mejoradas
+* Las cotas de `docs/PHASE1_DISCOVERY.md` §2.3 (factor 2 en la superior; función exterior en la inferior) quedan **reemplazadas** por el Teorema 1B de `docs/THEORY.md`. La superior pierde el factor 2 usando
+  $\operatorname{Re}\,[1/(B_Nb)]$ como residuo; la inferior usa medidas de Clark y el factor interior $e^{i\tau z}$.
+* Sin esa mejora, el límite de $\eta_{\min}$ de T1 no estaba justificado: un factor constante en $D$ cambia $\log(1/\delta)$ por $\log(2/\delta)$. Con 1B sí se demuestra (Teorema 1D).
+

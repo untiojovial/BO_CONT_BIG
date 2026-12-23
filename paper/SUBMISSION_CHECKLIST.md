@@ -43,3 +43,7 @@ se usan en el manuscrito:
 - [ ] Leer en original la sección de datos ruidosos de Cuniberti–De Micheli–Viano (2001) y comprobar si contiene alguna tasa en $\varepsilon$.
 - [ ] Verificar los datos bibliográficos de Rakhmanov, Dragnev–Saff y Beckermann–Kuijlaars antes de citarlos (pendiente de cotejo en original).
 
+## Añadido en la Fase 2
+- [ ] Lectura humana independiente de la demostración del Teorema 1 (`docs/THEORY.md` §1).
+- [ ] Buscar en la literatura de Nevanlinna–Pick la fórmula del Teorema 1A (radio del disco de Weyl en el peor caso) y citar la fuente (pendiente de cotejo en original).
+

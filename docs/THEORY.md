@@ -179,3 +179,142 @@ $|e_1^*Ae_2|\le\|A\|_{\rm op}\le\|\varphi\|_{C(S)}$ (H2) y el término de ruido 
 *Lo que queda abierto en C2.1.* El caso (ii) con $W\subset\mathbb C_+$ **no** simétrico (solo $G_{12}$ en frecuencias de Matsubara
 positivas): falta $G_{21}=\overline{G_{12}(\bar z)}$ y la cota superior anterior no aplica. La cota inferior $\Delta^{\rm s}_\varepsilon/2$ sigue valiendo.
 Si existe ganancia estricta de la matriz completa, solo puede estar ahí.
+
+---
+
+## §1. Teorema 1: densidad suavizada sin brecha (régimen B3)
+
+### 1.0 Planteamiento
+
+* $\omega_k=\frac{2\pi}\beta(k+\kappa)$, $k\ge0$, con $\kappa\in(0,1]$ fijo: $\kappa=\frac12$ es la rejilla fermiónica; $\kappa=1$, la bosónica sin la frecuencia cero.
+  $\Omega_\beta=\{i\omega_k\}_{k\ge0}\subset\mathbb C_+$.
+* $z_*=E_0+i\eta$, $\eta>0$, $z_*\notin\Omega_\beta$. Objetivo: $A_\eta(E_0)[\mu]=\int F\,d\mu$ con
+  $$F(r)=\frac1\pi\frac{\eta}{(r-E_0)^2+\eta^2}=-\frac1\pi\operatorname{Im}\frac1{z_*-r},\qquad\text{es decir}\quad \int F\,d\mu=-\tfrac1\pi\operatorname{Im}G_\mu(z_*).$$
+* $S\subset\mathbb R$ cerrado, **no necesariamente compacto**; $\mathcal P(S)$ son las probabilidades de Borel. Para $W\subset\mathbb C_+$, $\Delta_\varepsilon(W;S)$ y el error minimax
+  $E_\varepsilon(W;S)$ se definen como en 0.0. Normalización: $D_\varepsilon(W;S)=\pi\eta\,\Delta_\varepsilon(W;S)\in[0,1]$ (pues $0<F\le\frac1{\pi\eta}$).
+* $B_W(z)=\prod_{w\in W}\frac{z-w}{z-\bar w}$, $q_W=|B_W(z_*)|$; para $W=\{i\omega_0,\dots,i\omega_{N-1}\}$ se escribe $B_N$, $q_N$. Factor en el objetivo:
+  $b(z)=\frac{z-z_*}{z-\bar z_*}$.
+* $x=\frac{\beta}{2\pi}(\eta-iE_0)$ y $p=2\operatorname{Re}x=\frac{\beta\eta}\pi$.
+
+### Lema 1.1 (las dos mitades de la dualidad que no usan compacidad) `[DEM]`
+
+(i) $E_\varepsilon(W;S)\ge\frac12\Delta_\varepsilon(W;S)$. (ii) Si $T(y)=c+\operatorname{Re}\sum_j\gamma_jy_j$ usa un número finito de nodos $z_j\in W$, entonces
+$$\tfrac12\Delta_\varepsilon(W;S)\le E_\varepsilon(W;S)\le\sup_{r\in S}\Bigl|F(r)-c-\operatorname{Re}\sum_j\frac{\gamma_j}{z_j-r}\Bigr|+\varepsilon\sum_j|\gamma_j|.$$
+*Demostración.* Los pasos 7 y 6 de la prueba del Lema 0.1 solo usan que $F$ y $k_{z_j}$ son acotadas y continuas y que $\mu(S)=1$. $\square$
+
+### Lema 1.2 (regla explícita) `[DEM]`
+
+Sea $W=\{z_1,\dots,z_N\}\subset\mathbb C_+$ de puntos distintos, $z_*\in\mathbb C_+\setminus W$, $q=q_W>0$. Existen $c\in\mathbb R$ y $\gamma\in\mathbb C^N$ con
+$$\sup_{r\in\mathbb R}\Bigl|F(r)-c-\operatorname{Re}\sum_j\frac{\gamma_j}{z_j-r}\Bigr|\le\frac{q}{2\pi\eta},\qquad |\gamma_j|=\frac q{2\pi\eta}\,\frac{|z_j-\bar z_*|}{|z_j-z_*|\,|B_W'(z_j)|}.$$
+
+*Demostración.* Sean $\alpha=\frac q{2\pi\eta}$, $\lambda=B_W(z_*)/q$ (unimodular) y $Q=\alpha\lambda/(B_Wb)$. Es racional, de igual grado en numerador y denominador, y sus polos son
+$z_*,z_1,\dots,z_N$, simples por ser distintos. Luego $Q(r)=Q(\infty)+\frac{\varrho_*}{r-z_*}+\sum_j\frac{\varrho_j}{r-z_j}$ con
+$$\varrho_*=\frac{\alpha\lambda}{B_W(z_*)\,b'(z_*)}=\frac{\alpha\cdot2i\eta}{q}=\frac i\pi,\qquad |\varrho_j|=\frac{\alpha}{|B_W'(z_j)||b(z_j)|},$$
+porque $b'(z_*)=1/(z_*-\bar z_*)=1/(2i\eta)$. Para $r$ real, $r-\bar z_*=(r-E_0)+i\eta$ y
+$\operatorname{Re}\frac{i/\pi}{r-z_*}=\operatorname{Re}\frac{i(r-\bar z_*)}{\pi|r-z_*|^2}=-\frac{\eta}{\pi|r-z_*|^2}=-F(r)$. Con $c=\operatorname{Re}Q(\infty)$ y $\gamma_j=-\varrho_j$,
+$$F(r)-c-\operatorname{Re}\sum_j\frac{\gamma_j}{z_j-r}=-\operatorname{Re}Q(r),$$
+y $|Q(r)|=\alpha$ en $\mathbb R$, porque $|B_W|=|b|=1$ allí. $\square$
+
+### Lema 1.3 (par extremal) `[DEM]`
+
+Sea $B$ una función interior en $\mathbb C_+$ con $q=|B(z_*)|>0$ y $B(E_0+iy)\to0$ cuando $y\to\infty$. Existen $\rho_+,\rho_-\in\mathcal P(\mathbb R)$ con
+$$\int F\,d\rho_+-\int F\,d\rho_-=\frac{q}{\pi\eta},\qquad |G_{\rho_+}(z)-G_{\rho_-}(z)|\le\frac{4\eta\,|B(z)|}{(1-|B(z)|^2)\,|z-\bar z_*|^2}\quad(z\in\mathbb C_+,\ |B(z)|<1).$$
+Además $G_{\rho_+}-G_{\rho_-}$ se anula en los ceros de $B$.
+
+*Demostración.*
+1. *Funciones de parte real positiva.* Sea $\Theta=\lambda Bb$, $|\lambda|=1$ por elegir. En $\mathbb C_+$, $|\Theta|\le|b|<1$. Las funciones $H_\pm=\frac{1\pm\Theta}{1\mp\Theta}$ son analíticas, con
+   parte real positiva, y valen $1$ en $z_*$. $b$ lleva $\mathbb C_+$ sobre $\mathbb D$ con $b(z_*)=0$, así que el teorema de representación de Herglotz da probabilidades $\hat\rho_\pm$ en $\mathbb T$ con
+   $H_\pm(b^{-1}(w))=\int_{\mathbb T}\frac{\zeta+w}{\zeta-w}\,d\hat\rho_\pm(\zeta)$.
+2. *No hay masa en $\infty$.* $b$ extiende $\mathbb R\cup\{\infty\}$ sobre $\mathbb T$ con $b(\infty)=1$. Por convergencia dominada ($\bigl|(1-s)\frac{\zeta+s}{\zeta-s}\bigr|\le2$),
+   $\hat\rho_\pm(\{1\})=\lim_{s\uparrow1}\frac{1-s}2H_\pm(b^{-1}(s))$. Como $b^{-1}(s)=E_0+i\eta\frac{1+s}{1-s}$, la hipótesis da $\Theta\to0$ y $H_\pm\to1$ en ese camino, y el límite es $0$.
+   Por tanto $\hat\rho_\pm$ es la imagen por $b$ de una probabilidad $\rho_\pm$ en $\mathbb R$.
+3. *Cambio de núcleo.* $b(t)-b(z)=\frac{2i\eta(t-z)}{(t-\bar z_*)(z-\bar z_*)}$, de donde
+   $\frac{b(t)+b(z)}{b(t)-b(z)}=\frac{(t-z_*)(z-\bar z_*)}{i\eta(t-z)}-1$. Sea $\rho=\rho_+-\rho_-$, de masa total $0$. Restando las dos representaciones y usando $\frac{t-z_*}{t-z}=1+\frac{z-z_*}{t-z}$,
+   $$\frac{4\Theta}{1-\Theta^2}=H_+-H_-=\frac{z-\bar z_*}{i\eta}\int\frac{t-z_*}{t-z}\,d\rho(t)=-\frac{(z-\bar z_*)(z-z_*)}{i\eta}\,G_\rho(z).$$
+   Como $\Theta=\lambda B\,\frac{z-z_*}{z-\bar z_*}$, resulta (en $z_*$ por continuidad)
+   $$G_\rho(z)=-\frac{4i\eta\,\lambda B(z)}{(1-\Theta(z)^2)(z-\bar z_*)^2}.$$
+4. *Conclusiones.* $|1-\Theta^2|\ge1-|B|^2$ da la cota. En $z_*$, $\Theta=0$ y $(z_*-\bar z_*)^2=-4\eta^2$, luego $G_\rho(z_*)=\frac i\eta\lambda B(z_*)$ y
+   $\int F\,d\rho=-\frac1\pi\operatorname{Im}G_\rho(z_*)=-\frac1{\pi\eta}\operatorname{Re}(\lambda B(z_*))$. Se elige $\lambda$ con $\lambda B(z_*)=-q$. $\square$
+
+*Observación.* $\rho_\pm$ son las medidas de Clark de $\Theta$ en $\pm1$, trasladadas a la recta. `BO_Big` usa medidas de Clark de polinomios en su propio problema; aquí el argumento es autónomo.
+
+### Teorema 1A (valor exacto sin ruido) `[DEM]`
+
+Para todo $W\subset\mathbb C_+$ finito,
+$$\Delta_0(W;\mathbb R)=2E_0(W;\mathbb R)=\frac1{\pi\eta}\prod_{w\in W}\left|\frac{z_*-w}{z_*-\bar w}\right| .$$
+
+*Demostración.* Si $z_*\in W$ ambos lados son $0$. Si no, ($\le$): Lemas 1.1(ii) y 1.2 con $\varepsilon=0$. ($\ge$): Lema 1.3 con $B=B_We^{i\tau z}$, $\tau>0$, que es interior y cumple $|B(E_0+iy)|\le e^{-\tau y}\to0$.
+$G_{\rho_+}=G_{\rho_-}$ en $W$, así que $\Delta_0\ge\frac{q_We^{-\tau\eta}}{\pi\eta}$ para todo $\tau>0$; se hace $\tau\downarrow0$. Con 1.1(i) se obtiene también $E_0$. $\square$
+
+*Alcance y prioridad.* Es la versión «peor caso» del radio del disco de Weyl en la interpolación de Nevanlinna–Pick, y es posible que sea folclore: `pendiente de cotejo en original`. No se reivindica como
+novedad principal.
+
+### Teorema 1B (cotas explícitas con ruido) `[DEM]`
+
+Sea $\varepsilon>0$.
+(a) Para todo $S\subset\mathbb R$ cerrado y todo $N\ge0$,
+$$D_\varepsilon(\Omega_\beta;S)\le 2\pi\eta\,E_\varepsilon(\Omega_\beta;S)\le q_N\,(1+\varepsilon R_N),\qquad R_N=\sum_{k<N}\frac{|i\omega_k-\bar z_*|}{|i\omega_k-z_*|\,|B_N'(i\omega_k)|},$$
+y la cota la alcanza una regla afín explícita que solo usa las $N$ primeras frecuencias.
+(b) Para $S=\mathbb R$ y todo $N\ge0$,
+$$D_\varepsilon(\Omega_\beta;\mathbb R)\ge q_N\,e^{-\tau_N\eta},\qquad \tau_N=\frac1{\omega_N}\operatorname{arsinh}\frac{\eta}{\varepsilon\,\bigl(E_0^2+(\omega_N+\eta)^2\bigr)} .$$
+
+*Demostración.* (a) Lema 1.2 con $W=\{i\omega_k\}_{k<N}$, Lema 1.1(ii) y monotonía en $S$ (el supremo sobre $S$ no supera al de $\mathbb R$); para $N=0$ es la cota trivial $D\le1$ (regla constante).
+(b) Lema 1.3 con $B=B_Ne^{i\tau z}$, $\tau=\tau_N>0$. Para $k<N$ la diferencia de transformadas es $0$. Para $k\ge N$, $|B(i\omega_k)|\le e^{-\tau\omega_k}$, $|i\omega_k-\bar z_*|^2=E_0^2+(\omega_k+\eta)^2$ y,
+como $s\mapsto\frac s{1-s^2}$ crece en $(0,1)$,
+$$|G_{\rho_+}-G_{\rho_-}|(i\omega_k)\le\frac{4\eta}{E_0^2+(\omega_k+\eta)^2}\,\frac{e^{-\tau\omega_k}}{1-e^{-2\tau\omega_k}}=\frac{2\eta}{\sinh(\tau\omega_k)\,(E_0^2+(\omega_k+\eta)^2)}.$$
+Decrece en $\omega_k$, y en $\omega_N$ vale $2\varepsilon$ por definición de $\tau_N$. El par es admisible y $|B(z_*)|=q_Ne^{-\tau\eta}$. $\square$
+
+### Lema 1.4 (asintótica de $q_N$ y crecimiento de $R_N$) `[DEM]`
+
+(a) $q_N=\left|\frac{\Gamma(\kappa+x)}{\Gamma(\kappa-x)}\cdot\frac{\Gamma(N+\kappa-x)}{\Gamma(N+\kappa+x)}\right|$, luego $N^pq_N\to C_*:=\left|\frac{\Gamma(\kappa+x)}{\Gamma(\kappa-x)}\right|\in(0,\infty)$.
+(b) $R_N\le K\,\frac{2\pi}\beta\,N^2(N+1)\,(1+\sqrt2)^{2N-1}$ con $K=\sup_k\frac{|i\omega_k-\bar z_*|}{|i\omega_k-z_*|}<\infty$.
+
+*Demostración.* (a) $\left|\frac{z_*-i\omega_k}{z_*+i\omega_k}\right|=\left|\frac{-iz_*-\omega_k}{-iz_*+\omega_k}\right|=\left|\frac{k+\kappa-x}{k+\kappa+x}\right|$, pues $-iz_*=\eta-iE_0=\frac{2\pi}\beta x$. Se multiplica y se usa
+$\Gamma(N+a)/\Gamma(N+b)\sim N^{a-b}$. $\kappa-x$ es polo de $\Gamma$ solo si $x=\kappa+m$ con $m\ge0$ entero, es decir, $z_*=i\omega_m$, excluido; $\operatorname{Re}(\kappa+x)>0$.
+(b) $\frac1{|B_N'(i\omega_k)|}=2\omega_kP_k$, $P_k=\prod_{j<N,\,j\ne k}\frac{k+j+2\kappa}{|k-j|}$. Como $2\kappa\le2$,
+$$P_k\le\frac{(N+k+1)!}{(k+1)!\,(2k+2)\,k!\,(N-1-k)!}=\frac{N+k+1}{2k+2}\binom{N+k}{k+1,\ k,\ N-1-k}.$$
+Con $a=\sqrt2-1$ se tiene $a+a+a^2=1$, y el teorema multinomial da $\binom{N+k}{k+1,k,N-1-k}a^{k+1}a^{k}a^{2(N-1-k)}\le1$, esto es, el coeficiente es $\le a^{-(2N-1)}=(1+\sqrt2)^{2N-1}$ para todo $k$.
+Además $\frac{N+k+1}{2k+2}\le\frac{N+1}2$ y $\omega_k\le\frac{2\pi}\beta N$. Se suman $N$ términos. $K<\infty$ porque el cociente tiende a $1$ y ningún denominador se anula. $\square$
+
+### Teorema 1C (ley de estabilidad logarítmica) `[DEM]`
+
+Sean $\beta,\eta,E_0$ fijos con $z_*\notin\Omega_\beta$, $L=\log(1/\varepsilon)$, $p=\beta\eta/\pi$. Entonces
+$$C_*\Bigl(\frac2e\Bigr)^{p}\ \le\ \liminf_{\varepsilon\to0}L^{p}D_\varepsilon(\Omega_\beta;\mathbb R)\ \le\ \limsup_{\varepsilon\to0}L^{p}D_\varepsilon(\Omega_\beta;\mathbb R)\ \le\ C_*\bigl(\log(3+2\sqrt2)\bigr)^{p}.$$
+En particular $\Delta_\varepsilon(\Omega_\beta;\mathbb R)\asymp(\log\frac1\varepsilon)^{-\beta\eta/\pi}$.
+
+*Demostración.* *Superior.* Sea $\delta\in(0,1)$ y $N=\lfloor(1-\delta)L/\log(3+2\sqrt2)\rfloor$. Como $(1+\sqrt2)^2=3+2\sqrt2$, el Lema 1.4(b) da $\varepsilon R_N\le C N^3\varepsilon^{\delta}\to0$. Por 1B(a) y 1.4(a),
+$\limsup L^pD_\varepsilon\le C_*\bigl(\log(3+2\sqrt2)/(1-\delta)\bigr)^p$; $\delta\downarrow0$.
+*Inferior.* Sea $N=\lceil L/2\rceil$. El argumento de $\operatorname{arsinh}$ es $\le\frac\eta{\varepsilon\omega_N^2}$ y $\operatorname{arsinh}s\le\log(1+2s)$, así que $\operatorname{arsinh}(\cdot)\le L+O(1)$. Como
+$\omega_N\sim\frac{2\pi}\beta\frac L2$, $\tau_N\eta\le\frac{\beta\eta}{\pi L}(L+O(1))(1+o(1))\to p$. Por 1B(b), $\liminf L^pD_\varepsilon\ge C_*2^pe^{-p}$. $\square$
+
+### Teorema 1D (resolución espectral mínima) `[DEM]`
+
+Fijos $\beta$, $E_0$ y una tolerancia $\delta\in(0,1)$, sea $\eta_{\min}(\varepsilon)=\inf\{\eta>0:\ D_\varepsilon(\Omega_\beta;\mathbb R)\le\delta\}$. Entonces
+$$\lim_{\varepsilon\to0}\ \eta_{\min}(\varepsilon)\,\frac{\beta\,\log\log(1/\varepsilon)}{\pi\,\log(1/\delta)}=1 .$$
+
+*Demostración.* Todo se hace uniformemente en $0<\eta\le\eta_0:=\omega_0/2=\pi\kappa/\beta$; ahí $z_*\notin\Omega_\beta$. Las constantes $O(1)$ dependen solo de $\beta,\kappa,E_0,\delta$.
+1. *$q_N$ uniforme.* Con $\xi=\operatorname{Re}x=p/2\in(0,\kappa/2]$ e $y=\operatorname{Im}x$,
+   $-\log q_N=\sum_{k<N}\int_{-\xi}^{\xi}\frac{s_k+u}{(s_k+u)^2+y^2}\,du$, $s_k=k+\kappa$. Como $|u|\le s_k/2$, el integrando es $\frac1{s_k}+O(s_k^{-2})$ uniformemente, y $-\log q_N=p\,(\log N+O(1))$ para $N\ge1$.
+2. *Superior.* Con $N=\lfloor L/2\rfloor$: $K\le3$ (pues $\eta\le\omega_k/2$) y $\varepsilon R_N=O(L^3\varepsilon^{1-\log(1+\sqrt2)})\to0$, ya que $\log(1+\sqrt2)<1$. Luego $D_\varepsilon\le(1+o(1))e^{-p(\log L+O(1))}$. Para $c>1$ y
+   $\eta=\eta_c:=\frac{c\,\pi\log(1/\delta)}{\beta\log L}$ se tiene $p\log L=c\log(1/\delta)$ y $p\to0$, de modo que $D_\varepsilon\le(1+o(1))\delta^c<\delta$ y $\eta_{\min}\le\eta_c$ para $\varepsilon$ pequeño.
+3. *Inferior.* Con $N=\lceil L\rceil$: $\operatorname{arsinh}(\cdot)\le L+O(1)$ y $\eta/\omega_N\le\frac p{2N}$, luego $\tau_N\eta=O(p)$ y $D_\varepsilon\ge e^{-p\log L-O(p)}$. Para $c<1$ y **todo** $\eta\in(0,\eta_c]$,
+   $p\log L\le c\log(1/\delta)$ y $p\le p(\eta_c)\to0$, así que $D_\varepsilon\ge\delta^c(1-o(1))>\delta$ uniformemente. Por tanto $\eta_{\min}\ge\eta_c$.
+Se hace $c\to1$. (No se ha usado monotonía de $D_\varepsilon$ en $\eta$.) $\square$
+
+### Teorema 1E (número de frecuencias útiles) `[DEM]`
+
+En las condiciones de 1C, sea $N_M(\varepsilon)$ el menor cardinal de $W\subset\Omega_\beta$ con $\Delta_\varepsilon(W;\mathbb R)\le M\,\Delta_\varepsilon(\Omega_\beta;\mathbb R)$. Para todo $M>\bigl(\frac e2\log(3+2\sqrt2)\bigr)^p$ existe $c=c(M)>0$ con
+$$c\,L\ \le\ N_M(\varepsilon)\ \le\ \frac{L}{\log(3+2\sqrt2)}\qquad(\varepsilon\ \text{pequeño}),$$
+y la cota inferior vale para todo $M\ge1$. La superior la realizan las primeras frecuencias.
+
+*Demostración.* *Superior.* La regla de 1B(a) solo usa $N$ frecuencias; con la $N$ de la prueba de 1C, $L^pD_\varepsilon(W)\le C_*(\log(3+2\sqrt2)/(1-\delta))^p+o(1)$, menor que $M\,C_*(2/e)^p(1-o(1))$ para $\delta$ pequeño.
+*Inferior.* Sea $|W|=n$. Por monotonía en $\varepsilon$ y 1A, $D_\varepsilon(W;\mathbb R)\ge D_0(W;\mathbb R)=q_W=\prod_{i\omega_k\in W}t_k$, $t_k=\left|\frac{k+\kappa-x}{k+\kappa+x}\right|\in(0,1)$. Como
+$t_k=1-\frac pk+O(k^{-2})$ y $t_k^2=1-\frac{4\xi s_k}{(s_k+\xi)^2+y^2}$, $t_k$ es creciente para $k\ge k_0$. Entonces $q_W\ge\prod_{k<k_0}t_k\cdot\prod_{k_0\le k<k_0+n}t_k=q_{k_0+n}\ge c_1n^{-p}$ para $n\ge1$. Si además
+$D_\varepsilon(W)\le M\,D_\varepsilon(\Omega_\beta)\le C_2ML^{-p}$, queda $n\ge(c_1/(C_2M))^{1/p}L$. $\square$
+
+### 1.5 Qué no dice el Teorema 1
+
+* **La cota inferior exige $S=\mathbb R$.** Para $S=[-W,W]$ solo se afirma la superior; con $W$ fijo y $\varepsilon\to0$ la ley cambia (régimen B1). El ajuste con $W=100$ es `[NUM]`.
+* **Las constantes de 1C no coinciden:** su cociente es $\bigl(\frac e2\log(3+2\sqrt2)\bigr)^p\approx2{,}40^{\,p}$. El límite exacto, si existe, queda `[CONJ]`; el problema de equilibrio con restricción sugiere cuál es.
+* **Modelo de ruido:** $\varepsilon$ acota $|y_k-G(i\omega_k)|$ de forma absoluta y uniforme en $k$. Con otro peso cambian las constantes; un ruido relativo $\propto1/\omega_k$ exige repetir 1B.
+* **Frecuencia bosónica cero:** $z=0\in S$ no es un dato admisible del modelo y se excluye.
