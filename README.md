@@ -16,7 +16,7 @@ La especificación que gobierna el proyecto es [`HERGLOTZ_OR_PROMPT.pdf`](HERGLO
 |---|---|---|
 | 0 | Auditoría de `BO_Big` y prioridad científica | **Cerrada** (2026-12-23) |
 | 1 | Laboratorio de alta precisión y falsación | **Cerrada** (2026-12-23), GO para los Pilares A, B y D |
-| 2 | Teoría rigurosa y auditoría adversarial | **en curso**: Teorema 1 demostrado (`docs/THEORY.md` §1) |
+| 2 | Teoría rigurosa y auditoría adversarial | **en curso**: Teoremas 1 y 2 demostrados (`docs/THEORY.md` §1–§2) |
 | 3 | Lean 4.20 + Mathlib v4.20.0 | pendiente |
 | 4 | Validación computacional congelada | pendiente |
 | 5 | Manuscrito y revisión adversarial #2 | pendiente |

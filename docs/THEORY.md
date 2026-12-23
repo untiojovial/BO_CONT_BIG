@@ -318,3 +318,145 @@ $D_\varepsilon(W)\le M\,D_\varepsilon(\Omega_\beta)\le C_2ML^{-p}$, queda $n\ge(
 * **Las constantes de 1C no coinciden:** su cociente es $\bigl(\frac e2\log(3+2\sqrt2)\bigr)^p\approx2{,}40^{\,p}$. El límite exacto, si existe, queda `[CONJ]`; el problema de equilibrio con restricción sugiere cuál es.
 * **Modelo de ruido:** $\varepsilon$ acota $|y_k-G(i\omega_k)|$ de forma absoluta y uniforme en $k$. Con otro peso cambian las constantes; un ruido relativo $\propto1/\omega_k$ exige repetir 1B.
 * **Frecuencia bosónica cero:** $z=0\in S$ no es un dato admisible del modelo y se excluye.
+
+---
+
+## §2. Teorema 2: ventana continua y espectro multibanda (Pilar A)
+
+### 2.0 Planteamiento y enunciado
+
+* $K=\bigcup_{k=1}^g[a_k,b_k]\subset\mathbb R$, intervalos compactos disjuntos no degenerados; $r_0\in\mathbb R\setminus K$; $S=\{r_0\}\cup K$; objetivo $F=\mathbf 1_{\{r_0\}}$ (continua en $S$), es decir $\mu(\{r_0\})$.
+* $\Omega=\{i\omega:\omega_1\le\omega\le\omega_2\}$, $0<\omega_1<\omega_2\le\infty$. $E$ es la clausura de $\Omega\cup\bar\Omega$ en la esfera $\hat{\mathbb C}$: dos arcos si $\omega_2<\infty$, uno solo que pasa por $\infty$ si $\omega_2=\infty$.
+* $D=\hat{\mathbb C}\setminus K$, con función de Green $g(z,\zeta)$. $w(z)$ es la medida armónica de $E$ en $D\setminus E$: $w=1$ en $E$, $w=0$ en $K$.
+  $$\gamma:=w(r_0)\in(0,1).$$
+* *Medida de equilibrio.* $\nu$ es el único múltiplo de masa $1$ de la medida de carga $\frac1{2\pi}(|\partial_{n_+}w|+|\partial_{n_-}w|)\,ds$ en $E$, y $V>0$ el factor correspondiente. Entonces
+  $$\int g(z,\zeta)\,d\nu(\zeta)=V\,w(z)\qquad(z\in\hat{\mathbb C}),\tag{2.1}$$
+  porque la diferencia es continua, no tiene salto de derivada normal en $E$ (luego es armónica en $D$ salvo quizá en los extremos de $E$, evitables por ser acotada) y se anula en $K$. $V$ es el módulo del condensador $(K,E)$: $2\pi/V$ es el flujo de $w$. $\nu$ es
+  simétrica por conjugación.
+* $L=\log(1/\varepsilon)$. $C,c>0$ son constantes que dependen solo de $(K,r_0,\Omega)$ y pueden cambiar de línea en línea.
+
+> **Teorema 2** `[DEM]`. Para $0<\varepsilon\le\frac12$:
+> **(a)** $c\,\varepsilon^\gamma\le\Delta_\varepsilon(\Omega;S)\le C\,\varepsilon^\gamma$.
+> **(b)** Un diseño explícito $W_\varepsilon\subset\Omega$ con a lo sumo $\lceil L/(2V)\rceil$ frecuencias y una regla afín explícita (racional, Lema 2.4) cumplen $\Delta_\varepsilon(W_\varepsilon;S)\le C\varepsilon^\gamma$.
+> **(c)** Hay $\kappa\in(0,1)$ tal que **todo** $W\subset\Omega$ finito cumple
+> $$\Delta_\varepsilon(W;S)\ \ge\ c\,\varepsilon^{\gamma}\,\exp\bigl(\kappa\,(L-2V|W|)_+\bigr).$$
+> En consecuencia, para cada $M$ suficientemente grande el menor número de frecuencias con $\Delta_\varepsilon(W)\le M\varepsilon^\gamma$ es $\dfrac{1}{2V}\log\dfrac1\varepsilon+O_M(1)$, y ningún diseño con $o(\log\frac1\varepsilon)$ frecuencias alcanza el orden $\varepsilon^\gamma$.
+
+*Convenio.* La especificación escribe $M(\Omega,S)$ para la constante de compresión; aquí $M(\Omega,S)=\frac1{2V}$, que para $g=1$ es la $M$ de `BO_Big` (2.7).
+
+### Lema 2.1 (uniformización por cuantiles) `[DEM]`
+
+Sea $\sigma$ la medida del arcoseno en $[-1,1]$, $d\sigma=\frac{dx}{\pi\sqrt{1-x^2}}$.
+*(Acotado)* Si $\omega_2<\infty$ hay $Z$ analítica en un entorno complejo de $[-1,1]$, inyectiva en él, con $Z'\ne0$, $Z([-1,1])=\Omega$ y $Z_*\sigma=2\nu|_\Omega$.
+*(Semirrecta)* Si $\omega_2=\infty$ hay $Z$ meromorfa e inyectiva en un entorno de $[-1,1]$, con valores en $\hat{\mathbb C}$, con $Z([-1,1])=E$, $Z_*\sigma=\nu$, $Z(-x)=\overline{Z(x)}$ para $x$ real, y un único polo, simple, en $x=0$.
+
+*Demostración.* Trabajamos en una carta local de la esfera. Junto a un punto interior del arco $E$ (analítico), $w$ se extiende analíticamente desde cada lado por reflexión, y la densidad de $\nu$ es analítica real; es positiva por el lema de Hopf.
+En un extremo $e$, sea $s$ la coordenada con $z-e=c_0s^2$ que lleva el complemento local del arco al semiplano $\operatorname{Im}s>0$ y el arco al eje real, con sus dos lados en $s>0$ y $s<0$. $w(s)$ es armónica en un semidisco y vale $1$ en el diámetro: se extiende por
+reflexión, y $a(s)=|\partial_nw|$ es analítica real y positiva en $s=0$ (Hopf). La carga del arco es $\propto(a(s)+a(-s))\,ds$, $s>0$, con densidad par. Luego la fracción de masa $t(s)$ desde $e$ es analítica e **impar** en $s$ con $t'(0)>0$; $s$ es analítica impar en $t$,
+y $z=e+c_0s^2$ es analítica **par** en $t$, con segunda derivada no nula. Así, la función cuantil $t\mapsto z(t)$, $t\in[0,1]$, se extiende a una función analítica real en $\mathbb R$, par y de periodo $2$. Una función analítica par de periodo $2\pi$ en $\theta=\pi t$ es función
+analítica de $x=\cos\theta$ en un entorno de $[-1,1]$; esa función es $Z$, y $Z_*\sigma$ es la masa de cuantiles. $Z'\neq0$: en el interior porque $dz/dt\ne0$; en $\pm1$ porque la segunda derivada en $t$ no se anula. Con $Z$ inyectiva en $[-1,1]$ y $Z'\ne0$, es inyectiva en un entorno.
+La simetría $Z(-x)=\overline{Z(x)}$ es la de $\nu$; entonces $x=0$ corresponde a $\infty$, y el polo es simple porque $Z$ es un difeomorfismo local con valores en la esfera. $\square$
+
+*Nodos.* Dado $n\ge1$: en el caso acotado, $m=n$, $x_j=\cos\frac{(2j-1)\pi}{2n}$, $z_j=Z(x_j)$, $1\le j\le n$. En la semirrecta, $m=2n$, $x_j=\cos\frac{(2j-1)\pi}{4n}$; los $2n$ puntos $Z(x_j)$ son $n$ pares conjugados, y $z_1,\dots,z_n$ son los de $\Omega$. En ambos casos el conjunto
+$\mathcal Z_n=\{z_j,\bar z_j\}$ tiene $N=2n$ puntos finitos y distintos. Sea $|B_n(z)|=\exp\bigl(-\sum_{\zeta\in\mathcal Z_n}g(z,\zeta)\bigr)$ (uniforme, aunque $B_n$ pueda no serlo).
+
+### Lema 2.2 (discretización con error exponencialmente pequeño) `[DEM]`
+
+Uniformemente cuando $n\to\infty$:
+(i) para $x\in[-1,1]$, $|B_n(Z(x))|=e^{-NV}\,|2T_m(x)|\,\bigl(1+O(e^{-cn})\bigr)$, con $T_m$ el polinomio de Chebyshev;
+(ii) en compactos de $\hat{\mathbb C}\setminus E$, $|B_n(z)|=e^{-NV\,w(z)}\bigl(1+O(e^{-cn})\bigr)$;
+(iii) $\lim_{x\to x_j}\frac{|B_n(Z(x))|}{|x-x_j|}=\frac{2m\,e^{-NV}}{\sqrt{1-x_j^2}}\bigl(1+O(e^{-cn})\bigr)$.
+
+*Demostración.* *Cuadratura.* Si $f$ es analítica y acotada en una elipse de Bernstein fija, $f=\sum_l\hat f_lT_l$ con $|\hat f_l|\le C\rho^{-l}$, y $\frac1m\sum_{j}f(x_j)-\int f\,d\sigma=\sum_{k\ge1}(-1)^k\hat f_{2km}$, de tamaño $O(\rho^{-2m})$.
+*Núcleo.* Sea $\Gamma(x,y)=g(Z(x),Z(y))+\log|x-y|$. Es analítica real en un entorno de $[-1,1]^2$: fuera de la diagonal lo es $g$; cerca de ella, $g(z,\zeta)+\log|z-\zeta|$ (en cartas) es continua en el par (es $\int\log|z-t|\,d\omega_\zeta(t)$ más una función de $\zeta$) y armónica en cada variable, luego anula el laplaciano total y es analítica
+real, y $\log\bigl|\frac{Z(x)-Z(y)}{x-y}\bigr|$ también lo es por ser $Z$ inyectiva con $Z'\ne0$. Por compacidad, la extensión en $y$ vale en una elipse fija para todo $x$.
+Como $\prod_j(x-x_j)=2^{1-m}T_m(x)$ y $\int\log|x-y|\,d\sigma(y)=-\log2$ en $[-1,1]$,
+$$\sum_jg(Z(x),Z(x_j))=\sum_j\Gamma(x,x_j)-\log|2T_m(x)|+m\log2=m\!\int\!g(Z(x),Z(y))\,d\sigma(y)-\log|2T_m(x)|+O(me^{-cm}).$$
+En la semirrecta $m=N$, $Z_*\sigma=\nu$ y (2.1) da $m\int g\,d\sigma=NV$. En el caso acotado $m\int g\,d\sigma=N\int_\Omega g\,d\nu$, y los nodos conjugados aportan $N\int_{\bar\Omega}g\,d\nu+O(me^{-cm})$, porque $g(Z(x),\overline{Z(y)})$ es analítica en $[-1,1]^2$; la suma es $NV$. Esto es (i). (iii) es (i) dividido por
+$|x-x_j|$, con $|T_m'(x_j)|=m/\sqrt{1-x_j^2}$. (ii) es la misma cuadratura aplicada a $y\mapsto g(z,Z(y))$, analítica para $z\notin E$. $\square$
+
+### Lema 2.3 (función de módulo constante por bandas con periodos enteros) `[DEM]`
+
+Sea $\mathcal Z\subset D$ un conjunto finito, de $N$ puntos, simétrico por conjugación y con $r_0,\infty\notin\mathcal Z$. Existen $h$ analítica en $D$, reales $c_1,\dots,c_g$ con $\max c_k=0$, y $C_K$ (dependiente solo de $K$) tales que: los ceros de $h$ son los puntos de $\mathcal Z$, simples; $h(\bar z)=\overline{h(z)}$; $|h|$ es
+continua hasta $K$ y vale $e^{c_k}$ en $[a_k,b_k]$; y
+$$e^{-C_K}\,|B|\le|h|\le|B|\le1\ \text{ en }D,\qquad |B|=e^{-\sum_{\zeta\in\mathcal Z}g(\cdot,\zeta)}.$$
+
+*Demostración.* Sean $\omega_k$ la medida armónica de $[a_k,b_k]$ en $D$ y $v_c=\sum_kc_k\omega_k$. Se busca $\log|h|=\log|B|+v_c$. El conjugado armónico de $\log|B|+v_c$ varía al rodear $[a_k,b_k]$ en $-2\pi\bigl(\sum_\zeta\omega_k(\zeta)+P_k(c)\bigr)$, con $P$ lineal, $\sum_kP_k=0$ y
+$\sum_kc_kP_k(c)=\pm\frac1{2\pi}\int_D|\nabla v_c|^2$. El núcleo de $P$ son los $c$ constantes, así que $P$ es sobreyectiva sobre $\{\sum P_k=0\}$, con inversa acotada (módulo constantes) por una constante de $K$. Como $\sum_k\sum_\zeta\omega_k(\zeta)=N$, redondeando las sumas parciales se obtienen enteros $M_k$ con
+$\sum M_k=N$ y $|M_k-\sum_\zeta\omega_k(\zeta)|\le1$. Se resuelve $P_k(c)=M_k-\sum_\zeta\omega_k(\zeta)$ y se normaliza $\max c_k=0$; entonces $-C_K\le c_k\le0$ y, por el principio del máximo, $-C_K\le v_c\le0$. Los periodos del argumento son múltiplos de $2\pi$, y $h$ es uniforme.
+$|h(\bar z)|=|h(z)|$ por simetría de los datos, de modo que $\overline{h(\bar z)}=\lambda h(z)$ con $|\lambda|=1$; multiplicando $h$ por una constante unimodular para que $h(r_0)\in\mathbb R\setminus\{0\}$, $\lambda=1$. $\square$
+
+*Observaciones.* Para $g=1$, $M_1=N$, $c_1=0$ y $h$ es un producto de Blaschke. Para $g\ge2$, pedir $c=0$ obligaría a que las sumas de medidas armónicas fuesen enteras (Pell–Abel); aquí no hace falta. Los $\le g$ ceros parásitos de las construcciones clásicas se cambian por las constantes $c_k$, acotadas.
+
+*Valores frontera.* Con la coordenada local $s$ del Lema 2.1, $\log|h|-c_k$ se anula en el eje real, y $h$ se extiende analíticamente en $s$ por reflexión. Luego $h$ tiene valores frontera $h_\pm$ a ambos lados de $K$, continuos hasta los extremos, y $h_-=\overline{h_+}$.
+
+### Lema 2.4 (regla racional explícita) `[DEM]`
+
+Sea $h$ la del Lema 2.3 y $h=h(\infty)+\sum_kh^{(k)}$ su descomposición de Laurent–Cauchy, con $h^{(k)}$ analítica fuera de $[a_k,b_k]$ y nula en $\infty$. Entonces
+$$R:=\frac1h+\sum_{k=1}^ge^{-2c_k}h^{(k)}\qquad\text{es racional, real en }\mathbb R,\qquad R(z)=R(\infty)+\sum_{\zeta\in\mathcal Z}\frac{1}{h'(\zeta)\,(z-\zeta)},$$
+con $\sup_K|R|\le C_K$ y $\sup_{D}|R-\frac1h|\le C_K$.
+
+*Demostración.* Sean $\Gamma_k$ contornos fijos y disjuntos alrededor de las bandas. Fuera de $\Gamma_k$, $h^{(k)}$ es una integral de Cauchy sobre un contorno interior a $\Gamma_k$, acotada por una constante de $K$ porque $|h|\le1$; dentro, $h^{(k)}=h-h(\infty)-\sum_{l\ne k}h^{(l)}$ también. Así $\|h^{(k)}\|_\infty\le C_K$, y con $|c_k|\le C_K$ salen las
+dos cotas (en $K$, $|1/h_\pm|=e^{-c_k}$). En el interior de $[a_k,b_k]$, $\frac1{h_\pm}=\frac{\overline{h_\pm}}{|h_\pm|^2}=e^{-2c_k}h_\mp$, y $h^{(k)}_\pm=h_\pm-(\text{analítica})$, luego
+$$\frac1{h_\pm}+e^{-2c_k}h^{(k)}_\pm=e^{-2c_k}(h_++h_-)-(\text{analítica})$$
+no salta. $R$ es continua a través de las bandas, luego analítica allí (Morera), con singularidades evitables en los $2g$ extremos por ser acotada. Es meromorfa en $\hat{\mathbb C}$, con los polos simples de $1/h$. La simetría es la de $h$. $\square$
+
+### 2.5 Demostración de (a)-superior y (b)
+
+*Ceros.* En el caso acotado, $\mathcal Z=\mathcal Z_n$. En la semirrecta se quita de $\mathcal Z_n$ el par de mayor frecuencia, $\pm x_*$ con $x_*=\min|x_j|=\sin\frac{\pi}{4n}$ ($n\ge2$); quedan $n-1$ frecuencias. Sea $h$ la del Lema 2.3 para $\mathcal Z$.
+
+*Residuos:* $\sum_{\zeta\in\mathcal Z}\frac1{|h'(\zeta)|}\le Ce^{NV}$. Acotado: $|h'(z_j)|\,|Z'(x_j)|\ge e^{-C_K}\frac{2me^{-NV}}{\sqrt{1-x_j^2}}(1+o(1))\ge c\,m\,e^{-NV}$ por el Lema 2.2(iii); hay $2m$ términos y $|Z'|\le C$. Semirrecta: quitar el par multiplica $|B_n|$ por
+$e^{g(\cdot,Z(x_*))+g(\cdot,Z(-x_*))}$, que en $Z(x)$ es comparable a $|x^2-x_*^2|^{-1}$ (pues $e^{-\Gamma}$ está acotada por arriba y por abajo), y $|x_j^2-x_*^2|\le x_j^2$. Con $|Z'(x_j)|\le C/x_j^2$ (polo simple),
+$$\frac1{|h'(\zeta_j)|}\le|Z'(x_j)|\cdot\frac{C\,|x_j^2-x_*^2|\,e^{NV}}{m}\le\frac{C\,e^{NV}}m .$$
+
+*Valor en $r_0$.* $|h(r_0)|\le|B(r_0)|\le Ce^{-NV\gamma}$ por el Lema 2.2(ii) (el par quitado solo cuesta un factor acotado, porque $g(r_0,\cdot)$ es acotada en $E$). Luego $|R(r_0)|\ge ce^{NV\gamma}-C_K$.
+
+*Regla.* $R/R(r_0)$ vale $1$ en $r_0$, y en $K$ es $\le C_K/|R(r_0)|$. Como $R(r)=R(\infty)-\operatorname{Re}\sum_j\frac{2/h'(z_j)}{z_j-r}$ para $r$ real, el Lema 1.1(ii) da
+$$\tfrac12\Delta_\varepsilon(\{z_j\};S)\le E_\varepsilon\le\frac{1}{|R(r_0)|}\Bigl(C_K+\varepsilon\sum_{\zeta\in\mathcal Z}\frac1{|h'(\zeta)|}\Bigr)\le\frac{C\,(1+\varepsilon e^{NV})}{c\,e^{NV\gamma}-C_K}.$$
+Con $n=\lceil L/(2V)\rceil$, $\varepsilon^{-1}\le e^{NV}\le e^{2V}\varepsilon^{-1}$, y el miembro derecho es $\le C\varepsilon^\gamma$ para $\varepsilon\le\varepsilon_0$. Para $\varepsilon_0\le\varepsilon\le\frac12$ basta $\Delta\le1$ (aumentando $C$). $\square$
+
+### 2.6 Demostración de (a)-inferior
+
+Sea $h$ la del Lema 2.3 para $\mathcal Z_n$ completo, $\varphi(z)=\frac{1}{(z-r_0)\sqrt{(z-a_1)(z-b_1)}}$ (raíz analítica fuera de $[a_1,b_1]$ y $\sim z$ en $\infty$) y $G=c_0\,h\,\varphi$, $c_0>0$. $G$ es analítica en $D\setminus\{r_0\}$, real en $\mathbb R\setminus S$, $O(z^{-2})$ en $\infty$, y sus valores frontera en $K$
+son integrables ($|h|\le1$, y singularidades $|t-a_1|^{-1/2},|t-b_1|^{-1/2}$). La fórmula de Cauchy, contrayendo contornos alrededor de $K$, da
+$$G(z)=\int\frac{d\sigma(t)}{z-t},\qquad\sigma=m\,\delta_{r_0}-\tfrac1\pi\operatorname{Im}G_+(t)\,dt|_K,\qquad |m|=\frac{c_0|h(r_0)|}{\sqrt{(r_0-a_1)(r_0-b_1)}} .$$
+$\sigma$ es real, $\sigma(S)=\lim zG(z)=0$, y $\|\sigma\|\le C c_0$; se fija $c_0$ (independiente de $n$) con $\|\sigma\|\le2$. Por el paso 1 de la prueba del Lema 0.1, $\sigma$ (o $-\sigma$) es diferencia de dos probabilidades en $S$. En $E$, $\varphi$ es acotada, y por los Lemas 2.2(i) y 2.3, $|G|\le C|B_n|\le C_1e^{-NV}$.
+Con $n=\lceil(L+\log C_1)/(2V)\rceil$ (tomando $C_1\ge1$), $|G_\sigma|\le\varepsilon\le2\varepsilon$ en $\Omega$, y
+$$\Delta_\varepsilon(\Omega;S)\ge|m|\ge c\,|B_n(r_0)|\ge c\,e^{-NV\gamma}\ge c\,\varepsilon^\gamma ,$$
+para $\varepsilon$ pequeño por el Lema 2.2(ii), y para $\varepsilon\le\frac12$ por monotonía en $\varepsilon$, reduciendo $c$. $\square$
+
+### 2.7 Demostración de (c)
+
+Sean $W\subset\Omega$, $|W|=n$, $N=2n$ y $\Delta=\Delta_\varepsilon(W;S)$. Si $\Delta\ge\frac12$ basta $\kappa\le\gamma$ y $c\le\frac12$. Sea $\Delta<\frac12$.
+1. *Regla casi óptima.* Por el Lema 0.1 ($S$ compacto) hay $c_*\in\mathbb R$ y $\gamma_j$ con $\|F-c_*-\operatorname{Re}\sum_j\frac{\gamma_j}{z_j-\cdot}\|_{C(S)}+\varepsilon\sum|\gamma_j|\le\Delta$ (el ínfimo es $\Delta/2>0$, por (a)). Sea $P(z)=c_*+\frac12\sum_j\bigl(\frac{\gamma_j}{z_j-z}+\frac{\bar\gamma_j}{\bar z_j-z}\bigr)$ y $\hat P=P/\Delta$. Entonces
+   $|\hat P(r_0)|\ge\frac1{2\Delta}$, $|\hat P|\le1$ en $K$, y la suma de los módulos de los residuos es $\le1/\varepsilon$. Evaluando en un punto de $K$, $|c_*|/\Delta\le1+\frac{1}{\varepsilon\operatorname{dist}(K,\Omega)}\le\frac C\varepsilon$.
+2. *Dos mayorantes.* Sea $u=\log|\hat P|$ y $U=\sum_{\zeta\in W\cup\bar W}g(\cdot,\zeta)$. $u-U$ es subarmónica en $D$ (los polos son a lo sumo simples) y $\le0$ en $K$: $u\le U$. Por otra parte, en $D'=D\setminus E$,
+   $$u(r_0)\le\int_Eu\,d\omega,\tag{2.2}$$
+   con $\omega$ la medida armónica desde $r_0$ en $D'$ restringida a $E$ (ambos lados sumados), de masa $\gamma$. *Justificación:* el único obstáculo son los polos $\zeta_1,\dots,\zeta_N\in E$, donde $u$ no está acotada por arriba.
+   Fuera de ellos $u$ es continua (con valores en $[-\infty,\infty)$) hasta $\partial D'$, y cerca de $\zeta_j$, $u\le C'+\log\frac1{|z-\zeta_j|}$ ($C'$ puede depender de $\hat P$). Sea $s_j(z)=\int_{\partial D'}\min(1,|t-\zeta_j|)^{-1/4}d\omega_z(t)$: es armónica y positiva en $D'$,
+   finita porque $\omega_z$ tiene densidad con singularidades a lo sumo $|t-e|^{-1/2}$. Si $\varrho=|z-\zeta_j|$ es pequeño, $\omega_z\{|t-\zeta_j|\le3\varrho\}\ge c$, por ser $E$ conexo cerca de $\zeta_j$, y $s_j(z)\ge c\varrho^{-1/4}$. Para $T,\delta>0$, la función
+   $u-\int\max(u,-T)\,d\omega_z-\delta\sum_js_j$ es subarmónica en $D'$ y su límite superior es $\le0$ en todo punto de $\partial D'$ (en $\zeta_j$, porque $\varrho^{-1/4}$ domina a $\log\frac1\varrho$). Por el principio del máximo es $\le0$; se hace $\delta\downarrow0$ y $T\uparrow\infty$. Así $u(r_0)\le\int_{\partial D'}u\,d\omega_{r_0}$, y la parte de $K$ es $\le0$.
+3. *Los residuos limitan $u$ en media.* Sea $u=L+p_+-q$ en $E$, con $p_+=(u-L)_+$, $q=(u-L)_-$. Afirmamos $\int_Ep_+\,d\omega\le C$ y $\int_Ep_+\,d\nu\le C$. En $z=it$, $\varepsilon\hat P$ es una constante acotada más dos sumas $\sum_j\frac{\alpha_j}{t-t_j}$ con $t_j$ real y $\sum|\alpha_j|\le1$. Para $\alpha_j>0$ la igualdad de Boole da
+   $|\{t:|\sum\frac{\alpha_j}{t-t_j}|>\lambda\}|=\frac2\lambda\sum\alpha_j$; separando partes real, imaginaria y signos, $|\{|\varepsilon\hat P|>\lambda\}|\le\frac C\lambda$ para $\lambda\ge C$. Las densidades de $\omega$ y $\nu$ respecto de $dt$ están en $L^{3/2}(dt)$: son $O(t^{-2})$ en $\infty$, y en los extremos, de tipo raíz inversa. Por Hölder,
+   $\omega(A)+\nu(A)\le C|A|^{1/3}$, e $\int p_+\,d\omega=\int_0^\infty\omega\{\varepsilon|\hat P|>e^s\}ds\le C$; igual para $\nu$.
+4. *Balance.* Las densidades de $\omega$ y de $\nu$ son comparables, $\omega\ge\kappa_0\nu$ con $\kappa_0>0$: en la coordenada $s$ del Lema 2.1 ambas son continuas y positivas hasta los extremos (Hopf). Integrando $u\le U$ contra $\nu$ y usando (2.1) con $w=1$ en $W\cup\bar W\subset E$,
+   $$L-\int q\,d\nu\le\int_Eu\,d\nu\le\int_EU\,d\nu=\sum_{\zeta}V\,w(\zeta)=NV,$$
+   es decir $\int q\,d\nu\ge(L-NV)_+$. Con (2.2) y 3,
+   $$\log\frac1{2\Delta}\le u(r_0)\le L\gamma+C-\int q\,d\omega\le L\gamma+C-\kappa_0(L-2nV)_+ .$$
+   Esto es (c) con $\kappa=\min(\kappa_0,\gamma)$; $\kappa_0\le\gamma<1$ porque $\omega(E)=\gamma$ y $\nu(E)=1$.
+5. *Recuento.* Si $\Delta_\varepsilon(W)\le M\varepsilon^\gamma$, entonces $n\ge\frac{L}{2V}-C(M)$; (b) da $n\le\lceil\frac L{2V}\rceil$ para $M\ge C$. $\square$
+
+### 2.8 El caso $g=1$ recupera el Teorema 13 de `BO_Big` `[DEM]`
+
+Sean $r_0=0$, $K=[a,b]$ con $a>0$, $\Omega=\{i\omega:\omega\ge\omega_{\min}\}$. La sustitución $z=\omega_{\min}\sinh v$, $t=\tanh v=z/\sqrt{z^2+\omega_{\min}^2}$ lleva $\mathbb C\setminus E$ (banda $|\operatorname{Im}v|<\frac\pi2$) conformemente sobre $\hat{\mathbb C}\setminus\{t\in\mathbb R:|t|\ge1\}$, $K$ a $[t_a,t_b]\subset(0,1)$ y $0$ a $0$.
+El dominio $D'$ se convierte en $\hat{\mathbb C}$ menos dos cortes reales, $[t_a,t_b]$ y $\{|t|\ge1\}\cup\{\infty\}$. La integral de $\frac{dt}{\sqrt{(1-t^2)(t_a-t)(t_b-t)}}$ lleva el semiplano superior a un rectángulo cuyos lados opuestos son los dos cortes; la medida armónica es la coordenada lineal entre ellos. Por tanto
+$$\gamma=\frac{\int_0^{t_a}\frac{dt}{\sqrt{(1-t^2)(t_a-t)(t_b-t)}}}{\int_{-1}^{t_a}\frac{dt}{\sqrt{(1-t^2)(t_a-t)(t_b-t)}}}=\frac{F(\phi|\lambda)}{K(\lambda)},$$
+con $\sin^2\theta=\frac{(t_a-t)(1+t_b)}{(t_b-t)(1+t_a)}$, que es la expresión de `BO_Big`. El rectángulo tiene lados en razón $K(1-\lambda):K(\lambda)$, y el flujo de $w$ es $2K(1-\lambda)/K(\lambda)=2\pi/V$; luego $\frac1{2V}=\frac{K(1-\lambda)}{2\pi K(\lambda)}=M$. $\square$
+
+*Qué añade el Teorema 2 para $g=1$.* `BO_Big` 13(iii) da $n\ge\frac{\gamma}{2h(\omega_{\min})}L-C''$, menor que el número de su diseño. (c) da $n\ge\frac{L}{2V}-C$: su diseño es óptimo salvo un número acotado de frecuencias. (`BO_Big` lee $zG_\mu(z)$ en vez de $G_\mu(z)$. Eso no cambia ni $\gamma$ ni el recuento: $|zG_\sigma|\le2\varepsilon$ implica $|G_\sigma|\le2\varepsilon/\omega_{\min}$, y el par de 2.6 cumple también $|zG_\sigma|\le Ce^{-NV}$ en $E$ porque $G_\sigma=O(z^{-2})$. Que $\gamma/2h(\omega_{\min})<1/2V$ se ve en (2.1): $V\gamma=\int g(0,\zeta)\,d\nu<\max_Eg(0,\cdot)=h(\omega_{\min})$.)
+
+### 2.9 Qué no dice el Teorema 2
+
+* Las constantes $c,C,\kappa$ no son explícitas y degeneran si $\omega_1\to0$, si $r_0$ se acerca a $K$, si se cierra una brecha o si $K$ deja de ser acotado.
+* La especificación pedía $\Omega$ compacto regular simétrico y $S_{\rm bg}$ compacto regular cualesquiera. Aquí se demuestra para $\Omega$ un segmento o semirrecta del eje imaginario y $S_{\rm bg}$ una unión finita de intervalos. El caso general **no se demuestra**.
+* No se afirma que $\varepsilon^{-\gamma}\Delta_\varepsilon$ converja; los datos de la Fase 1 oscilan.
