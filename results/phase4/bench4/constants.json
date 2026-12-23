@@ -1,0 +1,125 @@
+{
+ "mode": "final",
+ "protocol_sha256": "9fd330ce57f0ecf1e49d914263b8dfc29e7df94220886c0aacfd05efffe2b0e0",
+ "seed": 20261223,
+ "rows": [
+  {
+   "quantity": "C_*, beta=8, eta=0.5, E0=0.75",
+   "value": "0.980487814126515191729106807402245227338618347204063927977609",
+   "check": "0.980487814126515191729106807402245227338618347202455804319497",
+   "rel_diff": "1.64e-48",
+   "digits": 47,
+   "method": "Gamma functions / extrapolated product, 262144 factors",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "q_12, beta=8, eta=0.5, E0=0.75",
+   "value": "0.0412798517686311151926463596547760247487975530889892459175554",
+   "check": "0.0412798517686311151926463596547760247487975530889892459175554",
+   "rel_diff": "3.19e-80",
+   "digits": 79,
+   "method": "Gamma functions / product",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "limit constant of L^p D, beta=8, eta=0.5, E0=0.75",
+   "value": "1.74240770708722262074714831127472608500524741793777448932316",
+   "check": "1.74240770708722262074714831127472608500524741793491672095983",
+   "rel_diff": "1.64e-48",
+   "digits": 47,
+   "method": "closed form / extrapolated product and quadrature",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "C_*, beta=20, eta=0.25, E0=0",
+   "value": "0.205698347030345973459828213627088646957233510242788270781349",
+   "check": "0.205698347030345973459828213627088646957233510242786550143841",
+   "rel_diff": "8.36e-51",
+   "digits": 50,
+   "method": "Gamma functions / extrapolated product, 262144 factors",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "q_12, beta=20, eta=0.25, E0=0",
+   "value": "0.00394427459468853972546560974996288013757233857968431811615697",
+   "check": "0.00394427459468853972546560974996288013757233857968431811615697",
+   "rel_diff": "1.25e-80",
+   "digits": 79,
+   "method": "Gamma functions / product",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "limit constant of L^p D, beta=20, eta=0.25, E0=0",
+   "value": "0.422051337050597920813275745785531027201341887866821206465959",
+   "check": "0.422051337050597920813275745785531027201341887866817676066365",
+   "rel_diff": "8.36e-51",
+   "digits": 50,
+   "method": "closed form / extrapolated product and quadrature",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "C_*, beta=5, eta=1, E0=-2.5",
+   "value": "3.06598944707276522207266106766714402585832307812841952235938",
+   "check": "3.06598944707276522207266106766714402585832307284579663849414",
+   "rel_diff": "1.72e-45",
+   "digits": 44,
+   "method": "Gamma functions / extrapolated product, 262144 factors",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "q_12, beta=5, eta=1, E0=-2.5",
+   "value": "0.0575323535377997947278678311089855781869377252013873455453782",
+   "check": "0.0575323535377997947278678311089855781869377252013873455453782",
+   "rel_diff": "5.73e-81",
+   "digits": 80,
+   "method": "Gamma functions / product",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "limit constant of L^p D, beta=5, eta=1, E0=-2.5",
+   "value": "6.29078922704801252775659469607534885621190415460172519524245",
+   "check": "6.29078922704801252775659469607534885621190414376285320887448",
+   "rel_diff": "1.72e-45",
+   "digits": 44,
+   "method": "closed form / extrapolated product and quadrature",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "Lemma 1.5, y=0.4",
+   "value": "2.07647308171290490170072128529905800480106815112817879471425",
+   "check": "2.07647308171290490170072128529905800480106815112817879471425",
+   "rel_diff": "0.0",
+   "digits": 80,
+   "method": "closed form / quadrature",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "Lemma 3.1, y=0.4",
+   "value": "3.69016861411806721532740076140052568532184354850781079238601",
+   "check": "3.69016861411806721532740076140052568532184354850781079238601",
+   "rel_diff": "1.14e-81",
+   "digits": 80,
+   "method": "closed form / quadrature",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "Lemma 1.5, y=1.5",
+   "value": "3.14159265358979323846264338327950288419716939937510582097494",
+   "check": "3.14159265358979323846264338327950288419716939937510582097494",
+   "rel_diff": "0.0",
+   "digits": 80,
+   "method": "closed form / quadrature",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "Lemma 3.1, y=1.5",
+   "value": "4.93480220054467930941724549993807556765684970362039531320667",
+   "check": "4.93480220054467930941724549993807556765684970362039531320667",
+   "rel_diff": "0.0",
+   "digits": 80,
+   "method": "closed form / quadrature",
+   "kind": "NUM"
+  }
+ ],
+ "seconds": 29.2
+}

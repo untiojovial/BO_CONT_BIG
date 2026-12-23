@@ -1,0 +1,26 @@
+{
+ "mode": "final",
+ "protocol_sha256": "9fd330ce57f0ecf1e49d914263b8dfc29e7df94220886c0aacfd05efffe2b0e0",
+ "seed": 20261223,
+ "rows": [
+  {
+   "quantity": "Delta, gapless, eps=1e-4",
+   "value": "0.0950019589945852914664865948336658285196031722423993205115413",
+   "check": "0.0950019589945852914664865948336658285196031720657056231370078",
+   "rel_diff": "1.86e-45",
+   "digits": 44,
+   "method": "certified upper bound / certified lower bound",
+   "kind": "ARB"
+  },
+  {
+   "quantity": "Delta, gapless, eps=1e-8",
+   "value": "0.0340166986170863150757475802482424366616777706072879304640714",
+   "check": "0.0340166986170863150757475802482424366616777705417590136853765",
+   "rel_diff": "1.93e-45",
+   "digits": 44,
+   "method": "certified upper bound / certified lower bound",
+   "kind": "ARB"
+  }
+ ],
+ "seconds": 20.2
+}

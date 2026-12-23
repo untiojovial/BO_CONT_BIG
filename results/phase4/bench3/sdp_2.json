@@ -1,0 +1,29 @@
+{
+ "mode": "final",
+ "protocol_sha256": "9fd330ce57f0ecf1e49d914263b8dfc29e7df94220886c0aacfd05efffe2b0e0",
+ "seed": 20261223,
+ "seconds": 0.6,
+ "theta": 0.05,
+ "rows": [
+  {
+   "e": 1,
+   "value": 0.9067766917926203,
+   "status": "optimal"
+  },
+  {
+   "e": 2,
+   "value": 0.28830023949737715,
+   "status": "optimal"
+  },
+  {
+   "e": 3,
+   "value": 0.08347847166827738,
+   "status": "optimal"
+  },
+  {
+   "e": 4,
+   "value": 0.019646667244285782,
+   "status": "optimal"
+  }
+ ]
+}

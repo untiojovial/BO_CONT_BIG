@@ -1,0 +1,26 @@
+{
+ "mode": "final",
+ "protocol_sha256": "9fd330ce57f0ecf1e49d914263b8dfc29e7df94220886c0aacfd05efffe2b0e0",
+ "seed": 20261223,
+ "rows": [
+  {
+   "quantity": "Delta, ray, eps=1e-4",
+   "value": "0.00426888175730983018760113362398789196571838940233815463956826",
+   "check": "0.00426888175730983018760113362398789196571838939618829571476449",
+   "rel_diff": "1.44e-45",
+   "digits": 44,
+   "method": "certified upper bound / certified lower bound",
+   "kind": "ARB"
+  },
+  {
+   "quantity": "Delta, ray, eps=1e-8",
+   "value": "0.0000621586619572064203630913122375078094420486420392486509345275",
+   "check": "0.0000621586619572064203630913122375078094420486419403222317338008",
+   "rel_diff": "1.59e-45",
+   "digits": 44,
+   "method": "certified upper bound / certified lower bound",
+   "kind": "ARB"
+  }
+ ],
+ "seconds": 147.5
+}

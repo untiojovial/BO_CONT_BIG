@@ -1,0 +1,44 @@
+{
+ "mode": "final",
+ "protocol_sha256": "9fd330ce57f0ecf1e49d914263b8dfc29e7df94220886c0aacfd05efffe2b0e0",
+ "seed": 20261223,
+ "rows": [
+  {
+   "quantity": "|log|h| - c_k| on the bands, symmetric",
+   "value": "9.95e-54",
+   "check": "0",
+   "rel_diff": "9.95e-54",
+   "digits": 53,
+   "method": "definition",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "jump of R across the bands, symmetric",
+   "value": "2.44e-53",
+   "check": "0",
+   "rel_diff": "2.44e-53",
+   "digits": 52,
+   "method": "definition",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "residue of R at i 1.0, symmetric (modulus)",
+   "value": "20.0000000000000000000000000000000000000000000000000000000000",
+   "check": "20.0000000000000000000000000000000000000000000000000000000000",
+   "rel_diff": "1.42e-62",
+   "digits": 61,
+   "method": "1/h' / contour integral",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "residue of R at i 3.0, symmetric (modulus)",
+   "value": "60.0000000000000000000000000000000000000000000000000000000000",
+   "check": "60.0000000000000000000000000000000000000000000000000000000000",
+   "rel_diff": "1.18e-63",
+   "digits": 62,
+   "method": "1/h' / contour integral",
+   "kind": "NUM"
+  }
+ ],
+ "seconds": 25.9
+}

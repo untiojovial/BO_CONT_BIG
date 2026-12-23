@@ -1,0 +1,35 @@
+{
+ "mode": "final",
+ "protocol_sha256": "9fd330ce57f0ecf1e49d914263b8dfc29e7df94220886c0aacfd05efffe2b0e0",
+ "seed": 20261223,
+ "rows": [
+  {
+   "quantity": "1/|B'(i w_0)|, frequencies 0.6, 1.9, 4",
+   "value": "3.12217194570135746606334841628959276018099547511312217194570",
+   "check": "3.12217194570135746606334841628959276018099547511312217194570",
+   "rel_diff": "0.0",
+   "digits": 80,
+   "method": "product / contour integral",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "1/|B'(i w_1)|, frequencies 0.6, 1.9, 4",
+   "value": "20.5311355311355311355311355311355311355311355311355311355311",
+   "check": "20.5311355311355311355311355311355311355311355311355311355311",
+   "rel_diff": "3.29e-81",
+   "digits": 80,
+   "method": "product / contour integral",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "1/|B'(i w_2)|, frequencies 0.6, 1.9, 4",
+   "value": "30.4089635854341736694677871148459383753501400560224089635854",
+   "check": "30.4089635854341736694677871148459383753501400560224089635854",
+   "rel_diff": "0.0",
+   "digits": 80,
+   "method": "product / contour integral",
+   "kind": "NUM"
+  }
+ ],
+ "seconds": 0.1
+}

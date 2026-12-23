@@ -1,0 +1,44 @@
+{
+ "mode": "final",
+ "protocol_sha256": "9fd330ce57f0ecf1e49d914263b8dfc29e7df94220886c0aacfd05efffe2b0e0",
+ "seed": 20261223,
+ "rows": [
+  {
+   "quantity": "|log|h| - c_k| on the bands, other",
+   "value": "1.81e-51",
+   "check": "0",
+   "rel_diff": "1.81e-51",
+   "digits": 50,
+   "method": "definition",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "jump of R across the bands, other",
+   "value": "9.1e-51",
+   "check": "0",
+   "rel_diff": "9.1e-51",
+   "digits": 50,
+   "method": "definition",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "residue of R at i 1.0, other (modulus)",
+   "value": "36.2029315820256846977125358547282696923462129649473127774670",
+   "check": "36.2029315820256846977125358547282696923462129649473127774670",
+   "rel_diff": "1.21e-62",
+   "digits": 61,
+   "method": "1/h' / contour integral",
+   "kind": "NUM"
+  },
+  {
+   "quantity": "residue of R at i 3.0, other (modulus)",
+   "value": "95.9960573300099573762636483417364890738690870972909288622821",
+   "check": "95.9960573300099573762636483417364890738690870972909288622821",
+   "rel_diff": "1.34e-63",
+   "digits": 62,
+   "method": "1/h' / contour integral",
+   "kind": "NUM"
+  }
+ ],
+ "seconds": 23.7
+}

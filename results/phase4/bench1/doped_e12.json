@@ -1,0 +1,64 @@
+{
+ "mode": "final",
+ "protocol_sha256": "9fd330ce57f0ecf1e49d914263b8dfc29e7df94220886c0aacfd05efffe2b0e0",
+ "seed": 20261223,
+ "case": "doped",
+ "bands": [
+  [
+   -3.5,
+   -1.5
+  ],
+  [
+   0.8,
+   2.8
+  ]
+ ],
+ "window": [
+  0.5,
+  6
+ ],
+ "e": 12,
+ "gamma": "0.72449190998134401697",
+ "V": "1.1253785658234936068",
+ "delta": "3.1543429225031125539e-9",
+ "certified_lower": "3.1543429225027971196e-9",
+ "certified_upper": "3.1543429225031940979e-9",
+ "log_const": 0.44396563491974916,
+ "n": 14,
+ "ratio": {
+  "equilibrium": 1.7591960428625482,
+  "uniform": 754.9990229304278,
+  "log": 2.1676588599928976,
+  "dense_uniform": 1.0121513970675267,
+  "dense_log": 1.000243823461554,
+  "explicit_rule": 4.437104105838378
+ },
+ "certified": {
+  "equilibrium": true,
+  "uniform": true,
+  "log": true,
+  "dense_uniform": true,
+  "dense_log": true
+ },
+ "monte_carlo": {
+  "equilibrium": {
+   "half_width": 2.7745659722306926e-09,
+   "covered": 1000,
+   "draws": 1000,
+   "rms": 3.6011622326481943e-10,
+   "max": 9.134706324687158e-10,
+   "aligned_noise": 1.8002839805313538e-09,
+   "nodes_used": 13
+  },
+  "dense_uniform": {
+   "half_width": 1.5963405201959303e-09,
+   "covered": 1000,
+   "draws": 1000,
+   "rms": 2.3251108801546772e-10,
+   "max": 7.328309348242357e-10,
+   "aligned_noise": 1.2577964800697681e-09,
+   "nodes_used": 13
+  }
+ },
+ "seconds": 157.7
+}
